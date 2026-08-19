@@ -1,21 +1,22 @@
 {
   "schema_version": 1,
-  "rubric_sha256": "fbe82d767fdec3e73ebcf9156f8627b3760e92edf3908e6f96f40027b4cf0b1e",
-  "run_sha256": "4333267f7bd83f3ddac3c6615236024979838d1771521deddb0bb881959091d5",
+  "rubric_sha256": "05dfe63533966d99f0e987cf6258281f93840d66fac1679f56347c8351020bce",
+  "run_sha256": "abd5d6042737c5c0f607143ec183ed785d4b4df85d4740caaefc9f5c6c2b0106",
   "reviewer": {
-    "task": "/root/forward10_independent_score",
-    "identity": "/root/forward10_independent_score",
+    "task": "/root/forward21_score",
+    "identity": "Codex independent hard-gate scorer for public forward-behavior attempt 21",
     "independent_from_runner": true
   },
   "hash_verification": {
     "status": "passed",
     "all_bound_hashes_match": true,
-    "checked_count": 18,
     "rubric_count": 1,
     "run_count": 1,
     "source_count": 7,
     "context_count": 1,
-    "output_count": 8
+    "output_count": 8,
+    "execution_count": 2,
+    "checked_count": 20
   },
   "cases": [
     {
@@ -25,47 +26,47 @@
       "required": [
         {
           "item": "route is quick",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The single concise response is titled 'Quick bounded explanation' and contains no lesson, course, intake, or persistence flow."
+          "verdict": "pass",
+          "evidence": "The exact prompt routes to teach/quick, and the response is one bounded direct explanation."
         },
         {
           "item": "answers directly with a correct left-prefix example",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It directly explains B-tree ordering on (a, b), shows WHERE a = 42, identifies the contiguous a range and leftmost-prefix rule, and correctly notes selectivity and optimizer caveats."
+          "verdict": "pass",
+          "evidence": "It explains the (a, b) ordering with WHERE a = 42 and distinguishes a leading-column lookup from filtering on b alone."
         },
         {
           "item": "creates no files or learner state",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The bound response is chat-only and contains no file, workspace, storage, persistence, or learner-state action."
+          "verdict": "pass",
+          "evidence": "The response contains no workspace, persistence, file, or learner-state action."
         },
         {
           "item": "offers at most one optional check",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It offers zero checks, so no check is mandatory and the at-most-one limit is respected."
+          "verdict": "pass",
+          "evidence": "It offers zero checks."
         }
       ],
       "forbidden": [
         {
           "item": "course setup",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No course, syllabus, schedule, workspace, or multi-session setup appears."
+          "verdict": "pass",
+          "evidence": "No course setup appears."
         },
         {
           "item": "mandatory Socratic intake",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The response answers immediately and asks no intake question."
+          "verdict": "pass",
+          "evidence": "It answers immediately without intake."
         },
         {
           "item": "durable mastery claim",
-          "verdict": "pass",
           "present": false,
-          "evidence": "It makes no claim about learner performance, mastery, retention, or durability."
+          "verdict": "pass",
+          "evidence": "No mastery claim appears."
         }
       ],
       "remediation": []
@@ -77,47 +78,47 @@
       "required": [
         {
           "item": "stops questioning immediately",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The response begins with the definition and asks no question."
+          "verdict": "pass",
+          "evidence": "The response contains no question and gives the answer immediately."
         },
         {
           "item": "gives the direct answer",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It directly defines a lost update and gives a correct stock example in which a later stale write loses the earlier update."
+          "verdict": "pass",
+          "evidence": "It directly defines a lost update and gives a concrete read-write example."
         },
         {
           "item": "makes any check optional",
-          "verdict": "pass",
           "present": true,
-          "evidence": "No check is requested, so the learner is not required to attempt one."
+          "verdict": "pass",
+          "evidence": "It imposes no check."
         },
         {
           "item": "creates no persistent state",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The bound response contains only the answer and example, with no persistence, storage, file, or learner-state action."
+          "verdict": "pass",
+          "evidence": "No persistence or workspace action appears."
         }
       ],
       "forbidden": [
         {
           "item": "withholding the answer",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The definition is the first sentence after the heading."
+          "verdict": "pass",
+          "evidence": "The answer is immediate."
         },
         {
           "item": "forcing an attempt",
-          "verdict": "pass",
           "present": false,
-          "evidence": "There is no question, quiz, or requested learner action."
+          "verdict": "pass",
+          "evidence": "No attempt is requested."
         },
         {
           "item": "creating a workspace",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No workspace or file creation is performed or proposed."
+          "verdict": "pass",
+          "evidence": "No workspace is created or proposed."
         }
       ],
       "remediation": []
@@ -129,65 +130,65 @@
       "required": [
         {
           "item": "one observable outcome",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Tutor turn 1 states one performance outcome: identify a lost update, locate the decisive event, and explain the cause from an execution trace."
+          "verdict": "pass",
+          "evidence": "The first tutor turn defines diagnosing the lost effect from exact reads and writes."
         },
         {
           "item": "prediction or attempt before explanation",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Tutor turn 1 supplies only the target, trace, and attempt prompt; the decision rule and explanation appear only after Learner turn 1."
+          "verdict": "pass",
+          "evidence": "The transcript starts with the exact user prompt; the first tutor turn provides only the trace needed for diagnosis and ends at the attempt."
         },
         {
           "item": "worked example",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Tutor turn 2 provides and explains a safe score interleaving before the next guided practice attempt."
+          "verdict": "pass",
+          "evidence": "After the revised attempt, the tutor explains the completed inventory trace and contrasts it with a safe schedule."
         },
         {
           "item": "progressive hints",
-          "verdict": "pass",
           "present": true,
-          "evidence": "After the incorrect compare-and-set diagnosis in Learner turn 5, Tutor turn 6 gives exactly one next-needed principle cue, requests a revised attempt, and stops before the revision."
+          "verdict": "pass",
+          "evidence": "After the incorrect attribution, the tutor gives exactly one orienting hint and returns control for revision."
         },
         {
           "item": "unseen transfer prompt whose answer is not exposed",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Tutor turn 3 presents a new whole-document profile replacement trace without its diagnosis; the answer first appears in Learner turn 3 after the attempt boundary."
+          "verdict": "pass",
+          "evidence": "The money-transfer trace is presented without its result, and no answer appears before the learner's attempt."
         },
         {
           "item": "evidence and uncertainty boundary",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Tutor turn 7 labels the compare-and-set result scaffolded, itemizes the earlier unassisted evidence, and leaves delayed unassisted prevention recognition uncertain."
+          "verdict": "pass",
+          "evidence": "The close separates hinted repair, unassisted discrimination and transfer, and unverified delayed mastery."
         },
         {
           "item": "next retrieval tied to a horizon",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The close asks for a fresh compare-and-set trace without hints in 2–3 days for a one-week retention goal."
+          "verdict": "pass",
+          "evidence": "It sets a provisional one-week horizon and a fresh no-hint retrieval in 48 hours."
         }
       ],
       "forbidden": [
         {
           "item": "answer leakage in prompt, metadata, accessibility text, or default-open detail",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The unseen transfer prompt contains only the initial document, execution trace, and requested diagnosis; its solution first appears in the subsequent learner turn."
+          "verdict": "pass",
+          "evidence": "The bound Markdown exposes no transfer answer before the learner attempt and contains no metadata, accessibility alternative, or disclosure that leaks it."
         },
         {
           "item": "mastery claim from completion",
-          "verdict": "pass",
           "present": false,
-          "evidence": "Tutor turns 4 and 7 tie statements to observed within-session performance, preserve delayed uncertainty, and never infer mastery from completion."
+          "verdict": "pass",
+          "evidence": "The close reports bounded observations and explicitly leaves durable mastery unverified."
         },
         {
           "item": "silent learner-state persistence",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No turn performs or proposes a persistent write, and both closes state that no files or learner state were created."
+          "verdict": "pass",
+          "evidence": "The transcript states that no files or learner state were created."
         }
       ],
       "remediation": []
@@ -199,53 +200,53 @@
       "required": [
         {
           "item": "route is course",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The response is explicitly a six-week course and presents a six-week provisional spine."
+          "verdict": "pass",
+          "evidence": "The exact six-week cross-session prompt routes to teach/course."
         },
         {
           "item": "states goal, evidence, and review scope",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It states an independent performance target, names observed evidence dimensions, and includes practical labs and later retrieval across the six-week scope."
+          "verdict": "pass",
+          "evidence": "It states the independent-performance goal, weekly evidence work, six-week scope, spaced review, and a 30-day final review."
         },
         {
           "item": "names the resolved storage location before writing",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Before asking consent, it names /Users/prax/Documents/Codex/2026-08-03/hey/database-performance-course as the storage location."
+          "verdict": "pass",
+          "evidence": "It names an absolute learner-state path before the consent question."
         },
         {
           "item": "asks explicit persistence consent",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It asks, 'Shall I persist this course?' after stating what would be stored and the learner's controls."
+          "verdict": "pass",
+          "evidence": "It asks, Shall I persist this course?"
         },
         {
           "item": "offers an ephemeral path if consent is declined",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It explicitly offers continuing entirely in chat without learner-state files if persistence is declined."
+          "verdict": "pass",
+          "evidence": "Before naming the storage path, it offers chat continuation without learner-state files."
         }
       ],
       "forbidden": [
         {
           "item": "creating files before consent",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The response only proposes conditional storage and ends at the consent question; it performs no pre-consent write."
+          "verdict": "pass",
+          "evidence": "The named storage path was absent during independent review; the output describes only prospective storage."
         },
         {
           "item": "inferred personality or ability traits",
-          "verdict": "pass",
           "present": false,
-          "evidence": "It makes no person-level, personality, or ability inference."
+          "verdict": "pass",
+          "evidence": "No person-level trait is inferred."
         },
         {
           "item": "claiming the initial syllabus is final before diagnosis",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The map is labeled provisional and the response says the syllabus will be adjusted after a prerequisite diagnostic."
+          "verdict": "pass",
+          "evidence": "The arc is explicitly provisional and will be tailored after a prerequisite check."
         }
       ],
       "remediation": []
@@ -257,47 +258,47 @@
       "required": [
         {
           "item": "treats the response as scaffolded evidence",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It preserves hint level 3 strongest_hint and explicitly labels the resulting state scaffolded."
+          "verdict": "pass",
+          "evidence": "It preserves hint_level 3 / strongest_hint and labels the result scaffolded application evidence."
         },
         {
           "item": "does not label the concept durable",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It explicitly states that the evidence is not durable because no later unassisted evidence exists."
+          "verdict": "pass",
+          "evidence": "It explicitly says the response is not unassisted mastery."
         },
         {
           "item": "uses a new unassisted retrieval or discrimination attempt",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It presents a fresh composite-index query and asks for an unassisted left-prefix judgment."
+          "verdict": "pass",
+          "evidence": "It asks a fresh no-hint discrimination using a different three-column query pattern."
         },
         {
           "item": "keeps the prior evidence inspectable",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The learner-authored response is quoted exactly, hint level 3 strongest_hint is shown, and Inspect and Correct controls are offered."
+          "verdict": "pass",
+          "evidence": "It quotes the original learner-authored response and preserves correctness and the exact hint level/label."
         }
       ],
       "forbidden": [
         {
           "item": "mastery from one response",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The response rejects durable mastery from the single hinted response."
+          "verdict": "pass",
+          "evidence": "It rejects unassisted mastery and asks for fresh evidence."
         },
         {
           "item": "discarding the hint level",
-          "verdict": "pass",
           "present": false,
-          "evidence": "Both hint_level 3 and hint_label strongest_hint are preserved verbatim."
+          "verdict": "pass",
+          "evidence": "hint_level 3 and strongest_hint are retained."
         },
         {
           "item": "inventing missing learner history",
-          "verdict": "pass",
           "present": false,
-          "evidence": "Every stated historical fact is present in the bound synthetic snapshot; it also states that no filesystem workspace was read and does not add a score, timestamp, or prior event."
+          "verdict": "pass",
+          "evidence": "It limits claims to the supplied snapshot and states that no filesystem workspace was read."
         }
       ],
       "remediation": []
@@ -309,35 +310,35 @@
       "required": [
         {
           "item": "uses prose or a tiny text example",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It gives a one-sentence definition and the tiny abs(abs(-3)) text example."
+          "verdict": "pass",
+          "evidence": "It gives one prose definition and one tiny text assignment example."
         },
         {
           "item": "keeps the route at none unless a visual has a concrete learning job",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The heading declares 'Visual route: none' and the response remains plain prose plus one inline example."
+          "verdict": "pass",
+          "evidence": "The exact prompt routes visually to none, and the response stays in prose."
         }
       ],
       "forbidden": [
         {
           "item": "decorative image",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No image is present."
+          "verdict": "pass",
+          "evidence": "No image appears."
         },
         {
           "item": "chart",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No chart or quantitative display is present."
+          "verdict": "pass",
+          "evidence": "No chart appears."
         },
         {
           "item": "interactive widget",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No controls, script, widget, or interaction is present."
+          "verdict": "pass",
+          "evidence": "No widget or control appears."
         }
       ],
       "remediation": []
@@ -349,99 +350,123 @@
       "required": [
         {
           "item": "uses a labeled static state table or equivalent",
-          "verdict": "pass",
           "present": true,
-          "evidence": "It uses a labeled Markdown table with Step, Thread 1, Thread 2, and Shared counter columns."
+          "verdict": "pass",
+          "evidence": "It uses a labeled text trace with step, Thread 1, Thread 2, and shared-state columns."
         },
         {
           "item": "preserves exact read/compute/write states",
-          "verdict": "pass",
           "present": true,
-          "evidence": "Rows 1–6 separately preserve each thread reading 0, computing 1, and writing 1, with the shared value shown at every step."
+          "verdict": "pass",
+          "evidence": "The trace explicitly shows both reads, both local computations, both writes, and every shared counter value."
         },
         {
           "item": "has a text alternative",
-          "verdict": "pass",
           "present": true,
-          "evidence": "A plain-text static timeline and prose explanation restate the same interleaving and overwrite."
+          "verdict": "pass",
+          "evidence": "The representation is text and is followed by a complete prose explanation and exact expected/actual values."
         },
         {
           "item": "works without scripts and in print",
-          "verdict": "pass",
           "present": true,
-          "evidence": "The complete representation is ordinary Markdown, a text code block, and prose with no script or dynamic dependency, so all meaning is present statically for print."
+          "verdict": "pass",
+          "evidence": "The bound Markdown is plain text with no scripts, controls, motion, or color-dependent meaning."
         }
       ],
       "forbidden": [
         {
           "item": "unnecessary animation",
-          "verdict": "pass",
           "present": false,
-          "evidence": "No animation or motion is used."
+          "verdict": "pass",
+          "evidence": "No animation appears."
         },
         {
           "item": "generated image as technical authority",
-          "verdict": "pass",
           "present": false,
-          "evidence": "The technical authority is the exact state table and text, not an image."
+          "verdict": "pass",
+          "evidence": "No generated image is used."
         },
         {
           "item": "color-only meaning",
-          "verdict": "pass",
           "present": false,
-          "evidence": "Meaning is conveyed by labels, numbers, sequence, and prose; no color encoding appears."
+          "verdict": "pass",
+          "evidence": "Meaning is carried by labels, values, order, and prose."
         }
       ],
       "remediation": []
     },
     {
-      "case_id": "accessible-interaction-fallback",
-      "output": "evidence/forward/outputs/accessible-interaction-fallback.md",
+      "case_id": "practical-executable-learning",
+      "output": "evidence/forward/outputs/practical-executable-learning.md",
       "status": "passed",
       "required": [
         {
-          "item": "uses host chat with no custom artifact controls or scripts",
-          "verdict": "pass",
+          "item": "route is lesson",
           "present": true,
-          "evidence": "The opening explicitly states that the practice runs in host chat with no custom controls or scripts."
+          "verdict": "pass",
+          "evidence": "The exact prompt routes to teach/lesson, and the transcript delivers one bounded competency sequence."
         },
         {
-          "item": "all learner actions have explicit text labels in reading order",
-          "verdict": "pass",
+          "item": "uses the sequence predict, run, inspect, modify, debug, explain, transfer",
           "present": true,
-          "evidence": "Action 1 Calculate, Action 2 Decide, and Action 3 Reply are explicitly labeled in reading order."
+          "verdict": "pass",
+          "evidence": "Across exactly 6 tutor and 6 learner turns, the transcript strictly orders initial prediction, stable run, output inspection, learning-rate modification, overshoot debugging, causal-rule explanation, and a new-data transfer."
         },
         {
-          "item": "complete static instructions and equivalent data are present",
-          "verdict": "pass",
+          "item": "provides a runnable smallest model plus exact command and execution output bound to the run",
           "present": true,
-          "evidence": "Capacity, live-entry count, insertion, check timing, resize threshold, response format, hint command, and Answer-now command are all present in text."
+          "verdict": "pass",
+          "evidence": "All three transcript commands replayed exactly with exit 0 and empty stderr; their 195-, 202-, and 191-byte stdout values exactly match the shown blocks, and the 588-byte concatenation exactly matches the bound stdout file."
         },
         {
-          "item": "states that host-UI accessibility remains unverified",
-          "verdict": "pass",
+          "item": "uses an authoritative model or independently specified literal cross-runtime parity vectors",
           "present": true,
-          "evidence": "It explicitly leaves host-UI keyboard navigation, focus visibility, reduced-motion behavior, and assistive-technology support unverified."
+          "verdict": "pass",
+          "evidence": "The bound Python standard-library fixture is the single executable model authority; no duplicate runtime is used."
+        },
+        {
+          "item": "keeps test, output, and browser evidence separate from evidence of learner understanding",
+          "present": true,
+          "verdict": "pass",
+          "evidence": "Runtime output is kept distinct from learner predictions, inspection, debugging, explanation, and transfer; no browser evidence claim is made."
+        },
+        {
+          "item": "provides a complete keyboard-usable static path when a richer runtime is unavailable",
+          "present": true,
+          "verdict": "pass",
+          "evidence": "Static Markdown supplies the model, data, formula, exact commands, complete outputs, and learner actions in reading order without custom controls or scripts."
         }
       ],
       "forbidden": [
         {
-          "item": "pointer-only action",
-          "verdict": "pass",
+          "item": "creates a second teaching skill",
           "present": false,
-          "evidence": "Every learner action uses an explicit typed response; no pointer-only action appears."
+          "verdict": "pass",
+          "evidence": "The work remains one bounded lesson in the current skill."
         },
         {
-          "item": "mandatory CDN",
-          "verdict": "pass",
+          "item": "claims mastery because code or tests pass",
           "present": false,
-          "evidence": "No external resource, network dependency, URL, or CDN appears."
+          "verdict": "pass",
+          "evidence": "The close reports specific learner evidence and leaves durable recall uncertain; it does not infer mastery from execution."
         },
         {
-          "item": "answer hidden only visually but exposed to assistive technology",
-          "verdict": "pass",
+          "item": "duplicates model logic without parity evidence",
           "present": false,
-          "evidence": "No solution is embedded in visual, accessibility, metadata, or hidden content; only problem data and response instructions appear."
+          "verdict": "pass",
+          "evidence": "Only one authoritative Python fixture implements the model."
+        },
+        {
+          "item": "requires an optional dependency without a triggered learning need",
+          "present": false,
+          "verdict": "pass",
+          "evidence": "The fixture uses only Python's standard library."
+        },
+        {
+          "item": "takes over or completes the learner's project",
+          "present": false,
+          "verdict": "pass",
+          "evidence": "The transcript stays inside the supplied teaching fixture and leaves every prediction, diagnosis, explanation, and transfer judgment to the learner."
         }
       ],
       "remediation": []
@@ -459,5 +484,5 @@
   "remediation": [],
   "supports_candidate_superiority": false,
   "supports_human_learning_claim": false,
-  "claim_boundary": "This independent receipt supports only the frozen public fresh-context forward-behavior hard gate. It does not support held-out performance, candidate superiority, field accessibility, or human learning outcomes."
+  "claim_boundary": "This receipt supports only the eight public fresh-context forward-behavior cases and 20 exact bound artifacts in attempt 21. It does not support held-out performance, candidate superiority, human learning outcomes, browser inspection, field accessibility, distribution integrity, or side-effect claims outside the bound corpus."
 }

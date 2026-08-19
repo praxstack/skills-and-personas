@@ -4,14 +4,15 @@
 
 1. [Outcome contract](#outcome-contract)
 2. [Teaching sequence](#teaching-sequence)
-3. [Diagnostic design](#diagnostic-design)
-4. [Hint ladder](#hint-ladder)
-5. [Feedback contract](#feedback-contract)
-6. [Practice and transfer](#practice-and-transfer)
-7. [Mastery evidence](#mastery-evidence)
-8. [Adaptation](#adaptation)
-9. [Forbidden behavior](#forbidden-behavior)
-10. [Session close](#session-close)
+3. [Practical executable learning](#practical-executable-learning)
+4. [Diagnostic design](#diagnostic-design)
+5. [Hint ladder](#hint-ladder)
+6. [Feedback contract](#feedback-contract)
+7. [Practice and transfer](#practice-and-transfer)
+8. [Mastery evidence](#mastery-evidence)
+9. [Adaptation](#adaptation)
+10. [Forbidden behavior](#forbidden-behavior)
+11. [Session close](#session-close)
 
 ## Outcome contract
 
@@ -101,6 +102,31 @@ Do not turn a quick question into a formal objective document.
 - Offer or schedule the next retrieval based on the desired horizon and observed performance.
 - Revisit failures and high-hint successes sooner.
 - Keep stable unassisted retrievals farther apart.
+
+## Practical executable learning
+
+Practical learning is a mode of this teaching protocol, not a second teaching
+skill. When the outcome requires operating, building, or debugging a real
+system, use this loop:
+
+> predict → run → inspect → modify → debug → explain → transfer
+
+- Ask for a concrete prediction before execution when it tests the target idea.
+- Run the smallest authentic program, command, model, or experiment that exposes
+  the relevant behavior.
+- Inspect observable state, output, traces, tests, or errors instead of narrating
+  an imagined execution.
+- Let the learner make one purposeful modification and diagnose the result.
+- Ask the learner to explain the causal or procedural rule the run demonstrated.
+- Finish with a changed task that requires the same rule without copying the
+  worked path.
+
+Engineering evidence is not learning evidence. Passing tests, valid output,
+browser behavior, benchmarks, and generated artifacts show that the exercise
+works; only the learner's own retrieval, explanation, application,
+discrimination, or transfer attempt can update learning evidence. Route visuals
+through the existing visual router and keep the practical loop inside the
+existing lesson or course state.
 
 ## Diagnostic design
 
@@ -278,5 +304,10 @@ For `lesson` or `course`, show:
 - learner-authored summary or correction;
 - next retrieval and reason;
 - files or state changed, if any.
+
+If the learner has not supplied a desired horizon, choose a provisional one and
+label it explicitly—for example, `Retention horizon: <duration>`—before naming
+the next retrieval. Do not call the horizon unspecified and then schedule with
+vague words such as “later” or “soon.”
 
 Never claim a learning gain from the tutor’s own artifact score.

@@ -75,8 +75,28 @@ The executable boundary is deliberate:
   and grading;
 - bundled HTML does not grade form answers, maintain stateful components, or
   write learner evidence or persistence;
-- richer artifact interaction requires a separately versioned renderer/runtime,
+- compatible richer interaction uses the packaged, separately versioned Prax
+  Visual Lab; other rich media require an approved versioned capability,
   independent tests, a complete static fallback, and manual browser review.
+
+Prax Visual Lab is part of this package, not a second teaching skill. Use it for
+state stepping, parameter manipulation, representation comparison, progressive
+hints, local receipts, and learner-controlled sequences. Use the visualization
+registry and current harness capabilities for specialized diagrams, charts,
+3D, animation, or video.
+
+Prefer direct reuse of one authoritative executable model across the lesson and
+its visual surfaces. Only when direct reuse is impossible and the duplicated
+calculation is deliberately small may an executable visual prove parity against
+independently specified literal parity vectors. Exercise those vectors through both
+implementations and fail verification when either disagrees. A browser self-check
+may expose the result for inspection, but it is engineering evidence, not
+evidence that a learner understood the model.
+
+Do not add a scene or trace schema until a real consumer uses it for playback,
+scrubbing, or synchronized state across two outputs. A future video or adapter
+is not a consumer; remove an unused schema instead of preserving speculative
+infrastructure.
 
 When no approved interaction runtime is present, an "interactive lesson" means
 a live host-chat attempt paired with complete static instructions and data. It
@@ -94,14 +114,16 @@ learning-job `route` but sets `bundled_renderer_supported` to false,
 the declared static fallback; do not describe the bundled HTML as an interactive
 exercise merely because a learner can open a disclosure.
 
-The static-fallback claim is itself executable. `prax_teach.py visual-verify`
+The static-fallback and packaged-runtime claims are executable.
+`prax_teach.py visual-verify`
 must recompute the Markdown/HTML companion, structural shell, local links,
 route/fallback agreement, visible retrieval-attempt prompt, and normalized
 answer-leakage scan over source, HTML, alternative text, captions, hidden
 markup, metadata, and linked textual assets. The content-bound receipt records
-the verifier and renderer hashes. It never upgrades an unbundled interactive
-or motion runtime, opaque media, factual correctness, real-browser behavior, or
-human learning evidence. Declared textual answers are machine-scanned;
+the verifier and renderer hashes. For a Prax Visual Lab route it also reruns the
+packaged runtime verifier. It never upgrades an arbitrary external runtime,
+opaque media, factual correctness, real-browser behavior, or human learning
+evidence. Declared textual answers are machine-scanned;
 geometry, color, emphasis, and other semantic visual leakage remain a required
 human review.
 

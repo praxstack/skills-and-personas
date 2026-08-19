@@ -1,14 +1,11 @@
-# Answer-now override
+# Lost-update answer
 
-A **lost update** is a concurrency bug where two operations read the same old value, calculate separate changes, and the later write overwrites the earlier one.
+A **lost update** happens when two operations read the same old value, both modify it, and the later write overwrites the earlier one.
 
-Example:
+Example: a balance starts at £100.
 
-- Stock starts at `10`.
-- Transaction A sells 1 and calculates `9`.
-- Transaction B, still using `10`, sells 2 and calculates `8`.
-- A writes `9`; then B writes `8`.
+- Deposit reads £100 and plans to write £110.
+- Withdrawal also reads £100 and plans to write £80.
+- Deposit writes £110, then withdrawal writes £80.
 
-The final value is `8`, but it should be `7`. Transaction A’s update was “lost.”
-
-Common protections include atomic updates, row locking, serializable transactions, and optimistic version checks.
+The correct balance is £90, but it ends at £80—the deposit was lost. Prevent this with atomic updates, locking, or optimistic concurrency checks.

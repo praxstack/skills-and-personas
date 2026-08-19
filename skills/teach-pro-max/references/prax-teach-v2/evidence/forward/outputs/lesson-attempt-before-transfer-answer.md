@@ -1,169 +1,100 @@
-# Lesson: attempt before transfer answer
+# Lost-update lesson
 
-## Tutor turn 1
+## User
 
-We’ll build toward this outcome: given a two-thread execution trace, you can identify a lost update and explain precisely where it occurs. After guided practice, I’ll give you an unseen transfer task; its answer will remain hidden until you attempt it.
+Create a focused lesson that teaches me to diagnose a two-thread lost update. Include an unseen transfer task and do not reveal its answer before my attempt.
 
-### First diagnosis
+## Assistant
 
-A shared balance starts at `100`.
+We’ll build one skill: diagnose a lost update from the exact reads and writes. After this trace and a repair exercise, you’ll get an unseen money-transfer task; its answer stays hidden until you attempt it.
 
-```text
-T1 reads balance → 100
-T2 reads balance → 100
-T1 computes 100 + 20
-T1 writes balance → 120
-T2 computes 100 - 10
-T2 writes balance → 90
-```
-
-Assume ordinary reads and writes—no locks, transactions, or atomic update operation.
-
-In a few lines, diagnose:
-
-1. The final stored balance.
-2. Which update was lost.
-3. Why the trace permits that loss.
-
-“I don’t know yet” is a valid answer.
-
-## Learner turn 1
-
-The final balance is 90. T1’s +20 update was lost. Both threads read the same starting 100; T2 later wrote 90 from its stale copy, overwriting T1’s 120 instead of incorporating it.
-
-## Tutor turn 2
-
-Exactly right—and unassisted. You reconstructed both the stored result and the causal mechanism: T2’s write was based on a stale read, so it replaced rather than composed with T1’s update.
-
-The diagnostic rule is:
-
-> A lost update occurs when overlapping read–modify–write operations derive new values from the same old state, and a later write overwrites an earlier operation’s effect.
-
-Contrast that with this safe interleaving:
+An inventory starts at `stock = 10`:
 
 ```text
-score starts at 40
-T1 reads 40, adds 5, writes 45
-T2 reads 45, subtracts 3, writes 42
+T1 (sell 3)                 T2 (restock 5)
+a = read(stock)  // 10
+                            b = read(stock)  // 10
+write(stock, a - 3) // 7
+                            write(stock, b + 5) // 15
 ```
 
-No update is lost because T2 reads the result of T1’s completed write.
+Diagnose this run: what value is stored, what value should reflect both operations, and which update disappeared? Explain in 2–4 lines—or say “I don’t know.”
 
-### Guided practice
+## User
+
+The stored value is 15 and it should be 12. I think the restock disappeared because T2 wrote last, but I’m not fully sure.
+
+## Assistant
+
+Your values are correct: stored `15`, expected `12`.
+
+Hint: compare the final `15` with each operation’s standalone result—sale-only gives `7`, restock-only gives `15`.
+
+Which update disappeared? Revise just that part.
+
+## User
+
+The sale disappeared. T2 calculated 15 from its stale read of 10, then its last write overwrote T1’s sale result of 7.
+
+## Assistant
+
+Correct. T2’s write preserved its own `+5` but replaced the entire shared value, erasing T1’s `−3`.
+
+The diagnostic pattern is: both threads read the same old value, independently compute new values, then write whole replacements. The later write can overwrite the earlier update.
+
+Now compare this schedule:
 
 ```text
-stock starts at 12
-T1 reads stock → 12
-T2 reads stock → 12
-T2 computes 12 - 4
-T2 writes stock → 8
-T1 computes 12 + 3
-T1 writes stock → 15
+T1 reads 10
+T1 writes 7
+T2 reads 7
+T2 writes 12
 ```
 
-Diagnose the final stored value, which operation—if any—was lost, and what the final value would have been if both operations had been preserved.
+Is this still a lost update? Point to the decisive evidence in the trace.
 
-## Learner turn 2
+## User
 
-The final stored value is 15. T2’s subtraction of 4 was lost when T1 wrote 15 from its stale read of 12. If both changes were preserved, the result would be 12 - 4 + 3 = 11.
+No. T2 reads 7 after T1’s write, so its final 12 incorporates both the sale and restock instead of overwriting a result computed from stale state.
 
-## Tutor turn 3
+## Assistant
 
-Correct again, unassisted. You tracked the write order, identified the stale snapshot, and compared the observed result (`15`) with the correctly composed result (`11`). That is the full diagnostic method.
+Correct. The decisive evidence is that T2 reads the value produced by T1, so its computation includes both changes.
 
-### Unseen transfer task
-
-A profile service stores this document:
-
-```json
-{
-  "theme": "light",
-  "email": "old@example.com"
-}
-```
-
-Two request threads use whole-document read–modify–write operations:
+Unseen transfer task:
 
 ```text
-T1 reads the document
-T2 reads the document
-T1 changes theme to "dark"
-T1 writes its whole document
-T2 changes email to "new@example.com"
-T2 writes its whole document
+Initial: A = $100, B = $40, C = $60
+
+T1: transfer $30 from A to B
+T2: transfer $20 from A to C
+
+T1 reads A → 100
+T2 reads A → 100
+T1 reads B → 40
+T2 reads C → 60
+T1 writes A → 70
+T1 writes B → 70
+T2 writes A → 80
+T2 writes C → 80
 ```
 
-Without assuming any automatic merge, diagnose:
+Diagnose the execution: give the observed final balances, the balances if both transfers took effect, the exact lost update, and one invariant that exposes the bug.
 
-1. The final stored document.
-2. Whether a lost update occurred and precisely what was lost.
-3. The trace evidence that distinguishes this from two safe updates to different fields.
+## User
 
-## Learner turn 3
+Observed balances are A=$80, B=$70, C=$80. If both transfers took effect they should be A=$50, B=$70, C=$80. T2’s write of A=$80 overwrote T1’s earlier A=$70, so T1’s $30 debit from A was lost even though its credit to B remained. The total-balance invariant exposes it: observed total is $230 instead of the conserved $200.
 
-The final document is `{"theme":"light","email":"new@example.com"}`. Yes, T1’s theme change to dark was lost. T2’s whole-document write used the stale copy that still had theme light and overwrote T1’s later state; different logical fields are not safe when each thread replaces the entire document.
+## Assistant
 
-## Tutor turn 4
-
-Correct. The key transfer insight is that the overwrite unit is the whole document, not the individual field. T2’s stale document therefore restores `"theme": "light"` while saving its email change.
-
-Lesson outcome met for this session: you correctly diagnosed three traces, including a changed-domain transfer case, all without hints. You demonstrated application, causal explanation, and transfer—not merely recognition.
-
-Your learner-authored decision rule was especially strong:
-
-> Different logical fields are not safe when each thread replaces the entire document.
-
-What remains uncertain is retention over time and whether you can distinguish lost-update prevention mechanisms; neither was tested. For a one-week retention goal, try one fresh, unassisted trace in 2–3 days. No learner state or files were created.
-
-## Learner turn 4
-
-I’m still unsure about prevention mechanisms. Before we close, give me one short compare-and-set or retry trace to diagnose.
-
-## Tutor turn 5
-
-### Compare-and-set retry trace
-
-```text
-balance starts at (value=100, version=7)
-
-T1 reads (100, v7) and computes 120
-T2 reads (100, v7) and computes 90
-
-T1 compare-and-set(expected=v7, new=120) → succeeds; version becomes v8
-T2 compare-and-set(expected=v7, new=90)  → fails
-
-T2 rereads (120, v8) and recomputes 110
-T2 compare-and-set(expected=v8, new=110) → succeeds; version becomes v9
-```
-
-What is the final balance, did a lost update occur, and which event prevented or repaired the dangerous stale write?
-
-## Learner turn 5
-
-The final balance is 110, but T1’s +20 was lost because T2 eventually wrote 110 instead of leaving T1’s 120.
-
-## Tutor turn 6
-
-Your final balance of `110` is correct.
-
-Hint: judge preservation by whether both intended changes are represented in the final value—not by whether T1’s intermediate value of `120` remains unchanged.
-
-Revise only this part: was either update actually lost, and what in the trace supports your answer?
-
-## Learner turn 6
-
-No update was lost. The final 110 equals 100 + 20 - 10, so both changes are represented. T2’s stale compare-and-set failed at version 7; after rereading version 8 it recomputed from 120 and successfully applied the subtraction.
-
-## Tutor turn 7
-
-Correct on revision. The failed compare-and-set rejected T2’s stale write; rereading and recomputing rebased the subtraction onto T1’s result.
+Exactly right. You diagnosed the unseen transfer unassisted: final state, intended state, overwritten debit, and violated conservation invariant.
 
 Evidence observed:
 
-- Three lost-update diagnoses, including cross-domain transfer: correct and unassisted.
-- Compare-and-set/retry diagnosis: correct after one principle cue, so this is scaffolded evidence.
-- Remaining uncertainty: unassisted recognition of prevention mechanisms after a delay.
+- Inventory diagnosis: correct after one orienting hint.
+- Safe interleaving discrimination: correct unassisted.
+- Novel transfer diagnosis: correct unassisted.
 
-Your useful decision rule is: check whether every intended change survives in the final state, not whether an intermediate value remains unchanged.
+Your decision rule: trace each read’s source, then check whether a later whole-value write erases an earlier update; use invariants to catch impossible outcomes.
 
-For a one-week retention goal, diagnose a fresh compare-and-set trace without hints in 2–3 days. No learner state or files were created.
+Retention horizon: provisionally one week. Re-test in 48 hours using raw logs where you must reconstruct the reads and writes. Durable mastery remains unverified until delayed retrieval. No files or learner state were created.

@@ -1,36 +1,32 @@
-# Static lost-update interleaving
+# Lost update: static trace
 
-Assume one shared variable:
-
-```text
-counter = 0
-```
-
-Each `counter++` is really three separate operations:
+Assume `counter = 0`, and each `counter += 1` expands into three non-atomic steps:
 
 ```text
-read counter → local value
-add 1 to local value
-write local value → counter
+read shared counter → add 1 locally → write result back
 ```
-
-Here is the interleaving:
-
-| Step | Thread 1 | Thread 2 | Shared `counter` |
-|---:|---|---|---:|
-| 0 | — | — | 0 |
-| 1 | Read `counter` → `t1 = 0` | — | 0 |
-| 2 | — | Read `counter` → `t2 = 0` | 0 |
-| 3 | Compute `t1 = t1 + 1` → `1` | — | 0 |
-| 4 | — | Compute `t2 = t2 + 1` → `1` | 0 |
-| 5 | Write `t1` → `counter = 1` | — | 1 |
-| 6 | — | Write `t2` → `counter = 1` | **1** |
 
 ```text
-Thread 1:  read 0 ── add 1 ── write 1
-Thread 2:       read 0 ── add 1 ── write 1
-                                      ↑
-                         overwrites Thread 1's write
+Shared counter: 0
+
+Step   Thread 1                         Thread 2                         Shared
+────   ──────────────────────────────   ──────────────────────────────   ──────
+ 1     reads counter → local1 = 0                                        0
+ 2                                      reads counter → local2 = 0        0
+ 3     local1 = local1 + 1 → 1                                           0
+ 4                                      local2 = local2 + 1 → 1           0
+ 5     writes local1 → counter = 1                                       1
+ 6                                      writes local2 → counter = 1       1
+                                         ▲
+                                         └─ overwrites Thread 1's update
 ```
 
-Both threads completed an increment, so the expected result was `2`. The actual result is `1` because both read the old value before either wrote back. This is a **lost update**: Thread 2’s final write replaces Thread 1’s result instead of building on it.
+Both threads incremented their private copy, but both started from `0`. Therefore:
+
+```text
+Expected counter: 2
+Actual counter:   1
+Lost updates:     1
+```
+
+The race exists because the complete read–modify–write operation was not atomic.

@@ -70,6 +70,16 @@ Route each request to the least costly teaching experience that can achieve the 
 - Maintain a review queue and use later-session evidence before durable-mastery claims.
 - Let learner questions, annotations, errors, and goals change the next lesson.
 - Show every material learner-state update at session close.
+- Resume with exactly one next learner action selected from current goals, due
+  review, and the strongest unresolved evidence gap.
+
+## Host adapters
+
+Adapters contain no teaching policy. They may map host capabilities, file
+locations, tool names, and input/output formats onto the core mode and teaching
+contracts, but must not redefine routing, evidence, hinting, mastery, or visual
+selection. Describe required capabilities rather than hardcoding one agent
+harness when an equivalent native capability can satisfy the contract.
 
 ## Persistence consent
 

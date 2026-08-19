@@ -1,26 +1,21 @@
-# Quick bounded explanation
+# Composite-index explanation
 
-A composite index on `(a, b)` is typically ordered first by `a`, then by `b` within each `a` value—like a phone book sorted by last name, then first name.
+A composite index on `(a, b)` is ordered first by `a`, then by `b` within each `a` value—like a phone book sorted by last name, then first name.
 
 So for:
 
 ```sql
-SELECT * FROM items WHERE a = 42;
+SELECT * FROM t WHERE a = 42;
 ```
 
-the database can jump directly to the first index entry where `a = 42` and scan the contiguous block of matching entries. It doesn’t need a separate index on `a`; `(a, b)` already has `a` as its leftmost prefix.
+the database can jump directly to the section where `a = 42` instead of scanning the whole table. In index terms, `a` is the leftmost prefix of `(a, b)`.
 
-Conceptually, the index looks like:
+The same index commonly helps:
 
-```text
-(1, 3), (1, 8), (2, 1), (2, 9), (3, 4)
+```sql
+WHERE a = 42 AND b = 7
 ```
 
-All entries sharing the same `a` are grouped together.
+but usually does not efficiently help a query filtering only on `b`, because entries with the same `b` are scattered across different `a` groups.
 
-This is called the leftmost-prefix rule:
-
-- `(a, b)` can usually help filters on `a`, or on both `a` and `b`.
-- It usually cannot efficiently help a filter only on `b`, because identical `b` values are scattered across different `a` groups.
-
-Whether the database actually uses the index depends on selectivity, table size, statistics, and query cost. If nearly every row has the same `a`, a full table scan may still be cheaper.
+Whether the database actually uses the index still depends on factors such as table size, selectivity, statistics, and the columns the query must return.

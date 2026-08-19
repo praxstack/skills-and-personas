@@ -3,13 +3,14 @@
 ## Contents
 
 1. [Decision rule](#decision-rule)
-2. [Representation routes](#representation-routes)
-3. [Optional Flint chart backend](#optional-flint-chart-backend)
-4. [Visual brief](#visual-brief)
-5. [Accuracy and source rules](#accuracy-and-source-rules)
-6. [Accessibility](#accessibility)
-7. [Retrieval safety](#retrieval-safety)
-8. [Verification](#verification)
+2. [Production capability routing](#production-capability-routing)
+3. [Representation routes](#representation-routes)
+4. [Optional Flint chart backend](#optional-flint-chart-backend)
+5. [Visual brief](#visual-brief)
+6. [Accuracy and source rules](#accuracy-and-source-rules)
+7. [Accessibility](#accessibility)
+8. [Retrieval safety](#retrieval-safety)
+9. [Verification](#verification)
 
 ## Decision rule
 
@@ -28,15 +29,74 @@ Start with the smallest accurate medium. Media availability is not a reason to u
 
 Sequence or causality makes motion *eligible*, not mandatory. First test whether a labeled state table, small multiples, or learner-predicted next step communicates the relationship with less overhead.
 
-`route` records the representation best suited to the learning job; it is not a
-delivery claim. The executable router also reports
-`bundled_renderer_supported`, `delivery_route`, `delivery_reason`,
-`requested_medium`, and `runtime_requirement`. The bundled renderer supports only
-`none` and `static`. If the requested `route` is `interactive` or `motion` and a
-separately versioned, tested, and manually reviewed runtime is absent, fail
-closed: set `bundled_renderer_supported` to false, set `delivery_route` to
-`static`, preserve the requested medium for auditability, and move the live
-learner action to host chat or a declared static sequence.
+`route` records the representation best suited to the learning job. The
+executable router separately reports the actual delivery surface. The Markdown
+renderer supports `none` and `static`; the packaged, verified Prax Visual Lab
+supports interactive controls and learner-controlled state sequences. If that
+runtime is absent or invalid, rich routes fail closed to static delivery. A
+specialized registry-selected renderer remains an authoring route whose output
+must be inspected in the actual lesson environment.
+
+## Production capability routing
+
+Read [LEGACY-VISUALIZATION-ROUTER.md](./LEGACY-VISUALIZATION-ROUTER.md)
+completely as the inherited Prax-Teach production handbook. Despite the lineage
+filename, its fidelity matrix, 38-tool routing, editable-source rules, scene
+graph guidance, progressive disclosure, diagram/chart/image/3D/motion/video
+contracts, accessibility, provenance, and render-inspect-revise loop are
+normative.
+
+Inspect capabilities exposed by the current harness, then query the portable
+registry:
+
+```bash
+python3 scripts/find_visualization_tool.py --route interaction
+python3 scripts/find_visualization_tool.py --route change-over-time
+python3 scripts/find_visualization_tool.py --route mathematics
+```
+
+Use the closest authorized equivalent capability; do not require a particular
+agent brand or hardcode `codex exec`, `claude -p`, or another provider command.
+Prefer the packaged Prax Visual Lab for its supported interaction primitives,
+browser-native HTML/SVG/Canvas for exact local work, and the smallest suitable
+available specialist for advanced output. Never require a second teaching skill
+to restore visualization. If no approved capability can execute the selected
+route, say so and deliver the complete static fallback.
+
+### Binding selection policy
+
+- Keep the 38-tool registry in Prax-Teach and query it; do not copy it into a
+  course or lesson.
+- Build the interactive lesson first. One storyboard may then project to
+  standalone HTML, HyperFrames or Manim, captions, transcript, and chapters.
+- Use HyperFrames for general browser-native explanatory film and Manim for
+  mathematical or algorithmic transformation. Pin `manim==0.21.0` at first use.
+  Do not select Motion Canvas or Remotion for new Teach Pro Max work. Retain
+  their registry records as historical capability evidence only. Consider
+  Canvas Commons later only if a real lesson requires TypeScript generators.
+- Put a minimal scene/execution-trace JSON under `assets/data/` only when the
+  first lab has a real playback, scrubbing, or synchronized-output consumer.
+  Do not scaffold a generic scene contract before then.
+- Add Olli when a shipped chart needs a screen-reader twin. Add JSXGraph when a
+  lesson requires direct manipulation such as “drag the point and watch the
+  gradient.” Add Pyodide only when browser-resident Python is essential; local
+  labs otherwise use `uv` and `pytest`. Add MCP Apps only when the target
+  OpenCode host supports apps. Add Three.js WebGPU only for required 3D, through
+  the HyperFrames Three adapter; do not introduce a second 3D engine.
+- For LLM visuals, include exactly one truth label in both lesson `NOTES` and
+  `CONTEXT`: `illustration`, `measured`, `correlational`, `intervention`, or
+  `hypothesis`. Never say “the model thought.” Link Transformer Explainer,
+  BertViz, and Bycroft in the bounded lab. Cite and link VisuAlgo, OpenDSA, and
+  AV.org; do not vendor them.
+
+For a mechanism lab, follow the proven Classic Patents composition: let the
+learner switch among intuition, primary source, schematic, interactive model,
+and split comparison without losing context; bind controls, telemetry,
+equations, labels, and explanation to one authored model; preserve source
+provenance; and test finite outputs, real 2D/3D rendering, console errors,
+overflow, keyboard access, reduced motion, and static alternatives. Atmospheric
+lighting and motion may strengthen invitation, but they never outrank exact
+labels, truthful state, or the learner action.
 
 ## Representation routes
 
@@ -49,13 +109,13 @@ learner action to host chat or a declared static sequence.
 | Quantity / distribution | Exact chart with source data, text summary, and data-table equivalent | Image-generated chart, 3D, misleading axes |
 | Geometry / equations | Exact SVG, math renderer, deterministic animation | Generated image as source of truth |
 | Architecture / dependencies | SVG, D2, Graphviz, Mermaid, C4/Structurizr | Screenshot without editable source |
-| Practice / simulation | Host chat or a static state sequence by default; controls only in an approved runtime | Unbacked controls that imply grading or persistence |
+| Practice / simulation | Prax Visual Lab or another approved deterministic runtime | Unbacked controls that imply grading or persistence |
 | Atmosphere / metaphor | Sourced or generated illustration | Treating metaphor as factual evidence |
 
-The bundled artifact path supports static semantic HTML plus linked, separately
-validated SVG or image assets. Inline styles, inline SVG, Canvas, JavaScript
-controls, answer grading, stateful components, and persistence require a
-separately versioned and tested runtime plus manual browser review.
+The bundled Markdown artifact path supports static semantic HTML plus linked,
+validated assets. Prax Visual Lab provides the packaged interactive surface.
+Inline SVG, Canvas, specialized animation/video, and other custom controls must
+use an authorized versioned tool/runtime plus manual browser review.
 
 Do not invent a bespoke visualization DSL or renderer for a single lesson. Reuse the bundled Markdown renderer and native elements; introduce a reusable component only after the learning action genuinely requires it.
 
@@ -124,9 +184,9 @@ If the brief cannot name a learner action or cognitive job, choose `none`.
 
 ### Interactive
 
-These requirements apply only after the separate interaction runtime boundary
-has been satisfied. Otherwise use host chat or the router's static
-`delivery_route`.
+These requirements apply after the packaged Prax Visual Lab or another approved
+interaction runtime boundary has been satisfied. Otherwise use host chat or the
+router's static `delivery_route`.
 
 - Use native controls and semantic names.
 - Support keyboard operation, logical focus, and visible focus.
@@ -164,8 +224,8 @@ When retrieval is the task:
 2. require an attempt;
 3. reveal one hint or layer at a time;
 4. keep answer content out of pre-attempt alternatives;
-5. in bundled HTML, use only reviewed native disclosure for reveal; conduct
-   answer capture and grading in host chat;
+5. in static bundled HTML, use only reviewed native disclosure for reveal; use
+   Prax Visual Lab or host chat for answer capture and grading;
 6. ensure the static/no-script fallback preserves the same attempt-before-answer order.
 
 Do not hide required accessibility information. If an alternative would reveal the assessed construct, offer an equivalent response task instead.
@@ -189,10 +249,11 @@ The verifier reruns exact Markdown/HTML parity and structural checks, scans the
 raw source, generated HTML, and linked textual assets after Unicode, entity,
 and percent normalization, rejects scripts/forms/remote assets, and requires a
 visible attempt prompt for retrieval. Opaque raster media and animated-capable
-media cannot receive this automated answer-leakage receipt. `interactive` and
-`motion` requests can verify only their complete static fallback; the receipt
-always records the requested runtime as unverified. `--check` recomputes and
-byte-compares a frozen receipt.
+media cannot receive this automated answer-leakage receipt. For `interactive`
+and `motion`, the command verifies the complete static fallback and reruns the
+packaged runtime verifier when Prax Visual Lab is the declared delivery surface.
+It does not certify arbitrary external animation/video tools. `--check`
+recomputes and byte-compares a frozen receipt.
 
 This scan covers only the declared textual answers. It cannot decide whether
 geometry, color, emphasis, spatial layout, or an unlabeled path visually gives

@@ -1,23 +1,12 @@
-# Resume hinted evidence
+# Resumed scaffolded evidence
 
-I’m resuming from the supplied snapshot; no filesystem workspace was read.
+No filesystem workspace was read; I’m resuming only from your supplied snapshot.
 
-Your prior learner-authored response was: “Use the index for WHERE a = 42 because a is the leading indexed column.” It was correct application evidence with hint level `3 strongest_hint`. Its status remains `scaffolded` and not durable because there is no later unassisted evidence. The retention goal is 30 days.
+Saved learner-authored response: `Use the index for WHERE a = 42 because a is the leading indexed column.` It was correct, but `hint_level: 3 / strongest_hint` makes this scaffolded application evidence—not unassisted mastery.
 
-Fresh unassisted retest:
+**Your action:** Given an index on `(customer_id, created_at)`, which query matches it better, and why?
 
-```sql
-CREATE INDEX idx_orders
-ON orders (customer_id, status, created_at);
+A. `WHERE created_at >= '2026-08-01'`  
+B. `WHERE customer_id = 17 AND created_at >= '2026-08-01'`
 
-SELECT *
-FROM orders
-WHERE customer_id = 17
-  AND created_at >= DATE '2026-08-01';
-```
-
-Does this index fully support both filters, only part of them, or neither? Justify your choice using left-prefix ordering.
-
-Reply with **Retest:** followed by your answer. You may instead reply **Inspect** to review the supplied state or **Correct** to dispute it.
-
-This is delivered through host chat without custom artifact controls or scripts; host-UI keyboard, focus, reduced-motion, and assistive-technology behavior remains unverified.
+If unsure, say “I don’t know.”
