@@ -40,7 +40,7 @@ a side-effect-free CLI. Open [`TASKS.md`](TASKS.md) and start at
 smoke-test. Open [`CAPABILITIES.md`](CAPABILITIES.md) when the
 question is *what kinds of capability families `doca_caps` reports*.
 If DOCA is not installed yet, route to
-[`doca-setup`](../../doca-setup/SKILL.md) first.
+[`doca-setup`](../doca-setup/SKILL.md) first.
 
 ## Example questions this skill answers well
 
@@ -76,9 +76,9 @@ the worked example is one instance.
   worked example: *"save device + library + capability output to a
   file"*. Answered by the snapshot workflow in
   [`TASKS.md ## test`](TASKS.md#test) and consumed by
-  [`doca-debug ## test`](../../doca-debug/TASKS.md#test) step 3
+  [`doca-debug ## test`](../doca-debug/TASKS.md#test) step 3
   (read-only triple) and
-  [`doca-programming-guide ## debug`](../../doca-programming-guide/TASKS.md#debug).
+  [`doca-programming-guide ## debug`](../doca-programming-guide/TASKS.md#debug).
 - **"`doca_caps` returned nothing for capability Y — what does that
   mean?"** — worked example: *"empty output for RDMA"*. Answered by
   the empty-output interpretation rules in
@@ -92,7 +92,7 @@ need a side-effect-free way to ask "what does DOCA see on this host?"**
 before doing anything that changes state. Concretely:
 
 - An external developer who installed DOCA (or is using the public NGC
-  DOCA container per [`doca-setup ## no-install`](../../doca-setup/TASKS.md#no-install))
+  DOCA container per [`doca-setup ## no-install`](../doca-setup/TASKS.md#no-install))
   and wants to confirm the install can see hardware before writing code.
 - A platform operator deploying a DOCA service who wants a documented,
   read-only snapshot of *which DOCA libraries this host actually
@@ -100,8 +100,8 @@ before doing anything that changes state. Concretely:
 - An AI agent producing a *capability snapshot* artifact during the
   documented setup or programming-guide debug procedures (it's listed
   as the canonical first step in
-  [`doca-setup ## test`](../../doca-setup/TASKS.md#test) and
-  [`doca-programming-guide ## debug`](../../doca-programming-guide/TASKS.md#debug)).
+  [`doca-setup ## test`](../doca-setup/TASKS.md#test) and
+  [`doca-programming-guide ## debug`](../doca-programming-guide/TASKS.md#debug)).
 
 It is **not** for users debugging `doca_caps` itself, and **not** a
 substitute for the live public Capabilities Print Tool guide.
@@ -131,9 +131,9 @@ NGC DOCA container). Concretely:
 
 Do **not** load this skill for general DOCA orientation, library API
 work, or installation. For those, use
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md),
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md),
 the matching `libs/<library>` skill, or
-[`doca-setup`](../../doca-setup/SKILL.md).
+[`doca-setup`](../doca-setup/SKILL.md).
 
 ## What this skill provides
 
@@ -187,13 +187,13 @@ requests should not add:
 
 ## Related skills
 
-- [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md)
+- [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md)
   — routing to the public Capabilities Print Tool guide and the rest
   of the public DOCA documentation set.
-- [`doca-setup`](../../doca-setup/SKILL.md) — env preparation, install
+- [`doca-setup`](../doca-setup/SKILL.md) — env preparation, install
   verification (`doca_caps` is the canonical first step there), and
   the *I have no install yet* path with the public NGC DOCA container.
-- [`doca-programming-guide`](../../doca-programming-guide/SKILL.md) —
+- [`doca-programming-guide`](../doca-programming-guide/SKILL.md) —
   cross-library programming patterns, including the `## debug`
   procedure where the saved `doca_caps` snapshot is consumed.
 - The matching `libs/<library>` skill — for fine-grained,

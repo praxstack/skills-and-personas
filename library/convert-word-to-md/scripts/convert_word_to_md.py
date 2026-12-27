@@ -39,7 +39,6 @@ Exit codes:
 """
 import argparse
 import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -202,8 +201,6 @@ def convert_one(md, source: Path, dest_dir: Path) -> bool:
         return False
 
     try:
-        if dest_dir.exists():
-            shutil.rmtree(dest_dir)
         dest_dir.mkdir(parents=True, exist_ok=True)
         image_files = _extract_images(source, dest_dir / "img")
         text = _rewrite_image_refs(result.text_content, image_files)

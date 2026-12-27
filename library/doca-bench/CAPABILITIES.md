@@ -126,7 +126,7 @@ on its own.
 
 For the canonical DOCA version-detection chain, the four-way
 match rule, NGC container semantics, and the headers-win-over-docs
-rule, see [`doca-version`](../../doca-version/SKILL.md). The body
+rule, see [`doca-version`](../doca-version/SKILL.md). The body
 lives there; this skill does not duplicate it.
 
 **The `doca_bench`-specific overlay** is:
@@ -135,9 +135,9 @@ lives there; this skill does not duplicate it.
   DOCA Bench guide's prerequisites section. On older installs
   the binary is not present; the right answer for *"I can't
   find doca_bench"* is to confirm the installed version per
-  [`doca-version TASKS.md ## configure`](../../doca-version/TASKS.md#configure)
+  [`doca-version TASKS.md ## configure`](../doca-version/TASKS.md#configure)
   and, if `< 2.7.0`, route to
-  [`doca-setup`](../../doca-setup/SKILL.md) for an upgrade
+  [`doca-setup`](../doca-setup/SKILL.md) for an upgrade
   rather than recommending alternative tools.
 - **Granular build means the *available library* set is
   install-specific.** The public guide documents granular build
@@ -151,14 +151,14 @@ lives there; this skill does not duplicate it.
   and the companion app are shipped together; mixing a bench
   binary from one DOCA version with a companion app from
   another is unsupported and falls into the partial-install
-  layer of [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility).
+  layer of [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility).
 - **Output format stability is not contractually frozen.** The
   documented operating modes are stable; the exact textual
   layout of stdout, the CSV column order, and the screen-mode
   histogram rendering can shift across releases. Agents that
   need to consume bench output programmatically should prefer
   the structured helper per
-  [`doca-structured-tools-contract`](../../doca-structured-tools-contract/SKILL.md#schemas)
+  [`doca-structured-tools-contract`](../doca-structured-tools-contract/SKILL.md#schemas)
   when present and re-verify the textual layout against the
   user's installed version when absent.
 - **Per-platform support matrix per the public guide.** The
@@ -167,7 +167,7 @@ lives there; this skill does not duplicate it.
   but not BlueField-2). Do not copy a library-availability
   claim from one BlueField generation to another; re-read the
   public matrix per
-  [`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+  [`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
 
 ## Error taxonomy
 
@@ -185,7 +185,7 @@ in escalating order:
    (often a flag taken from prose / blog / older release).
    Routing: re-read `--help` on the installed binary, and the
    public DOCA Bench guide via
-   [`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools);
+   [`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools);
    do not guess.
 2. **Device-binding.** Invocation parses; bench cannot bind the
    target device. Cause: device PCIe address / IB name /
@@ -194,7 +194,7 @@ in escalating order:
    (`mlx5_core`, IB stack, etc.) is not loaded. Routing: first
    verify the device is visible to DOCA at all via
    [`doca-caps ## run`](../doca-caps/TASKS.md#run) and
-   [`doca-setup ## test`](../../doca-setup/TASKS.md#test); only
+   [`doca-setup ## test`](../doca-setup/TASKS.md#test); only
    re-attempt the bench invocation once the device is on the
    capability snapshot.
 3. **Library-precondition.** Device bound; bench refuses to
@@ -207,8 +207,8 @@ in escalating order:
    public guide's per-platform support matrix. Routing: bench's
    own query system per [`TASKS.md ## configure`](TASKS.md#configure)
    step 2 + the per-library skill (e.g.
-   [`doca-comch`](../../libs/doca-comch/SKILL.md),
-   [`doca-compress`](../../libs/doca-compress/SKILL.md)) for
+   [`doca-comch`](../doca-comch/SKILL.md),
+   [`doca-compress`](../doca-compress/SKILL.md)) for
    the library-internal capability rules.
 4. **Workload-precondition.** Library exercisable; the workload
    shape is invalid for the library. Cause: a data provider
@@ -243,13 +243,13 @@ in escalating order:
       precision-latency percentile breakdown) alongside any
       single number.
 6. **Version.** Cross-cutting partial-install / mixed-version
-   layer per [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility).
+   layer per [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility).
    Symptoms: bench binary version disagrees with `doca_caps
    --version` or `pkg-config --modversion doca-common`,
    companion-app version disagrees with the bench-host version,
    public guide version the operator is reading disagrees with
    the install. Routing: walk
-   [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    before any further investigation.
 7. **Cross-cutting.** The cause is below DOCA — driver /
    firmware / NUMA / hugepages / OS. Symptoms that do not fit
@@ -257,8 +257,8 @@ in escalating order:
    on one NUMA node, latency spikes correlated with kernel-
    thread scheduling, throughput tied to firmware version
    independent of DOCA version). Routing: hand off to
-   [`doca-debug ## debug`](../../doca-debug/SKILL.md) and
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug);
+   [`doca-debug ## debug`](../doca-debug/SKILL.md) and
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug);
    the bench surface has reached its limit.
 
 `doca_bench` does not *itself* participate in the cross-library
@@ -266,7 +266,7 @@ in escalating order:
 C API; bench is a CLI driving libraries, not a library call. For
 the cross-library `DOCA_ERROR_*` taxonomy and the program-side
 debug order, see
-[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
 
 ## Observability
 
@@ -306,14 +306,14 @@ itself**, plus the built-in query system. Specifically:
 
 For the cross-cutting env-side observability primitives
 (representor enumeration, `devlink dev show`, `mlxconfig`) see
-[`doca-setup CAPABILITIES.md ## Observability`](../../doca-setup/CAPABILITIES.md#observability).
+[`doca-setup CAPABILITIES.md ## Observability`](../doca-setup/CAPABILITIES.md#observability).
 For the program-side observability surface (DOCA log levels,
 `DOCA_LOG_LEVEL`, `--sdk-log-level`) see
-[`doca-programming-guide CAPABILITIES.md ## Observability`](../../doca-programming-guide/CAPABILITIES.md#observability).
+[`doca-programming-guide CAPABILITIES.md ## Observability`](../doca-programming-guide/CAPABILITIES.md#observability).
 
 ## Safety policy
 
-> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
+> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
 
 `doca_bench` is a measurement tool and a more powerful surface
 than `doca_caps`; it *does* allocate buffers, bind devices, and
@@ -362,7 +362,7 @@ out-of-band channel. The safety rules:
 
 The single canonical public source for `doca_bench` is the
 **DOCA Bench** page on `docs.nvidia.com`, reachable through
-[`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+[`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
 Do not invent flags, scenario names, attribute names, metric
 names, or supported library entries beyond what that page
 documents — and re-verify against `--help` on the user's

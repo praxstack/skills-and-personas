@@ -10,7 +10,7 @@ Read this file when the loader sent you here from
 capabilities (install, configure, build, modify, run, test, debug,
 use) see [TASKS.md](TASKS.md). For where the underlying public
 documentation and installed package paths live, defer to
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md) — do
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md) — do
 not duplicate URLs or install paths in this file.
 
 ## Pattern overview
@@ -154,7 +154,7 @@ DO belong here because they are GPI-specific:
 
 For the canonical DOCA version-detection chain, the four-way
 match rule, NGC container semantics, and the headers-win-over-docs
-rule, see [`doca-version`](../../doca-version/SKILL.md). The body
+rule, see [`doca-version`](../doca-version/SKILL.md). The body
 lives there; this skill does not duplicate it.
 
 **The GPI-specific overlay** is:
@@ -174,13 +174,13 @@ lives there; this skill does not duplicate it.
   installed CUDA Toolkit version is a second axis. The
   authoritative DOCA ↔ CUDA pairing for a given DOCA release
   lives in the release notes; route through
-  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md)
+  [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md)
   for the release-notes URL pattern rather than quoting a CUDA
   version pin from agent memory.
 - **`doca-gpi.pc` plus `doca-gpunetio.pc` plus `doca-dpa.pc`
   plus `doca-verbs.pc` must all match `doca_caps --version`** at
   the four-way-match check (per
-  [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility)).
+  [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility)).
   `dependencies/meson.build` lists `doca-dpa`, `doca-gpunetio`,
   and `doca-verbs` (plus the `libmlx5` / `libibverbs` externals)
   as GPI's DOCA dependencies; a partial install where one of
@@ -188,8 +188,8 @@ lives there; this skill does not duplicate it.
   common partial-install pattern for GPI users.
   On disagreement, stop before building or running GPI, identify
   every divergent `.pc` or install-version source, and use
-  [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
-  plus [`doca-setup`](../../doca-setup/SKILL.md) to look up and
+  [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
+  plus [`doca-setup`](../doca-setup/SKILL.md) to look up and
   repair the platform-specific package set. Re-run the complete
   match after repair; do not proceed with a mismatched stack.
 - **The closest public docs surface for the GPU-side handoff is
@@ -203,7 +203,7 @@ lives there; this skill does not duplicate it.
   [DOCA SDK index](https://docs.nvidia.com/doca/sdk/) is the
   authoritative starting point for whether a *GPI*-specific
   page now exists; route through
-  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md)
+  [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md)
   for the up-to-date URL pattern rather than quoting a URL
   literal from agent memory.
 
@@ -211,7 +211,7 @@ lives there; this skill does not duplicate it.
 
 The cross-library `DOCA_ERROR_*` taxonomy (what each family
 means and which debug layer it routes to) lives in
-[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
 The GPI-specific overlay names the families the agent will see
 most often from `doca_gpi_*` calls and what they specifically
 indicate:
@@ -223,12 +223,12 @@ indicate:
 | `DOCA_ERROR_NO_MEMORY` | `doca_gpi_create` failed to allocate internal state | Inspect the system's available memory; this is rarely an application bug, usually a host-side resource issue |
 | `DOCA_ERROR_INITIALIZATION` | `doca_gpi_create` failed to initialize internal state | Same as above — inspect host resources |
 | `DOCA_ERROR_IN_USE` | `doca_gpi_destroy` ran while domains or channels are still alive | Destroy every channel (`doca_gpi_channel_destroy`) and domain (`doca_gpi_domain_destroy`), and detach mmaps (`doca_gpi_domain_detach_mmap`), before destroying the GPI instance |
-| `DOCA_ERROR_NOT_SUPPORTED` | The installed DOCA version does not export the requested `doca_gpi_*` symbol, or the device does not support the GPU datapath this code requires | Confirm the symbol exists in the installed headers per [`## Version compatibility`](#version-compatibility); confirm GPU-datapath support on the device via `doca_caps` ([`doca-caps`](../../tools/doca-caps/SKILL.md)) |
-| `DOCA_ERROR_DRIVER` | The layer below DOCA (mlx5 driver, firmware, the verbs / RDMA stack GPI depends on) reported a failure | Stop. This is not a GPI-spec problem. Capture `dmesg | tail` and `mlxconfig -d <pcie> q`; route to [`doca-debug TASKS.md ## debug`](../../doca-debug/TASKS.md#debug) layer 7 |
+| `DOCA_ERROR_NOT_SUPPORTED` | The installed DOCA version does not export the requested `doca_gpi_*` symbol, or the device does not support the GPU datapath this code requires | Confirm the symbol exists in the installed headers per [`## Version compatibility`](#version-compatibility); confirm GPU-datapath support on the device via `doca_caps` ([`doca-caps`](../doca-caps/SKILL.md)) |
+| `DOCA_ERROR_DRIVER` | The layer below DOCA (mlx5 driver, firmware, the verbs / RDMA stack GPI depends on) reported a failure | Stop. This is not a GPI-spec problem. Capture `dmesg | tail` and `mlxconfig -d <pcie> q`; route to [`doca-debug TASKS.md ## debug`](../doca-debug/TASKS.md#debug) layer 7 |
 
 Quote `doca_error_get_descr()` verbatim — do not paraphrase. The
 cross-cutting debug ladder
-([`doca-debug TASKS.md ## debug`](../../doca-debug/TASKS.md#debug))
+([`doca-debug TASKS.md ## debug`](../doca-debug/TASKS.md#debug))
 is the canonical layered diagnosis path that the agent escalates
 to once the GPI-specific cause has been narrowed.
 
@@ -276,14 +276,14 @@ problem.
 For cross-cutting observability primitives (`--sdk-log-level`,
 the `doca-<lib>-trace` build flavor, the `DOCA_LOG_LEVEL` env
 var) see
-[`doca-debug CAPABILITIES.md ## Observability`](../../doca-debug/CAPABILITIES.md#observability).
+[`doca-debug CAPABILITIES.md ## Observability`](../doca-debug/CAPABILITIES.md#observability).
 For the install-tree observability (logger names, package
 layout) defer to
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md).
 
 ## Safety policy
 
-> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
+> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
 
 GPI's safety surface is **GPU-side initiator**: a CUDA kernel
 that has been handed a `doca_gpu_gpi_channel*` can issue RDMA
@@ -326,7 +326,7 @@ itself — `mlxconfig`-class writes, firmware burns, BlueField BFB
 reflash, host kernel boot parameters (IOMMU mode is particularly
 load-bearing for GPUDirect-style memory mapping) — the
 cross-cutting meta-policy in
-[`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md)
+[`doca-hardware-safety`](../doca-hardware-safety/SKILL.md)
 applies without modification. GPI does not redefine those rules;
 the agent walks the hardware-safety ladder first whenever the
 symptom involves device state, then the GPI overlay above for
@@ -358,9 +358,9 @@ topics the agent will get asked but should route elsewhere:
   RDMI is the DPA case. The CLASS of "accelerator-initiated
   one-sided RDMA" applies to both.
 - **Cross-library `DOCA_ERROR_*` taxonomy** — owned by
-  [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+  [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
   This skill adds the GPI overlay, not the taxonomy itself.
 - **Cross-library capability-snapshot tooling** — owned by
-  [`doca-caps`](../../tools/doca-caps/SKILL.md). This skill
+  [`doca-caps`](../doca-caps/SKILL.md). This skill
   references the tool; it does not redefine its invocation
   patterns.

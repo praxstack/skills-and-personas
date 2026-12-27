@@ -22,9 +22,9 @@ Routing for nearby "install" questions:
 
 - *"The binary isn't there — do I need to install something?"*
   → yes. Route to
-  [`doca-setup ## configure`](../../doca-setup/TASKS.md#configure)
+  [`doca-setup ## configure`](../doca-setup/TASKS.md#configure)
   for the DOCA install or to
-  [`doca-setup ## no-install`](../../doca-setup/TASKS.md#no-install)
+  [`doca-setup ## no-install`](../doca-setup/TASKS.md#no-install)
   for the NGC DOCA container path.
 - *"My device class is not DPA-capable — can I install a
   workaround?"* → no. Per the device-preconditions table in
@@ -46,7 +46,7 @@ the agent has to *configure* is the precondition + device-split
 Steps the agent should walk the user through, in order:
 
 1. **Confirm DOCA is installed and the device is DPA-capable.**
-   Run [`doca-setup ## test`](../../doca-setup/TASKS.md#test);
+   Run [`doca-setup ## test`](../doca-setup/TASKS.md#test);
    cross-check against the device-preconditions table in
    [`CAPABILITIES.md ## Capabilities and modes`](CAPABILITIES.md#capabilities-and-modes).
    If the device is BlueField-2 or pre-ConnectX-7, this is
@@ -90,7 +90,7 @@ Steps the agent should walk the user through, in order:
 
 For the canonical DOCA universal lifecycle that underlies
 program-side configuration (which the tool runs internally),
-see [`doca-programming-guide TASKS.md ## configure`](../../doca-programming-guide/TASKS.md#configure).
+see [`doca-programming-guide TASKS.md ## configure`](../doca-programming-guide/TASKS.md#configure).
 This skill is concerned with the *operator*-side configuration
 of the tool invocation, not the program-side lifecycle of
 `doca-flow` or `doca-dpa` underneath.
@@ -109,10 +109,10 @@ Routing for nearby "build" questions:
   Route to [`## install`](#install).
 - *"I want to build my own DPA-Flow perf harness."* → not a
   `doca_flow_dpa_perf` question. Route to
-  [`doca-programming-guide ## build`](../../doca-programming-guide/TASKS.md#build)
+  [`doca-programming-guide ## build`](../doca-programming-guide/TASKS.md#build)
   plus
   `doca-dpa ## build` and
-  [`doca-flow TASKS.md ## build`](../../libs/doca-flow/TASKS.md#build)
+  [`doca-flow TASKS.md ## build`](../doca-flow/TASKS.md#build)
   for the library-specific build overlays. The tool is the
   shipped harness; a bespoke harness is a different artifact.
 - *"I want to extend the tool with a new workload axis."* →
@@ -193,7 +193,7 @@ verbatim command lines (per
    default values, ranges, sweep families** read `--help`
    on the installed binary and the shipped README plus the
    public DOCA Flow DPA Perf guide via
-   [`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+   [`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
    Do **not** invent any of these.
 
 When recording the run for downstream consumers, write down:
@@ -229,8 +229,8 @@ just one workload):
 | Smoke completed; Kops/sec is far below datasheet headline | Could be cold pipeline, wrong workload shape, wrong device class for this DPA, or actually-right for this install. Do not assume datasheet first. | Confirm warmup applied per [`CAPABILITIES.md ## Error taxonomy`](CAPABILITIES.md#error-taxonomy) layer 5; re-check the workload-shape axes per [`## configure`](#configure) step 5; only then question hardware. |
 | Per-iteration variance fails the acceptance criterion supplied by the shipped README or the benchmark owner | Steady-state not reached or outlier-dominated | Lengthen the run via the documented `num-iterations` control; if still volatile, isolate the device from other workloads; consider NUMA pinning. Do not invent a variance threshold. |
 | Self-test path-selector sentinel does not appear on the wire | Traffic was not sent during the pause, or the configured ports do not match the operator's traffic generator | Re-walk the README's self-test section; confirm the tcpdump filter matches the configured device. |
-| Same invocation produces different numbers on two hosts at the same DOCA version | NUMA / firmware / driver delta below DOCA | Walk axis 2 environment (cores / threads / NUMA) and the version layer per [`doca-version TASKS.md ## test`](../../doca-version/TASKS.md#test) before blaming the tool. |
-| Same invocation produces different numbers on the same host across DOCA versions | This *is* a regression signal — provided both four-tuples are captured | Cross-link the two baselines, name the changed fields, route to [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug) for the version-delta diagnosis. |
+| Same invocation produces different numbers on two hosts at the same DOCA version | NUMA / firmware / driver delta below DOCA | Walk axis 2 environment (cores / threads / NUMA) and the version layer per [`doca-version TASKS.md ## test`](../doca-version/TASKS.md#test) before blaming the tool. |
+| Same invocation produces different numbers on the same host across DOCA versions | This *is* a regression signal — provided both four-tuples are captured | Cross-link the two baselines, name the changed fields, route to [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug) for the version-delta diagnosis. |
 | DPA-perf number vs host-side Flow-perf number are compared without naming the tool | This is the cross-tool apples-to-oranges failure | Restate which number came from which tool; the two are not interchangeable per [`CAPABILITIES.md ## Capabilities and modes`](CAPABILITIES.md#capabilities-and-modes). |
 
 The agent's rule: every change to the invocation re-opens the
@@ -287,11 +287,11 @@ layers in order:
 6. **Self-test.** If self-test was enabled and failed,
    re-walk the README's self-test section.
 7. **Version.** Walk
-   [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    end-to-end.
 8. **Cross-cutting.** Hand off to
-   [`doca-debug ## debug`](../../doca-debug/SKILL.md) and
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug).
+   [`doca-debug ## debug`](../doca-debug/SKILL.md) and
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug).
 
 In every case: **quote what the tool reported**, including
 the iteration-stats block and the self-test output if it
@@ -339,18 +339,18 @@ skill's name.
   [`doca-flow-tune`](../doca-flow-tune/SKILL.md). Optimization
   is downstream of measurement.
 - **install DOCA** ⇒
-  [`doca-setup ## configure`](../../doca-setup/TASKS.md#configure)
-  and [`## no-install`](../../doca-setup/TASKS.md#no-install).
+  [`doca-setup ## configure`](../doca-setup/TASKS.md#configure)
+  and [`## no-install`](../doca-setup/TASKS.md#no-install).
 - **write a doca-flow / doca-dpa application** ⇒
-  [`doca-flow`](../../libs/doca-flow/SKILL.md) +
+  [`doca-flow`](../doca-flow/SKILL.md) +
   `doca-dpa`, layered on
-  [`doca-programming-guide`](../../doca-programming-guide/SKILL.md).
+  [`doca-programming-guide`](../doca-programming-guide/SKILL.md).
   The tool is the shipped harness; a bespoke application is
   a different artifact.
 - **streaming telemetry / live metrics export** ⇒ not a
   feature of this tool. The DOCA Telemetry Service (DTS) is
   the documented telemetry surface; routing belongs in
-  [`doca-public-knowledge-map ## DOCA services`](../../doca-public-knowledge-map/SKILL.md#doca-services).
+  [`doca-public-knowledge-map ## DOCA services`](../doca-public-knowledge-map/SKILL.md#doca-services).
 
 ## Command appendix
 
@@ -362,7 +362,7 @@ Flow DPA Perf guide.
 
 **Infra-aware preamble (every row below).** Per the bundle's
 detect → prefer → fall back → report contract documented in
-[`doca-structured-tools-contract ## The agent behavior contract`](../../doca-structured-tools-contract/SKILL.md#the-agent-behavior-contract),
+[`doca-structured-tools-contract ## The agent behavior contract`](../doca-structured-tools-contract/SKILL.md#the-agent-behavior-contract),
 the agent should:
 
 1. Probe for the matching structured helper FIRST
@@ -373,9 +373,9 @@ the agent should:
 3. If the probe fails, fall back to the manual command in
    the row.
 4. The schemas the structured tools emit are defined in
-   [`doca-structured-tools-contract ## Schemas`](../../doca-structured-tools-contract/SKILL.md#schemas);
+   [`doca-structured-tools-contract ## Schemas`](../doca-structured-tools-contract/SKILL.md#schemas);
    the version-handling semantics are owned by
-   [`doca-version`](../../doca-version/SKILL.md).
+   [`doca-version`](../doca-version/SKILL.md).
 
 | Purpose (class) | Invocation (shape) | Owning step | Reads as healthy when … |
 | --- | --- | --- | --- |
@@ -400,9 +400,9 @@ Three cross-cutting rules for this appendix:
 - **Cross-link instead of duplicate.** Cross-cutting
   commands (`pkg-config --modversion`, `doca_caps --list-devs`,
   `dmesg`, `mlxconfig -d <bdf> q`, `numactl --hardware`) live
-  in [`doca-debug TASKS.md ## Command appendix`](../../doca-debug/TASKS.md)
+  in [`doca-debug TASKS.md ## Command appendix`](../doca-debug/TASKS.md)
   and
-  [`doca-setup TASKS.md ## debug`](../../doca-setup/TASKS.md#debug);
+  [`doca-setup TASKS.md ## debug`](../doca-setup/TASKS.md#debug);
   the host-side Flow-perf commands live in
   [`doca-flow-perf`](../doca-flow-perf/SKILL.md); the DPA
   programming-side commands live in
@@ -426,7 +426,7 @@ A few rules that apply across every verb in this file:
   from this tool is meaningful in.
 - This skill **assumes DPA-capable hardware and a healthy
   DOCA install**. If either is in doubt, route to
-  [`doca-setup`](../../doca-setup/SKILL.md),
-  [`doca-version`](../../doca-version/SKILL.md), or
+  [`doca-setup`](../doca-setup/SKILL.md),
+  [`doca-version`](../doca-version/SKILL.md), or
   [`doca-flow-perf`](../doca-flow-perf/SKILL.md) (for the
   host / DPU-CPU path) before running anything else here.

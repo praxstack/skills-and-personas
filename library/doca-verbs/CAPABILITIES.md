@@ -16,7 +16,7 @@ Read this file when the loader sent you here from
 capabilities (configure, build, modify, run, test, debug) see
 [TASKS.md](TASKS.md). For where the underlying public
 documentation and installed package paths live, defer to
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md) —
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md) —
 do not duplicate URLs or install paths in this file.
 
 ## Pattern overview
@@ -130,7 +130,7 @@ matching `doca_verbs_device_attr_get_*` for what the user wants:
   `_get_ts_free_running_clock_frequency`.
 
 Per the cross-cutting rule in
-[`doca-version CAPABILITIES.md ## Observability`](../../doca-version/CAPABILITIES.md#observability),
+[`doca-version CAPABILITIES.md ## Observability`](../doca-version/CAPABILITIES.md#observability),
 the cap-query is the runtime authority — the public docs are the
 *promise*, the cap-query is the *reality*. **Free the attribute
 handle when done** with `doca_verbs_device_attr_free` (failing to
@@ -175,7 +175,7 @@ level for work the higher-level library already covers is not free.
 
 For the canonical DOCA version-detection chain, the four-way match
 rule, NGC container semantics, and the headers-win-over-docs rule,
-see [`doca-version`](../../doca-version/SKILL.md). The body lives
+see [`doca-version`](../doca-version/SKILL.md). The body lives
 there; this skill does not duplicate it.
 
 **The raw-verbs-specific overlay** is:
@@ -191,7 +191,7 @@ there; this skill does not duplicate it.
   the user upgraded `doca-verbs` independently of the rest of
   DOCA; the cap-query at runtime can then return values the
   higher-level library does not honor. Route to
-  [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+  [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
   layer 2 before any verbs-layer diagnosis.
 - **The DOCA Verbs surface ships under the EXPERIMENTAL ABI tier
   on this release.** Per the source-tree split observable in the
@@ -203,7 +203,7 @@ there; this skill does not duplicate it.
   pin against the release the user is actually building on.
 - **Use the cap-query at runtime, not at configure time alone.**
   Per the cross-cutting rule in
-  [`doca-version CAPABILITIES.md ## Observability`](../../doca-version/CAPABILITIES.md#observability),
+  [`doca-version CAPABILITIES.md ## Observability`](../doca-version/CAPABILITIES.md#observability),
   the cap-query is the runtime authority for *"is this verb /
   opcode / WR flag / QP feature supported on this device + this
   DOCA version"*. For raw verbs the surface is wide enough that
@@ -216,13 +216,13 @@ there; this skill does not duplicate it.
   authoritative truth for what the *built* library exposes. The
   agent must not assert a symbol exists without confirming it
   there — per the headers-win-over-docs rule in
-  [`doca-version`](../../doca-version/SKILL.md).
+  [`doca-version`](../doca-version/SKILL.md).
 
 ## Error taxonomy
 
 The cross-library `DOCA_ERROR_*` taxonomy (what each family means
 and which debug layer it routes to) lives in
-[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
 The raw-verbs-specific overlay names the families the agent will
 see most often from `doca_verbs_*` calls and what they specifically
 indicate:
@@ -232,7 +232,7 @@ indicate:
 | `DOCA_ERROR_BAD_STATE` | Lifecycle violation in verbs terms — e.g., `doca_verbs_qp_create` called before `doca_verbs_pd_create`; WR submit (`doca_verbs_bridge_post_send` / `_post_recv` / `_post_srq_recv`) called before the QP transition the verbs surface requires; MR destroyed before context destroy; `doca_verbs_qp_modify` called with an out-of-order state transition | Walk the lifecycle in [`## Capabilities and modes`](#capabilities-and-modes) object-model section; confirm each step's preconditions BEFORE retrying. The QP state machine is exposed directly via `doca_verbs_qp_modify` + the `doca_verbs_qp_attr_set_current_state` / `_set_next_state` pair; misordered transitions return `BAD_STATE` and the right response is to query the current state via `doca_verbs_qp_query` and re-walk |
 | `DOCA_ERROR_NOT_SUPPORTED` | The verb / opcode / WR flag / QP attribute / SRQ option / AH attribute / CC-group hint / Ethernet-queue option the user requested is not on this device + firmware + DOCA version | Run `doca_verbs_query_device` against the active `doca_devinfo`; inspect the matching `doca_verbs_device_attr_get_*`; if the feature flag is false (or the max is zero), that is the answer — climb back up to the matching higher-level library if it covers a viable alternative |
 | `DOCA_ERROR_INVALID_VALUE` | Bad WR flags / opcode / address-handle parameter / WR field that the runtime rejects at submit time; `doca_verbs_qp_modify` with mutually-exclusive attributes set; `doca_verbs_ah_attr_set_*` with an SGID index out of range; `doca_verbs_cq_attr_set_cq_size` with a size beyond the device max | Re-check the user's WR / attribute construction against the headers; do not assume the libibverbs field layout transfers — this is one of the highest-frequency raw-verbs program bugs. For sizing rejections, re-run the matching `doca_verbs_device_attr_get_*` cap-query |
-| `DOCA_ERROR_NOT_PERMITTED` | Missing privileges to open the device, register the MR, or transition the QP — usually a host-side env issue (RDMA stack module loads, user group, ulimits) | Route to [`doca-setup TASKS.md ## debug`](../../doca-setup/TASKS.md#debug) — the layer below the verbs API is the suspect |
+| `DOCA_ERROR_NOT_PERMITTED` | Missing privileges to open the device, register the MR, or transition the QP — usually a host-side env issue (RDMA stack module loads, user group, ulimits) | Route to [`doca-setup TASKS.md ## debug`](../doca-setup/TASKS.md#debug) — the layer below the verbs API is the suspect |
 | `DOCA_ERROR_IO_FAILED` | Work-request completed with error status. **The submit return is not the answer; the completion-queue entry is.** The agent MUST direct the user to inspect the CQE's error field for the specific cause | Drain the CQ (via `doca_pe_progress` if using the DOCA progress engine, or via `doca_verbs_bridge_poll_cq` if using the manual path, or via `doca_verbs_get_cq_event` if using completion-channel delivery); read the CQE error field verbatim; then map THAT to the next action |
 
 The agent's rule: **never recommend a retry loop on `DOCA_ERROR_*`
@@ -243,7 +243,7 @@ scale.
 
 Quote `doca_error_get_descr()` verbatim — do not paraphrase. The
 cross-cutting debug ladder
-([`doca-debug ## debug`](../../doca-debug/TASKS.md#debug)) is the
+([`doca-debug ## debug`](../doca-debug/TASKS.md#debug)) is the
 canonical layered diagnosis path that the agent escalates to once
 the raw-verbs-specific cause has been narrowed.
 
@@ -321,16 +321,16 @@ Five primary signals the agent should reach for:
 
 For cross-cutting observability primitives (`--sdk-log-level`, the
 `doca-<lib>-trace` build flavor, the `DOCA_LOG_LEVEL` env var) see
-[`doca-debug CAPABILITIES.md ## Observability`](../../doca-debug/CAPABILITIES.md#observability)
+[`doca-debug CAPABILITIES.md ## Observability`](../doca-debug/CAPABILITIES.md#observability)
 and the foundation log surface in
 [`doca-common CAPABILITIES.md ## log`](../doca-common/CAPABILITIES.md#log).
 For the install-tree observability (logger names, package layout)
 defer to
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md).
 
 ## Safety policy
 
-> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
+> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
 
 Raw verbs' safety surface centers on **one rule that has no
 equivalent at the higher-level DOCA-library tier**: **do not mix
@@ -385,7 +385,7 @@ Additional rules:
   that involves a `mlxconfig`-class firmware-stored configuration
   change (e.g., enabling/disabling a specific QP feature at the
   device level) follows the meta-policy in
-  [`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md) —
+  [`doca-hardware-safety`](../doca-hardware-safety/SKILL.md) —
   pre-flight inventory, OOB access, maintenance window, cold
   power cycle, replica-first, rollback documented.
 
@@ -417,15 +417,15 @@ elsewhere:
   Core context lifecycle and the PE drive loop; it does not
   redefine them.
 - **Cross-library `DOCA_ERROR_*` taxonomy** — owned by
-  [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+  [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
   This skill adds the raw-verbs overlay, not the taxonomy itself.
 - **Cross-cutting debug ladder** (install / version / build / link
   / runtime / program / driver) — owned by
-  [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug). This
+  [`doca-debug ## debug`](../doca-debug/TASKS.md#debug). This
   skill's `## debug` redirects there for layers 1-4 and layer 7;
   layers 5-6 carry the raw-verbs-specific overlay.
 - **Cross-library `doca_caps` invocation patterns** — owned by
-  [`doca-caps`](../../tools/doca-caps/SKILL.md). This skill
+  [`doca-caps`](../doca-caps/SKILL.md). This skill
   references the *raw-verbs capability query family*
   (`doca_verbs_query_device` + `doca_verbs_device_attr_get_*`),
   which is per-library; the *cross-library capability snapshot

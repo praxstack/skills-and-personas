@@ -34,6 +34,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `agentic-eval` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `agentic-os` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `agentic-workflows` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `agentmail` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `ai-first-engineering` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `ai-prompt-engineering-safety-review` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `ai-ready` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -56,8 +57,9 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `api-connector-builder` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `api-design` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `appinsights-instrumentation` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `apple` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `apple-appstore-reviewer` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `apple-notes` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
+| `apple-reminders` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `application-form-filler` | [paramchoudhary/ResumeSkills](https://github.com/paramchoudhary/ResumeSkills) | MIT |
 | `arch-linux-triage` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `architecture-blueprint-generator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -114,7 +116,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `bigquery-pipeline-audit` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `blender-modeler` | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT |
 | `blender-motion-state-inspection` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
-| `blockchain` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `blueprint` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `boost-prompt` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `brag-sheet` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -164,12 +165,14 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `click-path-audit` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `clickhouse-io` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `cloud-design-patterns` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `cloudflare-temporary-deploy` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `code-exemplars-blueprint-generator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `code-improver` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `code-maturity-assessor` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `code-review-and-quality` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `code-simplification` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `code-tour` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `codebase-inspection` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `codebase-memory-mcp` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `codebase-onboarding` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `codehealth-mcp` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
@@ -179,7 +182,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `comment-code-generate-a-tutorial` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `commit-archaeologist` | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | Apache-2.0 |
 | `commit-message-storyteller` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `communication` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `competitive-platform-analysis` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `competitive-report-structure` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `competitor-ad-intelligence` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -273,7 +275,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `dashboard-builder` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `data-breach-blast-radius` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `data-designer` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `data-science` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `data-scraper-agent` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `data-throughput-accelerator` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `database-migrations` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
@@ -416,8 +417,8 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `ef-core` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `efcore-d2-db-diagram` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `em-dash` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `email` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `email-drafter` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `email-inbox-triage` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `email-ops` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `embedded-captions` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `energy-procurement` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
@@ -427,7 +428,9 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `error-handling` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `eval-driven-dev` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `eval-harness` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `evaluating-llms-harness` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `everything-claude-code` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `evm` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `evm-token-decimals` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `exa-search` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `exam-ready` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -439,12 +442,13 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `faceless-explainer` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `fal-ai-media` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `fastapi-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `fastmcp` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `fedora-linux-triage` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `figma` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `finalize-agent-prompt` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `finance` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `finance-billing-ops` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | MIT |
+| `findmy` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `finnish-humanizer` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `firebase-apk-scanner` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `first-ask` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -492,18 +496,24 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `geometry-nodes` | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT |
 | `gh-attach` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `gh-cli` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
+| `gif-search` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `git-commit` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `git-flow-branch-creator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `git-workflow` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `git-workflow-and-versioning` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
-| `github` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `github-actions-efficiency` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `github-actions-hardening` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `github-actions-runtime-upgrade-conventions` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `github-auth` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
+| `github-code-review` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `github-codespaces-efficiency` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `github-copilot-starter` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `github-issue-to-pr` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
+| `github-issues` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `github-ops` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `github-pr-workflow` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `github-release` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `github-repo-management` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `github-triage` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `gitmoji` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `go-mcp-server-generator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -535,6 +545,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `hermes-imports` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `hexagonal-architecture` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `high-end-visual-design` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT |
+| `himalaya` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `holohub-app-lifecycle` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `holohub-debug-build-run` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `holohub-module-lifecycle` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
@@ -557,6 +568,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `hsb-ip-packetizer` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `hsb-setup` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `hsb-test` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
+| `huggingface-hub` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `hyperframes-animation` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `hyperframes-cli` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
@@ -564,12 +576,14 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `hyperframes-creative` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `hyperframes-keyframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `hyperframes-registry` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
+| `hyperliquid` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `idea-refine` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `image-annotations` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `image-manipulation-image-magick` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `image-to-code` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT |
 | `imagegen-frontend-mobile` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT |
 | `imagegen-frontend-web` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT |
+| `imessage` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `impediment-prioritization` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `import-infrastructure-as-code` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `incident-postmortem` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -603,48 +617,12 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `java-springboot` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `javascript-typescript-jest` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `javax-to-jakarta-migration` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `jetson-build-source` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-camera` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-clocks` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-fan` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-mgbe` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-nvpmodel` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-pcie` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-pinmux` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-uphy` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-customize-usb` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-derive-carrier` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-diagnostic` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-download-bsp` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-flash-image` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-generate-kb` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-headless-mode` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-inference-mem-tune` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-init-image` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-init-source` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-init-target` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-link-docs` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-llm-benchmark` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-llm-serve` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-memory-audit` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-optimize-memory` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-package` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-print-bsp-info` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-print-device-info` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-promote-image` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-quick-start` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-set-target` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-speculative-decoding` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-validate-image` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-video-benchmark` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-video-capability` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-video-pipeline` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-video-recipe` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `jetson-video-setup` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `jira-integration` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `job-description-analyzer` | [paramchoudhary/ResumeSkills](https://github.com/paramchoudhary/ResumeSkills) | MIT |
 | `jpa-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `json-canvas` | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | MIT |
+| `jupyter-live-kernel` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
+| `jupyter-notebook` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `knowledge-ops` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `kotlin-coroutines-flows` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `kotlin-exposed-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
@@ -675,6 +653,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `liquid-glass-design` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `literature-review` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `living-docs-governance` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `llama-cpp` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `llm-trading-agent-security` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `logistics-exception-management` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `lsp-setup` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -691,7 +670,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `mcore-run-on-slurm` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `mcore-split-pr` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `mcore-testing` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
-| `mcp` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `mcp-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 (LICENSE.txt in the skill) |
 | `mcp-cli` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `mcp-copilot-studio-server-generator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -703,7 +681,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `mcp-security-audit` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `mcp-server-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `md-to-docx` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `media` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `media-use` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `meeting-minutes` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `memory-leak-debugging` | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | BSD-3-Clause |
@@ -722,7 +699,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `mkdocs-translations` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `ml-adoption-playbook` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `mle-workflow` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
-| `mlops` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `modern-cpp` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `modern-python` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 |
@@ -802,12 +778,13 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `nextjs-turbopack` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `nodejs-keccak256` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `noob-mode` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `note-taking` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `nuget-manager` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `nutrient-document-processing` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `nuxt4-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `nvidia-skill-finder` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
+| `obliteratus` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `observability-and-instrumentation` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
+| `obsidian` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `obsidian-bases` | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | MIT |
 | `obsidian-markdown` | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | MIT |
 | `offer-comparison-analyzer` | [paramchoudhary/ResumeSkills](https://github.com/paramchoudhary/ResumeSkills) | MIT |
@@ -815,10 +792,12 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `omniverse-realtime-viewer` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `omniverse-usd-performance-tuning` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `onboard-context-matic` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `one-three-one-rule` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `oo-component-documentation` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `open-sourcing` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `openapi-to-application-code` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `openclaw-persona-forge` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `openhue` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `opensource-pipeline` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `openspec-apply-change` | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | MIT |
 | `openspec-archive-change` | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | MIT |
@@ -841,6 +820,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `orch-refine-code` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `ossfuzz` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `oversized-cursor` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
+| `page-agent` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `paidf-anomalygen` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `parallel-execution-optimizer` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `pdftk-server` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -874,6 +854,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `playwright-explore-website` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `playwright-generate-test` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `poka-yoke` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `polymarket` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `portfolio-case-study-writer` | [paramchoudhary/ResumeSkills](https://github.com/paramchoudhary/ResumeSkills) | MIT |
 | `portfolio-optimization` | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Apache-2.0 or CC-BY-4.0 |
 | `postgres-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
@@ -1026,6 +1007,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `semgrep-rule-variant-creator` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `seo` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `server-side-conversion-tracking` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `serving-llms-vllm` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `setup-cairo-contracts` | [OpenZeppelin/openzeppelin-skills](https://github.com/OpenZeppelin/openzeppelin-skills) | AGPL-3.0 |
 | `setup-my-iq` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `setup-solidity-contracts` | [OpenZeppelin/openzeppelin-skills](https://github.com/OpenZeppelin/openzeppelin-skills) | AGPL-3.0 |
@@ -1048,12 +1030,12 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `slicing-code-context` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `slides` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
 | `slideshow` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
-| `smart-home` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `snowflake-semanticview` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `social-graph-ranker` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
-| `social-media` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `social-publisher` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
+| `solana` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `solana-vulnerability-scanner` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
+| `songsee` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `soul-audit` | [garrytan/gbrain](https://github.com/garrytan/gbrain) | MIT |
 | `source-driven-development` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT |
 | `speak-summary` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -1072,6 +1054,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `ssma-console` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `steno-mode` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `stitch-design-taste` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT |
+| `stocks` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `stop-slop` | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | MIT |
 | `strategic-compact` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `structured-autonomy-generate` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -1252,9 +1235,9 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 (LICENSE.txt in the skill) |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT (stated in its README) |
 | `web-design-reviewer` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
-| `web-development` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `webapp-testing` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 (LICENSE.txt in the skill) |
 | `webmcpify` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `weights-and-biases` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `what-context-needed` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `windows-desktop-e2e` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `winmd-api-search` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
@@ -1268,5 +1251,7 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `wycheproof` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `x-api` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `x-twitter-scraper` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
+| `xurl` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `yara-rule-authoring` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
+| `youtube-content` | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT |
 | `zeroize-audit` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |

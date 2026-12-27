@@ -48,7 +48,7 @@ you say "done".
 ## Verify
 
 The behavior spec lives in
-[`agent_skills/evals/thinking-out-loud/`](../evals/thinking-out-loud/).
+[`agent_skills/evals/thinking-out-loud/`](.).
 Run each prompt in `evals.json` in a fresh session with the skill
 installed and check the listed expectations; `trigger-cases.json` covers
 when the skill must and must not fire. The skill is prompt-only: no

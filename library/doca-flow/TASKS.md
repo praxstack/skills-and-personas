@@ -9,7 +9,7 @@ For the capability matrix, version compatibility, error taxonomy,
 observability, and safety policy these workflows assume, see
 [CAPABILITIES.md](CAPABILITIES.md). For docs, installed-DOCA layout, or
 release notes, route through
-[`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
+[`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md).
 Each verb describes the **shape of the workflow**, not a copy-paste
 recipe: walk the user through the steps in order, verifying preconditions
 before recommending the next call.
@@ -50,7 +50,7 @@ the environment is ready for pipe construction.
    Arm.** On a BlueField the hardware-steering plane is owned by only one
    side of the card. Read `INTERNAL_CPU_MODEL` from `mlxconfig -d <pcie> q`
    (the `mlxconfig` command is owned by
-   [`doca-debug`](../../doca-debug/TASKS.md#command-appendix)):
+   [`doca-debug`](../doca-debug/TASKS.md#command-appendix)):
    - `SEPARATED_HOST` → NIC mode; the steering plane lives on the **DPU
      Arm**, and the **x86 host function cannot start a Flow port** (it
      fails with the placement signature in
@@ -58,7 +58,7 @@ the environment is ready for pipe construction.
      `Failed to get hws cap` / `dest action ROOT … err -121`). On the host
      in this mode, STOP and route Flow work to the DPU Arm side, or change
      the card's mode through
-     [`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md) — do
+     [`doca-hardware-safety`](../doca-hardware-safety/SKILL.md) — do
      not proceed to pipe construction.
    - `EMBEDDED_CPU` (DPU mode), or a NIC whose opened function advertises
      a usable steering plane → placement is fine; continue.
@@ -312,7 +312,7 @@ doca_flow_cfg_destroy(cfg);
 DOCA-installed Linux environment (bare-metal, VM, or NGC container) where
 the agent can read the sample tree and `pkg-config --modversion doca-flow`
 resolves. If that precondition is not met, route to
-[`doca-setup ## no-install`](../../doca-setup/TASKS.md#no-install) *before*
+[`doca-setup ## no-install`](../doca-setup/TASKS.md#no-install) *before*
 offering any source. Do **not** author a Flow application from prose, in
 any language — ground rule #3 of [`AGENTS.md`](../../../AGENTS.md) and
 [`SKILL.md`](SKILL.md#what-this-skill-deliberately-does-not-ship) forbid
@@ -321,7 +321,7 @@ it; the result would not compile against a real install.
 ### Track 1 — C / C++ consumers (the canonical case)
 
 This is the universal *derive a custom first app from a sample* pattern in
-[`doca-programming-guide ## modify`](../../doca-programming-guide/TASKS.md#modify),
+[`doca-programming-guide ## modify`](../doca-programming-guide/TASKS.md#modify),
 with these Flow-specific overrides:
 
 - **Source sample (choose by the first-app shape).** Pick the sample whose
@@ -577,7 +577,7 @@ root cause that is either fixable in the spec or escalatable.
 > version / build / link / runtime / program / driver) and its tooling
 > (`gdb`, `valgrind`, `--sdk-log-level`, container-vs-native debug, core
 > dumps, Developer Forum escalation), see
-> [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug). Walk the
+> [`doca-debug ## debug`](../doca-debug/TASKS.md#debug). Walk the
 > cross-cutting ladder first when the symptom layer is unknown; this Flow
 > overlay layers on top once the symptom is confirmed inside the Flow API.
 
@@ -593,7 +593,7 @@ on a BlueField in `SEPARATED_HOST` / NIC mode, and it reproduces on
 *every* device in *both* `vnf` and `switch` modes. Route back to
 [`## configure`](#configure) step 2; the fix is to run Flow on the DPU Arm
 side or change the card's mode via
-[`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md) — never a
+[`doca-hardware-safety`](../doca-hardware-safety/SKILL.md) — never a
 pipe-spec edit.
 
 Walk in this order — do not skip steps:
@@ -607,35 +607,35 @@ Walk in this order — do not skip steps:
    to determine whether the pipe itself is healthy.
 3. **What's actually programmed / verbose logs third.** To inspect what
    the hardware actually has programmed, route to the
-   [`doca-flow-tune`](../../tools/doca-flow-tune/SKILL.md) sibling skill,
+   [`doca-flow-tune`](../doca-flow-tune/SKILL.md) sibling skill,
    which owns the programmed-state surface. For verbose runtime logging
    during active debugging, build/link the trace flavor
    (`pkg-config doca-flow-trace`) and run with `--sdk-log-level 70`; the
    runtime mechanics live in
-   [`doca-debug CAPABILITIES.md ## Observability`](../../doca-debug/CAPABILITIES.md#observability).
+   [`doca-debug CAPABILITIES.md ## Observability`](../doca-debug/CAPABILITIES.md#observability).
 4. **Error code mapping.** Any `DOCA_ERROR_*` returned during the
    investigation routes through the taxonomy in
    [`CAPABILITIES.md ## Error taxonomy`](CAPABILITIES.md#error-taxonomy).
    The cross-library taxonomy (which family routes to which debug layer)
    is owned by
-   [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy);
+   [`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy);
    this Flow file only adds the Flow-specific overlay.
 5. **Version sanity.** If a spec fails or behaves differently across
    sessions, confirm the installed DOCA version did not change. The
    four-source version-coherence check (`pkg-config --modversion doca-common`,
    `cat /opt/mellanox/doca/applications/VERSION`, `doca_caps --version`,
    BFB version) is owned by
-   [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug) Layer 2; the
+   [`doca-debug ## debug`](../doca-debug/TASKS.md#debug) Layer 2; the
    version-detection mechanics live in
-   [`doca-public-knowledge-map ## Where to find the version`](../../doca-public-knowledge-map/SKILL.md#where-to-find-the-version).
+   [`doca-public-knowledge-map ## Where to find the version`](../doca-public-knowledge-map/SKILL.md#where-to-find-the-version).
    A library upgrade between sessions is a common and easy-to-miss cause.
 6. **Escalation criteria.** If counters move correctly but observed
    behavior is still wrong AND what's programmed (step 3) matches the spec
    AND the version is unchanged, the bug is below the Flow API surface
    (driver or firmware). Stop attempting Flow-spec changes; capture state per
-   [`doca-debug ## test`](../../doca-debug/TASKS.md#test) (the read-only
+   [`doca-debug ## test`](../doca-debug/TASKS.md#test) (the read-only
    triple) and escalate via
-   [`doca-debug ## debug` *Where to ask for help*](../../doca-debug/TASKS.md#debug)
+   [`doca-debug ## debug` *Where to ask for help*](../doca-debug/TASKS.md#debug)
    to the public DOCA Developer Forum.
 
 ## flow-ct
@@ -692,7 +692,7 @@ policy, see
 | Slot | Value |
 | --- | --- |
 | pkg-config modules | CT adds no separate module: keep every companion module required by the parent Flow/DPDK build and include `doca-flow`; there is no `doca-flow-ct` module |
-| Version anchor | `pkg-config --modversion doca-flow` MUST equal `doca_caps --version`. Mismatch → escalate to [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug) layer 2 BEFORE diagnosing the CT layer itself |
+| Version anchor | `pkg-config --modversion doca-flow` MUST equal `doca_caps --version`. Mismatch → escalate to [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug) layer 2 BEFORE diagnosing the CT layer itself |
 | Header includes | Add `doca_flow_ct.h` to the doca-flow headers the parent [`## build`](#build) prescribes; it ships in the same `doca-sdk-flow` devel package |
 | `.pc` discovery | `pkg-config --list-all | grep doca-flow` confirms `doca-flow.pc` is visible to the build; there is no `doca-flow-ct.pc` to look for |
 
@@ -793,7 +793,7 @@ ladder:
 
 **rollback overlay.** A CT add is a pipeline-edit-class mutation (it extends
 an already-up stateless port; it does not touch firmware or eswitch mode), so
-the [`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md) overlay does
+the [`doca-hardware-safety`](../doca-hardware-safety/SKILL.md) overlay does
 NOT fire — CT follows the same snapshot-first rollback discipline as
 [`## rollback`](#rollback), with a CT-specific reversal. **Snapshot before
 mutate:** record the stateless pipe scheme the agent authored (names, root
@@ -878,7 +878,7 @@ modify-header, NAT-without-CT, hairpin attach. (CT
 additions route through [`## flow-ct`](#flow-ct) rollback overlay
 instead.)
 The
-[universal verification contract](../../doca-setup/CAPABILITIES.md#universal-verification-contract)
+[universal verification contract](../doca-setup/CAPABILITIES.md#universal-verification-contract)
 requires *"the rollback path is documented"* on every change-recommending
 answer.
 
@@ -890,7 +890,7 @@ attachment, miss-pipe linkage), (b) the per-pipe counter baseline
 and (c) the device cap snapshot the edit gated on (`doca_caps --list-devs`
 + Flow cap query results). For an independent view of what is actually
 programmed, route to
-[`doca-flow-tune`](../../tools/doca-flow-tune/SKILL.md). That record IS the
+[`doca-flow-tune`](../doca-flow-tune/SKILL.md). That record IS the
 rollback target.
 
 1. **Document the reverse-edit verb in the same answer that recommends the
@@ -903,7 +903,7 @@ rollback target.
    `doca_flow_monitor_destroy`, so the reversal is `doca_flow_pipe_destroy`
    + `doca_flow_pipe_create` with a `doca_flow_pipe_cfg` that does NOT call
    `doca_flow_pipe_cfg_set_monitor`.
-2. **Trigger from the [deploy-loop bridge](../../doca-setup/CAPABILITIES.md#deploy-loop-bridge--step-5-not-green-is-the-debug-loop-trigger).**
+2. **Trigger from the [deploy-loop bridge](../doca-setup/CAPABILITIES.md#deploy-loop-bridge--step-5-not-green-is-the-debug-loop-trigger).**
    The contract's smoke probe is constructor-time validation
    ([`## test`](#test) step 1) plus a counter read under traffic
    ([`## run`](#run) step 5). If it does not return green (counter
@@ -920,7 +920,7 @@ rollback target.
 
 Hardware changes (mode flip, SR-IOV, firmware) are NOT pipeline edits and
 route through
-[`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md)'s rollback
+[`doca-hardware-safety`](../doca-hardware-safety/SKILL.md)'s rollback
 discipline instead.
 
 ## Command appendix
@@ -935,12 +935,12 @@ binary or `pkg-config` against the installed `.pc`, not prose recall.
 | --- | --- | --- | --- |
 | Discover installed Flow version | `pkg-config --modversion doca-flow` | [`## configure`](#configure) step 1 | Matches the version pinned in other places (`doca_caps --version`, `applications/VERSION`). |
 | Discover Flow link flags (release flavor) | `pkg-config --cflags --libs doca-flow doca-common doca-dpdk-bridge libdpdk` | [`## build`](#build) | Returns the canonical `-l` list. `doca-flow` alone omits the companion DSOs → `undefined reference` / `DSO missing from command line`; pass every module the app calls. Hand-typed `-l` lines are the failure mode. |
-| Discover device + steering capabilities | `doca_caps --list-devs` | [`## configure`](#configure) step 2 + [doca-caps](../../tools/doca-caps/SKILL.md) | Lists every device DOCA sees with the active configuration and supported match / action kinds. |
+| Discover device + steering capabilities | `doca_caps --list-devs` | [`## configure`](#configure) step 2 + [doca-caps](../doca-caps/SKILL.md) | Lists every device DOCA sees with the active configuration and supported match / action kinds. |
 | Enumerate ports / representors | `devlink dev show` + the installed Flow port-enumeration sample | [`## configure`](#configure) step 3 | Shows the port and every representor the user expects to forward to. |
 | Validate a pipe spec (read-only) | `doca_flow_pipe_create` itself performs constructor-time validation; treat its `DOCA_ERROR_INVALID_VALUE` / `DOCA_ERROR_NOT_SUPPORTED` return as the validate signal. There is no separate `doca_flow_pipe_validate` public symbol in the current release. Use the dry-run / staged-entry pattern from the shipped sample for a fuller validation surface. | [`## test`](#test) step 1 | A successful return from `doca_flow_pipe_create` means the spec is internally consistent against the current device caps; an error means the spec is invalid — do not retry without changing the spec. |
-| Raise log verbosity for a Flow run | `--sdk-log-level 70` on the program command line | [`## run`](#run) + [doca-debug CAPABILITIES.md ## Observability](../../doca-debug/CAPABILITIES.md#observability) | TRACE / DEBUG lines appear in stderr; the Flow lifecycle calls are visible. |
+| Raise log verbosity for a Flow run | `--sdk-log-level 70` on the program command line | [`## run`](#run) + [doca-debug CAPABILITIES.md ## Observability](../doca-debug/CAPABILITIES.md#observability) | TRACE / DEBUG lines appear in stderr; the Flow lifecycle calls are visible. |
 | Read per-entry / per-pipe counters | `doca_flow_resource_query_entry()` / `doca_flow_resource_query_pipe_miss()` | [`## debug`](#debug) step 1 | Counter for the suspected entry is non-zero under expected traffic. |
-| Inspect what's actually programmed | route to [`doca-flow-tune`](../../tools/doca-flow-tune/SKILL.md) | [`## debug`](#debug) step 3 | The programmed state matches the user's mental model of the pipe. Diff = bug. |
+| Inspect what's actually programmed | route to [`doca-flow-tune`](../doca-flow-tune/SKILL.md) | [`## debug`](#debug) step 3 | The programmed state matches the user's mental model of the pipe. Diff = bug. |
 
 Three cross-cutting rules for this appendix:
 
@@ -949,11 +949,11 @@ Three cross-cutting rules for this appendix:
   doca` are the only safe sources.
 - **Never paraphrase a Flow `DOCA_ERROR_*`.** Quote
   `doca_error_get_descr()` verbatim — the layer-classifier in
-  [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug) layer 5
+  [`doca-debug ## debug`](../doca-debug/TASKS.md#debug) layer 5
   needs the exact text.
 - **Cross-cutting commands live in doca-debug.** The read-only triple,
   `dmesg`, and `mlxconfig -d <pcie> q` are in
-  [`doca-debug TASKS.md ## Command appendix`](../../doca-debug/TASKS.md#command-appendix);
+  [`doca-debug TASKS.md ## Command appendix`](../doca-debug/TASKS.md#command-appendix);
   reach there for them rather than restating them in this appendix.
 
 ## Deferred task verbs
@@ -964,7 +964,7 @@ does not invent guidance:
 
 - **install.** Installing DOCA, choosing packages, post-install
   verification, `pkg-config` wiring — defer to
-  [doca-public-knowledge-map ## Layout of an installed DOCA package](../../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package).
+  [doca-public-knowledge-map ## Layout of an installed DOCA package](../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package).
   This skill assumes DOCA is already installed.
 - **deploy.** Deploying BlueField images, provisioning DPUs at scale,
   Kubernetes operator workflows — out of scope for Phase 1 and reserved

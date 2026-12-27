@@ -8,7 +8,7 @@ first, then drill into the H2 that owns the substance. For the
 *how* of executing each pattern, jump to [TASKS.md](TASKS.md).
 For the `doca-flow` API surface that created the pipeline this
 tool tunes, see
-[`doca-flow CAPABILITIES.md`](../../libs/doca-flow/CAPABILITIES.md).
+[`doca-flow CAPABILITIES.md`](../doca-flow/CAPABILITIES.md).
 
 This file is loaded by [`SKILL.md`](SKILL.md). It documents *what
 `doca_flow_tune` is*, *what it observes and what it recommends on*,
@@ -26,7 +26,7 @@ to, not one specific pipeline.
 
 | `doca_flow_tune` pattern | Class shape | Where the substance lives |
 | --- | --- | --- |
-| 1. Decide tune vs perf vs other | flow-tune *optimizes*; [`doca-flow-perf`](../doca-flow-perf/SKILL.md) *measures*; the program-side debug surface lives in [`doca-flow`](../../libs/doca-flow/SKILL.md). Picking the wrong tool produces an answer to a different question. | [`## Capabilities and modes`](#capabilities-and-modes) tune-vs-perf bullet + [TASKS.md ## configure](TASKS.md#configure) |
+| 1. Decide tune vs perf vs other | flow-tune *optimizes*; [`doca-flow-perf`](../doca-flow-perf/SKILL.md) *measures*; the program-side debug surface lives in [`doca-flow`](../doca-flow/SKILL.md). Picking the wrong tool produces an answer to a different question. | [`## Capabilities and modes`](#capabilities-and-modes) tune-vs-perf bullet + [TASKS.md ## configure](TASKS.md#configure) |
 | 2. Decide the role inside the artifact | `doca_flow_tune` is one binary with two internal roles: a server role that snapshots and exposes live pipe state via a local IPC channel, and a client / consumer role that analyzes / visualizes / recommends on top of either the live snapshot or a captured config. Pick which role the session uses *before* invocation. | [`## Capabilities and modes`](#capabilities-and-modes) one-binary-two-roles + [TASKS.md ## configure](TASKS.md#configure) |
 | 3. Pick the tuning axis | rule placement vs resource hints / table sizing vs hardware-offload mode. Picking one is mandatory; mixing axes per session hides which axis moved the measurement. | [`## Capabilities and modes`](#capabilities-and-modes) three-axis table + [TASKS.md ## configure](TASKS.md#configure) |
 | 4. Pick the measurement axis | rule-install rate vs lookup latency vs hardware-counter delta. The chosen measurement must match the tuning axis; a latency answer to a rule-install-rate question is the canonical apples-to-oranges failure. | [`## Capabilities and modes`](#capabilities-and-modes) measurement table + [TASKS.md ## configure](TASKS.md#configure) |
@@ -130,7 +130,7 @@ agent should name explicitly:
 The exact CLI mode flag names, the full JSON config schema, and
 the documented pipeline-description file format live in the
 public DOCA Flow Tune guide on `docs.nvidia.com` (reached via
-[`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools))
+[`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools))
 and in the installed `--help` and shipped `flow_tune_cfg*.json`
 templates on the user's version. The skill deliberately does not
 pin them — see
@@ -140,7 +140,7 @@ pin them — see
 
 For the canonical DOCA version-detection chain, the four-way
 match rule, NGC container semantics, and the headers-win-over-docs
-rule, see [`doca-version`](../../doca-version/SKILL.md). The body
+rule, see [`doca-version`](../doca-version/SKILL.md). The body
 lives there; this skill does not duplicate it.
 
 **The `doca_flow_tune`-specific overlay** is:
@@ -152,12 +152,12 @@ lives there; this skill does not duplicate it.
   Cross-train pairings (a tune binary from one DOCA train looking
   at a Flow application linked against a different train's `*.so`)
   are partial-install hazards per
-  [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility),
+  [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility),
   and the agent must surface the mismatch rather than paper over
   it. The right answer for *"the tool runs but the visualize step
   produces wrong-shaped output"* is to confirm the four-way match
   first per
-  [`doca-version TASKS.md ## test`](../../doca-version/TASKS.md#test).
+  [`doca-version TASKS.md ## test`](../doca-version/TASKS.md#test).
 - **JSON config / output stability is not contractually frozen.**
   The shipped `flow_tune_cfg_public.json` template's field
   inventory, the dumper CSV column order, the analyze JSON
@@ -165,14 +165,14 @@ lives there; this skill does not duplicate it.
   releases. Agents that need to consume tune output
   programmatically should prefer the structured-helper contract
   in
-  [`doca-structured-tools-contract ## Schemas`](../../doca-structured-tools-contract/SKILL.md#schemas)
+  [`doca-structured-tools-contract ## Schemas`](../doca-structured-tools-contract/SKILL.md#schemas)
   when present and re-verify the textual layout against the
   user's installed templates when absent.
 - **Per-platform support varies.** The documented BlueField
   generation and host-side support set for Flow tuning varies
   per release; do not copy a tune capability claim from one
   BlueField generation to another. Re-read the public matrix per
-  [`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+  [`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
 - **Where it runs.** The binary runs on the side the operator
   has DOCA installed (host x86 / Arm, BlueField Arm, or NGC
   container). The Flow application it observes can be on the
@@ -208,13 +208,13 @@ escalating order:
    is not visible from the tool's side (e.g. one is inside a
    container the other is not). Routing: confirm the Flow
    application is up via
-   [`doca-flow TASKS.md ## test`](../../libs/doca-flow/TASKS.md#test);
+   [`doca-flow TASKS.md ## test`](../doca-flow/TASKS.md#test);
    confirm the socket path matches the application's actual
    `network.server_uds` value; confirm the namespace boundary.
 3. **Pipe-not-found.** The tool attached, but the pipe the
    operator named in scope is missing from the snapshot. Cause:
    the Flow application never created that pipe (route to
-   [`doca-flow TASKS.md ## modify`](../../libs/doca-flow/TASKS.md#modify)),
+   [`doca-flow TASKS.md ## modify`](../doca-flow/TASKS.md#modify)),
    the pipe was destroyed by a previous program-side action, or
    the operator is using the wrong identifier. The right move
    is to confirm the pipe set against the Flow application's
@@ -254,13 +254,13 @@ escalating order:
    knob the tune binary itself can flip.
 6. **Version.** Cross-cutting partial-install / mixed-version
    layer per
-   [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility).
+   [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility).
    Symptoms: tune binary version disagrees with the Flow
    application's linked Flow library version, the visualize
    step renders a degenerate diagram on a known-good pipeline
    layout, the analyze step produces JSON fields the public
    guide's documented schema does not list. Routing: walk
-   [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    before any further investigation.
 7. **Cross-cutting.** The cause is below DOCA — driver,
    firmware, BlueField mode, NUMA, hugepages. Symptoms that
@@ -269,8 +269,8 @@ escalating order:
    with `mlx5_core` reload, recommendations that do not move
    the metric even after a clean before / after pair).
    Routing: hand off to
-   [`doca-debug ## debug`](../../doca-debug/SKILL.md) and
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug);
+   [`doca-debug ## debug`](../doca-debug/SKILL.md) and
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug);
    the tune surface has reached its limit.
 
 `doca_flow_tune` does not *itself* participate in the
@@ -278,7 +278,7 @@ cross-library `DOCA_ERROR_*` taxonomy in the way an application-
 linked library does; the tool is a CLI that drives observation
 and analysis. For the cross-library `DOCA_ERROR_*` family and
 the program-side debug order, see
-[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
 
 ## Observability
 
@@ -322,17 +322,17 @@ re-instrumenting the Flow program. Specifically:
 
 For the cross-cutting env-side observability primitives
 (representor enumeration, `devlink dev show`, `mlxconfig`) see
-[`doca-setup CAPABILITIES.md ## Observability`](../../doca-setup/CAPABILITIES.md#observability).
+[`doca-setup CAPABILITIES.md ## Observability`](../doca-setup/CAPABILITIES.md#observability).
 For the program-side observability surface (`DOCA_LOG_LEVEL`,
 `--sdk-log-level`, the trace build flavor) see
-[`doca-programming-guide CAPABILITIES.md ## Observability`](../../doca-programming-guide/CAPABILITIES.md#observability).
+[`doca-programming-guide CAPABILITIES.md ## Observability`](../doca-programming-guide/CAPABILITIES.md#observability).
 For the Flow library's own programmatic counter / inspector
 surface see
-[`doca-flow CAPABILITIES.md ## Observability`](../../libs/doca-flow/CAPABILITIES.md#observability).
+[`doca-flow CAPABILITIES.md ## Observability`](../doca-flow/CAPABILITIES.md#observability).
 
 ## Safety policy
 
-> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
+> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
 
 `doca_flow_tune` is the **most dataplane-sensitive** tool this
 bundle currently teaches an agent to drive directly: a recommended
@@ -363,7 +363,7 @@ lands in live Flow state on a running dataplane. The safety rules:
   exactly one axis and try one newly confirmed recommendation. A
   second non-green result requires restoring the pre-change snapshot
   via
-  [`doca-flow TASKS.md ## rollback`](../../libs/doca-flow/TASKS.md#rollback)
+  [`doca-flow TASKS.md ## rollback`](../doca-flow/TASKS.md#rollback)
   and escalating with both captured diffs; do not begin a third attempt.
 - **Quote the four-tuple, not just the recommendation.** A
   `doca_flow_tune` recommendation is only meaningful with the
@@ -389,7 +389,7 @@ lands in live Flow state on a running dataplane. The safety rules:
 
 The single canonical public source for `doca_flow_tune` is the
 **DOCA Flow Tune** page on `docs.nvidia.com`, reachable through
-[`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+[`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
 Do not invent flag strings, JSON config field names,
 recommendation identifiers, or output column names beyond what
 that page documents — and re-verify against `--help` on the
@@ -397,7 +397,7 @@ user's installed binary and the shipped `flow_tune_cfg*.json`
 templates, since granular-build support means the *available*
 surface is install-specific within the *documented* surface. For
 the `doca-flow` API behind the pipeline being tuned, the source
-of truth is [`doca-flow`](../../libs/doca-flow/SKILL.md) plus the
+of truth is [`doca-flow`](../doca-flow/SKILL.md) plus the
 public DOCA Flow guide reached the same way. For the matching
 measurement tools, see
 [`doca-flow-perf`](../doca-flow-perf/SKILL.md) and
