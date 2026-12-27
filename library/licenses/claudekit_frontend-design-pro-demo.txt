@@ -1,0 +1,1 @@
+MIT, as stated in the README of https://github.com/claudekit/frontend-design-pro-demo. The repository has no separate licence file.

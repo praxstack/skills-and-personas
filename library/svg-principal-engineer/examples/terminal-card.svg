@@ -1,0 +1,160 @@
+<!--
+  EXAMPLE: Terminal Card
+  Aesthetic: Cyberpunk Terminal
+  viewBox: 1100x440
+
+  Use as: starting structure for any terminal/CLI styled SVG.
+  When adapting, replace demo content (commands, metrics, labels) with the
+  user's actual content.
+
+  Key technique: the scanline overlay is clipped to the card's rounded
+  rectangle via a clipPath. Without that clip, scanlines bleed outside
+  the card frame.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="100%" height="100%"
+     role="img" aria-labelledby="exTitle exDesc">
+  <title id="exTitle">Terminal-style status card</title>
+  <desc id="exDesc">A reusable cyberpunk terminal layout with title bar, command line, and content area.</desc>
+
+  <defs>
+    <linearGradient id="exBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#0a0d12" />
+    </linearGradient>
+
+    <filter id="exNeonGreen" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <pattern id="exScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.03" />
+    </pattern>
+
+    <!-- Clip the entire card body to the rounded shape so scanlines and bg fit -->
+    <clipPath id="cardClip">
+      <rect width="1100" height="440" rx="16" />
+    </clipPath>
+
+    <clipPath id="exReveal">
+      <rect x="0" y="0" height="40" width="0">
+        <animate attributeName="width" from="0" to="800" dur="0.8s" begin="0.5s" fill="freeze" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <!-- All internal layers clipped to the card's rounded shape -->
+  <g clip-path="url(#cardClip)">
+    <rect width="1100" height="440" fill="url(#exBg)" />
+    <rect width="1100" height="440" fill="url(#exScanlines)" pointer-events="none" />
+
+    <!-- Title bar -->
+    <rect width="1100" height="45" fill="#161b22" />
+    <line x1="0" y1="45" x2="1100" y2="45" stroke="#30363d" />
+
+    <g transform="translate(25, 22)">
+      <circle cx="0" cy="0" r="7" fill="#ff5f57" />
+      <circle cx="25" cy="0" r="7" fill="#febc2e" />
+      <circle cx="50" cy="0" r="7" fill="#28c840" />
+    </g>
+
+    <text x="550" y="28" text-anchor="middle"
+          font-family="monospace" font-size="14" fill="#8b949e" font-weight="bold">
+      user@host: ~/projects
+    </text>
+
+    <!-- Command line with typewriter reveal -->
+    <g transform="translate(40, 80)">
+      <g clip-path="url(#exReveal)">
+        <text y="20" font-family="monospace" font-size="20" fill="#00e5a0" filter="url(#exNeonGreen)">
+          $ <tspan fill="#e6edf3">deploy --target=production --watch</tspan>
+        </text>
+      </g>
+
+      <text y="50" font-family="monospace" font-size="13" fill="#8b949e" opacity="0">
+        &gt; build OK · tests passing · deploy queued
+        <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.3s" fill="freeze" />
+      </text>
+    </g>
+
+    <!-- Content panel -->
+    <g transform="translate(40, 160)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1.8s" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate" from="40,180" to="40,160"
+                        dur="0.5s" begin="1.8s" fill="freeze" />
+
+      <rect width="1020" height="240" rx="12" fill="#161b22" stroke="#21262d" />
+
+      <path d="M 0 12 Q 0 0 12 0 L 1008 0 Q 1020 0 1020 12 L 1020 40 L 0 40 Z"
+            fill="#00e5a0" opacity="0.05" />
+      <line x1="0" y1="40" x2="1020" y2="40" stroke="#00e5a0" stroke-opacity="0.2" />
+
+      <text x="30" y="27" font-family="monospace" font-size="16" font-weight="900"
+            fill="#00e5a0" filter="url(#exNeonGreen)">
+        [ MODULE: PAYMENTS-GATEWAY ]
+      </text>
+
+      <text x="30" y="70" font-family="sans-serif" font-size="15" fill="#e6edf3" font-weight="bold">
+        Idempotent payment routing across 14 PSPs.
+      </text>
+
+      <text x="30" y="92" font-family="sans-serif" font-size="13" fill="#8b949e">
+        Stripe · Adyen · Razorpay · Checkout.com · plus 10 regional providers.
+      </text>
+
+      <g transform="translate(30, 120)">
+        <rect width="160" height="60" rx="6" fill="#0d1117" stroke="#21262d" />
+        <text x="15" y="22" font-family="monospace" font-size="10" fill="#8b949e" letter-spacing="1.5">P99_LATENCY</text>
+        <text x="15" y="48" font-family="monospace" font-size="22" fill="#00e5a0" font-weight="bold">12ms</text>
+
+        <rect x="175" width="160" height="60" rx="6" fill="#0d1117" stroke="#21262d" />
+        <text x="190" y="22" font-family="monospace" font-size="10" fill="#8b949e" letter-spacing="1.5">SUCCESS_RATE</text>
+        <text x="190" y="48" font-family="monospace" font-size="22" fill="#58a6ff" font-weight="bold">99.97%</text>
+
+        <rect x="350" width="160" height="60" rx="6" fill="#0d1117" stroke="#21262d" />
+        <text x="365" y="22" font-family="monospace" font-size="10" fill="#8b949e" letter-spacing="1.5">TX_PER_DAY</text>
+        <text x="365" y="48" font-family="monospace" font-size="22" fill="#FFD700" font-weight="bold">2.4M</text>
+
+        <rect x="525" width="160" height="60" rx="6" fill="#0d1117" stroke="#21262d" />
+        <text x="540" y="22" font-family="monospace" font-size="10" fill="#8b949e" letter-spacing="1.5">UPTIME_30D</text>
+        <text x="540" y="48" font-family="monospace" font-size="22" fill="#e6edf3" font-weight="bold">100%</text>
+      </g>
+
+      <g transform="translate(30, 200)" font-family="monospace" font-size="11" font-weight="bold">
+        <rect width="80" height="24" rx="12" fill="#339933" opacity="0.12" stroke="#339933" />
+        <text x="40" y="16" text-anchor="middle" fill="#339933">NODE.JS</text>
+
+        <rect x="90" width="80" height="24" rx="12" fill="#3178C6" opacity="0.12" stroke="#3178C6" />
+        <text x="130" y="16" text-anchor="middle" fill="#3178C6">TS</text>
+
+        <rect x="180" width="100" height="24" rx="12" fill="#FF9900" opacity="0.12" stroke="#FF9900" />
+        <text x="230" y="16" text-anchor="middle" fill="#FF9900">AWS LAMBDA</text>
+
+        <rect x="290" width="110" height="24" rx="12" fill="#4169E1" opacity="0.12" stroke="#4169E1" />
+        <text x="345" y="16" text-anchor="middle" fill="#4169E1">POSTGRES</text>
+
+        <rect x="410" width="80" height="24" rx="12" fill="#DC382D" opacity="0.12" stroke="#DC382D" />
+        <text x="450" y="16" text-anchor="middle" fill="#DC382D">REDIS</text>
+      </g>
+
+      <g transform="translate(900, 130)">
+        <circle r="6" fill="#28c840">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <text x="15" y="5" font-family="monospace" font-size="12" fill="#28c840" font-weight="bold">LIVE</text>
+        <text x="-25" y="35" font-family="monospace" font-size="10" fill="#8b949e">deployed 2m ago</text>
+      </g>
+    </g>
+
+    <g font-family="monospace" font-size="11" fill="#484f58" opacity="0">
+      <text x="40" y="425">DEPLOY: SUCCESSFUL // BUILD: 47291 // REGION: ap-south-1 // ALL_SYSTEMS_OPERATIONAL</text>
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="2.5s" fill="freeze" />
+    </g>
+  </g>
+
+  <!-- Card border ON TOP, not clipped, for clean rounded edge -->
+  <rect width="1100" height="440" rx="16" fill="none" stroke="#21262d" stroke-width="2" />
+</svg>
