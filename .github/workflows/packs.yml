@@ -16,4 +16,4 @@ jobs:
       - name: Test the update script
         run: python3 packs/packs_test.py -v
       - name: Fetch every pack at its recorded commit
-        run: git submodule update --init --depth 1 packs/*/
+        run: git submodule update --init --depth 1 packs

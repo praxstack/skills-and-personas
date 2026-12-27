@@ -119,6 +119,12 @@ class PacksTest(unittest.TestCase):
         self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
         self.assertIn(recorded, self.shelf.read_text())
 
+    def test_pin_fetches_a_pack_that_is_not_checked_out(self):
+        recorded = sh(self.root / "demo", "rev-parse", "HEAD")
+        sh(self.root, "submodule", "--quiet", "deinit", "-f", "demo")
+        self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
+        self.assertIn(recorded, self.shelf.read_text())
+
     def test_pin_refuses_uncommitted_skills(self):
         new = self.root / "demo/skills/new/SKILL.md"
         new.parent.mkdir()
