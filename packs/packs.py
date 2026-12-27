@@ -99,7 +99,7 @@ def update(root, packs, push):
         else:
             git(folder, "checkout", "-q", "-B", BRANCH, f"origin/{BRANCH}")
         before = out(folder, "rev-parse", "HEAD")
-        if git(folder, "merge", "--no-edit", "upstream/HEAD", check=False).returncode:
+        if git(folder, "merge", "--no-edit", "--commit", "--no-squash", "upstream/HEAD", check=False).returncode:
             files = out(folder, "diff", "--name-only", "--diff-filter=U").splitlines()
             if not files:
                 raise PackError(f"{name}: the merge failed without conflicts, look in {folder}")
@@ -121,10 +121,11 @@ def repo_name(url):
 
 
 def skills(folder, pack):
-    """Yield (path, shelf name) for every skill the pack puts on the shelf."""
+    """Yield (path, shelf name) for every committed skill the pack puts on the shelf."""
+    committed = set(out(folder, "ls-tree", "-rz", "--name-only", "HEAD").split("\0"))
     for pattern in pack.get("shelf", []):
         for path in sorted(folder.glob(pattern)):
-            if (path / "SKILL.md").is_file():
+            if (path / "SKILL.md").relative_to(folder).as_posix() in committed:
                 yield path.relative_to(folder).as_posix(), pack.get("rename", {}).get(path.name, path.name)
 
 
@@ -148,7 +149,11 @@ def pin(root, packs, kit):
             raise PackError(f"{name}: {commit[:9]} is not on GitHub's {BRANCH} yet, so push it first")
         repo = repo_name(out(folder, "remote", "get-url", "origin"))
         if "pin" in pack:
-            pins[kit / pack["pin"]] = f"{repo} {commit}"
+            file = kit / pack["pin"]
+            if not file.is_file():
+                raise PackError(f"{name}: {file} does not exist")
+            comments = [old for old in file.read_text().splitlines() if old.startswith("#")]
+            pins[file] = "\n".join([*comments, f"{repo} {commit}"]) + "\n"
             continue
         lines.append(f"# {name}")
         for path, shelf_name in skills(folder, pack):
@@ -157,9 +162,8 @@ def pin(root, packs, kit):
             taken.add(shelf_name)
             lines.append(f"{repo} {commit} {path}" + ("" if path.endswith(f"/{shelf_name}") else f" {shelf_name}"))
     shelf.write_text(kept + "\n".join(lines) + "\n")
-    for file, line in pins.items():
-        comments = [old for old in file.read_text().splitlines() if old.startswith("#")]
-        file.write_text("\n".join([*comments, line]) + "\n")
+    for file, text in pins.items():
+        file.write_text(text)
     print(f"Pinned {', '.join(packs)}")
     return 0
 
