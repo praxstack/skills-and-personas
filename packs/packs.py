@@ -46,11 +46,17 @@ def fetch_ours(folder):
     git(folder, "fetch", "-q", *deep, "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
 
 
-def fetch(root, name, pack):
-    """Bring in the full history of prax-main and of the original's default branch."""
+def checkout(root, name):
+    """Return the pack's folder, checked out at its recorded commit if it was still empty."""
     folder = root / name
     if not (folder / ".git").exists():
         git(root, "submodule", "update", "--init", name)
+    return folder
+
+
+def fetch(root, name, pack):
+    """Bring in the full history of prax-main and of the original's default branch."""
+    folder = checkout(root, name)
     fetch_ours(folder)
     git(folder, "fetch", "-q", "--no-tags", pack["upstream"], "+HEAD:refs/remotes/upstream/HEAD")
     return folder
@@ -133,7 +139,7 @@ def pin(root, packs, kit):
              for line in kept.splitlines() if line and not line.startswith("#")}
     lines, pins = [MARKER], {}
     for name, pack in packs.items():
-        folder = root / name
+        folder = checkout(root, name)
         commit = out(folder, "rev-parse", "HEAD")
         if out(folder, "status", "--porcelain"):
             raise PackError(f"{name}: it has uncommitted changes, so commit and push them first")
