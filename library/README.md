@@ -9,6 +9,12 @@ cannot read private repositories, can fetch them all from one public place.
   own licence file follows that file.
 - `sources.json` is the same list for scripts.
 
+There are more than 1,200 skills here. Do not install them all at once: an
+assistant picks worse from a long list. Copy the few you need.
+
+Licences differ. Skills from trailofbits/skills are CC-BY-SA-4.0 and those from
+OpenZeppelin are AGPL-3.0, so what you build from their text carries the same terms.
+
 These are copies, sometimes older or lightly edited. For the newest version, use
 the original repository, and report bugs there. Prax's own portfolio is in `skills/` and `new-skills/`.
 
