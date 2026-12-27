@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TECHNIQUE — staggered entrance using begin="prev.end" chaining.
+  Three boxes fade in sequentially, each kicking off the next.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" width="100%" height="100%"
+     role="img" aria-labelledby="se-t se-d">
+  <title id="se-t">Staggered entrance technique</title>
+  <desc id="se-d">Three boxes appear one after another using begin-chained SMIL animations. All freeze at end.</desc>
+
+  <rect width="500" height="140" fill="#fafafa"/>
+
+  <g opacity="0">
+    <animate id="a1" attributeName="opacity" from="0" to="1" dur="0.4s" begin="0.2s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" from="0,20" to="0,0" dur="0.4s" begin="0.2s" fill="freeze"/>
+    <rect x="40"  y="40" width="120" height="60" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+    <text x="100" y="78" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a1a1a">FIRST</text>
+  </g>
+
+  <g opacity="0">
+    <animate id="a2" attributeName="opacity" from="0" to="1" dur="0.4s" begin="a1.end" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" from="0,20" to="0,0" dur="0.4s" begin="a1.end" fill="freeze"/>
+    <rect x="190" y="40" width="120" height="60" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+    <text x="250" y="78" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a1a1a">SECOND</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="a2.end" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" from="0,20" to="0,0" dur="0.4s" begin="a2.end" fill="freeze"/>
+    <rect x="340" y="40" width="120" height="60" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+    <text x="400" y="78" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a1a1a">THIRD</text>
+  </g>
+</svg>

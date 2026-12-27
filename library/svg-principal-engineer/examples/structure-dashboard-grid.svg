@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STRUCTURAL ARCHETYPE — 2x2 dashboard grid. Consistent tile shape, uniform padding.
+  No aesthetic applied; swap fills, strokes, typography from confirmed tokens.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%"
+     role="img" aria-labelledby="dg-t dg-d">
+  <title id="dg-t">2×2 dashboard grid — structural example</title>
+  <desc id="dg-d">Four tiles of equal size with consistent internal layout: small uppercase label, large value or content area, optional subtitle line.</desc>
+
+  <rect width="800" height="480" fill="#fafafa"/>
+
+  <g font-family="sans-serif">
+    <!-- tile A -->
+    <g transform="translate(32, 32)">
+      <rect width="352" height="196" rx="10" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="20" y="32" font-size="11" font-weight="bold" fill="#888">TILE_A</text>
+      <text x="20" y="80" font-size="28" font-weight="900" fill="#1a1a1a">Headline value</text>
+      <text x="20" y="108" font-size="13" fill="#666">Short description line under the value.</text>
+    </g>
+    <!-- tile B -->
+    <g transform="translate(416, 32)">
+      <rect width="352" height="196" rx="10" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="20" y="32" font-size="11" font-weight="bold" fill="#888">TILE_B</text>
+      <text x="20" y="80" font-size="28" font-weight="900" fill="#1a1a1a">Another value</text>
+      <text x="20" y="108" font-size="13" fill="#666">Consistent shape, consistent padding.</text>
+    </g>
+    <!-- tile C -->
+    <g transform="translate(32, 252)">
+      <rect width="352" height="196" rx="10" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="20" y="32" font-size="11" font-weight="bold" fill="#888">TILE_C</text>
+      <text x="20" y="80" font-size="28" font-weight="900" fill="#1a1a1a">Third tile</text>
+    </g>
+    <!-- tile D -->
+    <g transform="translate(416, 252)">
+      <rect width="352" height="196" rx="10" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="20" y="32" font-size="11" font-weight="bold" fill="#888">TILE_D</text>
+      <text x="20" y="80" font-size="28" font-weight="900" fill="#1a1a1a">Fourth tile</text>
+    </g>
+  </g>
+</svg>

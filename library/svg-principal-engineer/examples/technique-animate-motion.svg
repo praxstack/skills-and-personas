@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TECHNIQUE — animateMotion along a path.
+  A dot orbits an invisible path indefinitely. The path is in <defs>, referenced via mpath.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%"
+     role="img" aria-labelledby="am-t am-d">
+  <title id="am-t">animateMotion along a path technique</title>
+  <desc id="am-d">A small circle follows an elliptical orbit path. Infinite loop.</desc>
+
+  <defs>
+    <path id="orbit" d="M 150,60 A 90,90 0 1,1 149.99,60" fill="none"/>
+  </defs>
+
+  <rect width="300" height="300" fill="#fafafa"/>
+
+  <!-- visible orbit guide -->
+  <circle cx="150" cy="150" r="90" fill="none" stroke="#d0d7de" stroke-dasharray="3 5"/>
+
+  <!-- center -->
+  <circle cx="150" cy="150" r="8" fill="#1a1a1a"/>
+
+  <!-- orbiter -->
+  <circle r="6" fill="#1a1a1a">
+    <animateMotion dur="6s" repeatCount="indefinite">
+      <mpath href="#orbit"/>
+    </animateMotion>
+  </circle>
+</svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TECHNIQUE — pattern tile overlay.
+  A <pattern> tiles across a full-canvas <rect> at low opacity, producing textured surfaces.
+  Shown here: thin horizontal lines (scanlines). Swap the pattern child to change texture.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="100%" height="100%"
+     role="img" aria-labelledby="po-t po-d">
+  <title id="po-t">Pattern overlay technique</title>
+  <desc id="po-d">Scanline pattern overlay at 6% opacity. Replace the pattern child to swap texture types (dots, grid, hatch).</desc>
+
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- base -->
+  <rect width="400" height="200" fill="#1a1a1a"/>
+
+  <!-- foreground content -->
+  <text x="200" y="110" text-anchor="middle" font-family="monospace" font-size="28" font-weight="bold" fill="#f0f0f0">
+    TEXTURED SURFACE
+  </text>
+
+  <!-- pattern overlay on top, non-interactive -->
+  <rect width="400" height="200" fill="url(#scan)" pointer-events="none"/>
+</svg>
