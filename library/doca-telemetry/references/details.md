@@ -65,7 +65,7 @@ is a single instance.
   counters?"*. Answered by the version-compatibility overlay in
   [`CAPABILITIES.md ## Version compatibility`](../CAPABILITIES.md#version-compatibility),
   which cross-links the canonical detection chain in
-  [`doca-version`](../../../doca-version/SKILL.md), plus the per-
+  [`doca-version`](../../doca-version/SKILL.md), plus the per-
   domain `_cap_is_supported` rule in
   [`CAPABILITIES.md ## Capabilities and modes`](../CAPABILITIES.md#capabilities-and-modes).
 - **"How do I export DOCA telemetry to NetFlow / IPFIX, or stand
@@ -81,7 +81,7 @@ is a single instance.
   own app over OTLP / Prometheus / labeled-metrics; or (b) the
   externally-productized DOCA Telemetry Service (DTS, out of
   scope — see
-  [`doca-public-knowledge-map`](../../../doca-public-knowledge-map/SKILL.md)
+  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md)
   non-goals) if they wanted DTS-shaped aggregation; or (c) a
   generic NetFlow / IPFIX collector outside the DOCA family if
   that is what they actually need.
@@ -99,7 +99,7 @@ contain — and pull requests should not add:
   job is to route the user to those files and prescribe a
   minimum-diff modification on them via the universal
   modify-a-sample workflow in
-  [`doca-programming-guide`](../../../doca-programming-guide/SKILL.md),
+  [`doca-programming-guide`](../../doca-programming-guide/SKILL.md),
   layered with the reader-specific overrides in
   [`TASKS.md ## modify`](../TASKS.md#modify).
 - **A publishing / export telemetry application.** The
@@ -111,10 +111,10 @@ contain — and pull requests should not add:
   guide.** DTS is an externally-productized NVIDIA service that
   is NOT in `doca/services/` at the bundle-aligned DOCA
   release; it is **out of scope** for this bundle (see
-  [`doca-public-knowledge-map`](../../../doca-public-knowledge-map/SKILL.md)
+  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md)
   non-goals). The agent must refuse to write DTS deployment
   guidance and route the user to the public DTS guide via
-  [`doca-public-knowledge-map`](../../../doca-public-knowledge-map/SKILL.md).
+  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
 - **A NetFlow / IPFIX / local-socket collector framework.**
   The per-domain reader libraries do NOT expose a NetFlow /
   IPFIX / local-socket *collector* transport surface. The
@@ -152,7 +152,7 @@ contain — and pull requests should not add:
   wrong library into the user's app is the #1 first-app
   failure for both skills, and the load-bearing rule the
   agent must surface before any code-level guidance.
-- [`doca-public-knowledge-map`](../../../doca-public-knowledge-map/SKILL.md) —
+- [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md) —
   the routing table for every public DOCA documentation source
   and the on-disk layout of an installed DOCA package. The
   per-domain reader's public guide URL is
@@ -164,24 +164,24 @@ contain — and pull requests should not add:
   Telemetry Service (DTS) is **externally productized** and
   out of scope for this bundle — reach its docs through that
   same routing table (`doca-public-knowledge-map` non-goals).
-- [`doca-setup`](../../../doca-setup/SKILL.md) — env preparation,
+- [`doca-setup`](../../doca-setup/SKILL.md) — env preparation,
   install verification, and the *I have no install yet* path
   with the public NGC DOCA container. This skill assumes its
   preconditions are satisfied (in particular, a `doca_dev` is
   open and `doca_telemetry_<domain>_cap_is_supported(devinfo)`
   returns `DOCA_SUCCESS` for the per-domain library the user
   wants to read).
-- [`doca-version`](../../../doca-version/SKILL.md) — canonical
+- [`doca-version`](../../doca-version/SKILL.md) — canonical
   DOCA version-handling rules. This skill's `## Version
   compatibility` cross-links the four-way match rule +
   detection chain and adds the per-domain reader overlay
   rules (each per-domain library's counter set can grow
   across DOCA releases; cap-query first, then read).
-- [`doca-structured-tools-contract`](../../../doca-structured-tools-contract/SKILL.md) —
+- [`doca-structured-tools-contract`](../../doca-structured-tools-contract/SKILL.md) —
   the bundle's structured-tools precedence rule (detect /
   prefer / fall back / report). The Command appendix in
   [TASKS.md](../TASKS.md) honors this contract.
-- [`doca-programming-guide`](../../../doca-programming-guide/SKILL.md) —
+- [`doca-programming-guide`](../../doca-programming-guide/SKILL.md) —
   general DOCA programming patterns shared by every library:
   the canonical `pkg-config` + meson build pattern, the
   universal modify-a-shipped-sample first-app workflow, the
@@ -195,7 +195,7 @@ contain — and pull requests should not add:
   query discipline is overhead the user does not need for
   plain logs; this skill's path-selection rule routes there
   when log shipping is the actual requirement.
-- [`doca-debug`](../../../doca-debug/SKILL.md) — the cross-
+- [`doca-debug`](../../doca-debug/SKILL.md) — the cross-
   cutting debug ladder (install / version / build / link /
   runtime / program / driver). Per-domain reader-specific
   debug (domain not supported on this device, snapshot not

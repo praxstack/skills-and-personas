@@ -6,7 +6,7 @@ names the recurring `doca_flow_dpa_perf`-class questions. Pick the
 pattern first, then drill into the H2 that owns the substance. For
 the *how* of executing each pattern, jump to [TASKS.md](TASKS.md).
 For the `doca-flow` API behind the pipeline this tool drives, see
-[`doca-flow CAPABILITIES.md`](../../libs/doca-flow/CAPABILITIES.md);
+[`doca-flow CAPABILITIES.md`](../doca-flow/CAPABILITIES.md);
 for the DPA programming model behind the device-side execution
 engine, see
 `doca-dpa CAPABILITIES.md`.
@@ -152,7 +152,7 @@ not invent one from prose.
 
 For the canonical DOCA version-detection chain, the four-way
 match rule, NGC container semantics, and the headers-win-over-
-docs rule, see [`doca-version`](../../doca-version/SKILL.md).
+docs rule, see [`doca-version`](../doca-version/SKILL.md).
 The body lives there; this skill does not duplicate it.
 
 **The `doca_flow_dpa_perf`-specific overlay** is:
@@ -162,11 +162,11 @@ The body lives there; this skill does not duplicate it.
   the install ships, and the DPA programming runtime the
   install ships must all come from the same DOCA install.
   Cross-train pairings are partial-install hazards per
-  [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility);
+  [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility);
   the right answer for *"the tool runs but reports
   implausible numbers"* is to confirm the four-way match
   first per
-  [`doca-version TASKS.md ## test`](../../doca-version/TASKS.md#test).
+  [`doca-version TASKS.md ## test`](../doca-version/TASKS.md#test).
 - **The DPA execution engine is firmware-version-sensitive.**
   Per the shipped README, the LAG / multi-port-Eswitch
   preconditions named there are firmware-gated, and DPA-side
@@ -199,7 +199,7 @@ agent should distinguish, in escalating order:
    not exist in `--help` on the installed version. Routing:
    re-read `--help`, the shipped README, and the public DOCA
    Flow DPA Perf guide via
-   [`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools);
+   [`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools);
    do not guess.
 2. **Device-binding.** Invocation parses; the tool cannot
    bind the active / passive devices. Cause: the PCI address
@@ -211,7 +211,7 @@ agent should distinguish, in escalating order:
    confirm the device class is in the supported set per
    [`## Capabilities and modes`](#capabilities-and-modes);
    confirm the `mlx5_core` driver stack is loaded per
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug).
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug).
 3. **DPA-precondition.** Device bound; the DPA path refuses
    to start. Cause: the device is not DPA-capable
    (BlueField-2, older ConnectX), VNF Flow mode is not
@@ -258,17 +258,17 @@ agent should distinguish, in escalating order:
    during the pause.
 7. **Version.** Cross-cutting partial-install / mixed-
    version layer per
-   [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility).
+   [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility).
    Symptoms: tool version disagrees with
    `pkg-config --modversion doca-flow`, DPA programming
    runtime version disagrees with the tool's expectations,
    firmware band changed underneath the install. Routing:
-   walk [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   walk [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    before any further investigation.
 8. **Cross-cutting.** The cause is below DOCA — driver,
    firmware, NUMA, BlueField mode, hugepages. Routing:
-   hand off to [`doca-debug ## debug`](../../doca-debug/SKILL.md)
-   and [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug);
+   hand off to [`doca-debug ## debug`](../doca-debug/SKILL.md)
+   and [`doca-setup ## debug`](../doca-setup/TASKS.md#debug);
    the tool's surface has reached its limit.
 
 `doca_flow_dpa_perf` does not itself participate in the
@@ -276,7 +276,7 @@ cross-library `DOCA_ERROR_*` taxonomy in the way an
 application-linked library does; the tool is a CLI driving
 libraries. For the cross-library `DOCA_ERROR_*` family and the
 program-side debug order, see
-[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
+[`doca-programming-guide CAPABILITIES.md ## Error taxonomy`](../doca-programming-guide/CAPABILITIES.md#error-taxonomy).
 
 ## Observability
 
@@ -304,20 +304,20 @@ self-test path. Specifically:
   effective defaults) pair is documented.
 - **Operator-side env primitives.** The tool does not emit
   cross-cutting env metrics of its own; those live in
-  [`doca-setup CAPABILITIES.md ## Observability`](../../doca-setup/CAPABILITIES.md#observability)
+  [`doca-setup CAPABILITIES.md ## Observability`](../doca-setup/CAPABILITIES.md#observability)
   (representor enumeration, `devlink dev show`, `mlxconfig`).
   Capture them alongside the tool's output for downstream
   diagnosis.
 
 For the program-side observability surface
 (`DOCA_LOG_LEVEL`, `--sdk-log-level`) see
-[`doca-programming-guide CAPABILITIES.md ## Observability`](../../doca-programming-guide/CAPABILITIES.md#observability).
+[`doca-programming-guide CAPABILITIES.md ## Observability`](../doca-programming-guide/CAPABILITIES.md#observability).
 For the DPA-side execution-engine observability see
 `doca-dpa CAPABILITIES.md ## Observability`.
 
 ## Safety policy
 
-> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
+> **Overlay on the bundle-wide hardware-safety meta-policy.** The rules below are this skill's per-artifact overlay on the cross-cutting rules in [`doca-hardware-safety` CAPABILITIES.md ## Safety policy](../doca-hardware-safety/CAPABILITIES.md#safety-policy) (specifically [### Per-artifact overlay pattern](../doca-hardware-safety/CAPABILITIES.md#per-artifact-overlay-pattern)). When the two layers disagree, the stricter wins; when either layer says STOP, the agent stops.
 
 `doca_flow_dpa_perf` *does* drive hardware: it binds the active
 (and optionally passive) device, allocates DPA execution
@@ -358,7 +358,7 @@ resources, and programs path-selector entries. The safety rules:
 The single canonical public source for `doca_flow_dpa_perf` is
 the **DOCA Flow DPA Perf** page on `docs.nvidia.com`, reachable
 through
-[`doca-public-knowledge-map ## DOCA tools`](../../doca-public-knowledge-map/SKILL.md#doca-tools).
+[`doca-public-knowledge-map ## DOCA tools`](../doca-public-knowledge-map/SKILL.md#doca-tools).
 The second source on the user's install is the shipped
 `README.md` under the tool's source tree. Do not invent flags,
 default values, workload-axis identifiers, or output column
@@ -367,6 +367,6 @@ names beyond what those pages document — and re-verify against
 support means the *available* surface is install-specific
 within the *documented* surface. For the Flow library behind
 the pipeline this tool drives, see
-[`doca-flow`](../../libs/doca-flow/SKILL.md); for the DPA
+[`doca-flow`](../doca-flow/SKILL.md); for the DPA
 programming model behind the execution engine, see
 `doca-dpa`.

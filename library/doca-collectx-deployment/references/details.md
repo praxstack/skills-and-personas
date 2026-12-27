@@ -51,7 +51,7 @@ load-bearing piece; the worked example is one instance.
   gate-before-commit rule in
   [`CAPABILITIES.md ## Safety policy`](../CAPABILITIES.md#safety-policy)
   + the per-device support probe discipline shared with
-  [`doca-telemetry-utils`](../../tools/doca-telemetry-utils/SKILL.md).
+  [`doca-telemetry-utils`](../../doca-telemetry-utils/SKILL.md).
 - **"I think I actually need the DOCA Telemetry Service container,
   not a hand-rolled collector — where do I go?"** — worked
   example: *"I want the turnkey DTS service auto-started on my
@@ -70,14 +70,14 @@ contain — and pull requests should not add:
 - **The doca-telemetry library API.** The hardware-counter reader
   API (per-domain `doca_telemetry_<domain>` contexts on a
   `doca_dev`) is owned by
-  [`doca-telemetry`](../../libs/doca-telemetry/SKILL.md). This skill
+  [`doca-telemetry`](../../doca-telemetry/SKILL.md). This skill
   routes there for any reader-API question; it does not
   re-document the per-domain lifecycle, the cap-query rule, or the
   reader error taxonomy.
 - **The doca-telemetry-exporter library API.** The application-side
   publisher API (schema / source / type, register-before-emit) is
   owned by
-  [`doca-telemetry-exporter`](../../libs/doca-telemetry-exporter/SKILL.md).
+  [`doca-telemetry-exporter`](../../doca-telemetry-exporter/SKILL.md).
   This skill routes there for any "how do I emit a counter from my
   program" question.
 - **The productized DTS container.** The DOCA Telemetry Service
@@ -111,17 +111,17 @@ contain — and pull requests should not add:
 
 ## Related skills
 
-- [`doca-telemetry`](../../libs/doca-telemetry/SKILL.md) — the
+- [`doca-telemetry`](../../doca-telemetry/SKILL.md) — the
   hardware-counter **reader** library. When a source the
   collector samples is the operator's own program reading device
   counters, the reader API lives there. This skill owns the
   collector runtime; that skill owns the reader API.
-- [`doca-telemetry-exporter`](../../libs/doca-telemetry-exporter/SKILL.md)
+- [`doca-telemetry-exporter`](../../doca-telemetry-exporter/SKILL.md)
   — the application-side **publisher** library. A DOCA program
   that feeds the collector as an external source publishes through
   this API. This skill owns the collector / sink side; that skill
   owns the publisher / source side.
-- [`doca-telemetry-utils`](../../tools/doca-telemetry-utils/SKILL.md)
+- [`doca-telemetry-utils`](../../doca-telemetry-utils/SKILL.md)
   — the operator-side support CLI that enumerates the
   diagnostic-counter schema, translates name ↔ Data ID, and probes
   per-device counter support before a config commits. This skill

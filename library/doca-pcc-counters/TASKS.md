@@ -18,7 +18,7 @@ appendix`.
 For the host-side custom-PCC control surface (a SEPARATE
 surface — the firmware counters this script reads are
 independent of any custom kernel), see
-[`doca-pcc`](../../libs/doca-pcc/SKILL.md).
+[`doca-pcc`](../doca-pcc/SKILL.md).
 
 ## configure
 
@@ -34,8 +34,8 @@ Steps the agent should walk the user through, in order:
    directory, locate it without guessing with
    `find /opt/mellanox/doca -type f -name pcc_counters.sh -print`. If that
    still returns no result, route to
-   [`doca-setup TASKS.md ## configure`](../../doca-setup/TASKS.md#configure)
-   (or [`doca-setup TASKS.md ## no-install`](../../doca-setup/TASKS.md#no-install)
+   [`doca-setup TASKS.md ## configure`](../doca-setup/TASKS.md#configure)
+   (or [`doca-setup TASKS.md ## no-install`](../doca-setup/TASKS.md#no-install)
    for the public NGC DOCA container path).
 2. **Start mst and identify the device path.** Run
    `sudo mst start` (if not already running) then
@@ -66,11 +66,11 @@ Routing for nearby "build" questions:
 
 - *"The script isn't there — do I need to build it?"* → no.
   Route to
-  [`doca-setup TASKS.md ## configure`](../../doca-setup/TASKS.md#configure).
+  [`doca-setup TASKS.md ## configure`](../doca-setup/TASKS.md#configure).
 - *"How do I build a custom PCC algorithm whose behaviour
   these counters reflect?"* → that is the host-side +
   DPA-side compile path owned by
-  [`doca-pcc`](../../libs/doca-pcc/SKILL.md) and the DPACC
+  [`doca-pcc`](../doca-pcc/SKILL.md) and the DPACC
   compiler — a separate surface from this firmware-counter
   readout script.
 
@@ -86,7 +86,7 @@ should be invented.
   reads a fixed firmware diagnostic counter set; it is not
   user-extensible here. If you need device counters outside
   that set, that is a firmware / driver question — route via
-  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
+  [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md).
 - *"I want different output formatting / a parser"* → out of
   scope; the script's printed `Counter: ... Value: ...` lines
   are the contract. Parse them on your side if needed, but the
@@ -176,7 +176,7 @@ IN ORDER:
 
 1. **Script-not-present.** The script is not under the DOCA
    tools directory. Confirm DOCA / MFT is installed and route
-   to [`doca-setup TASKS.md ## configure`](../../doca-setup/TASKS.md#configure).
+   to [`doca-setup TASKS.md ## configure`](../doca-setup/TASKS.md#configure).
 2. **Bad-device (`ERROR: Bad Device`).** The mst device path
    does not match `sudo mst status -v`. Run `sudo mst start`,
    re-list with `sudo mst status -v`, and use the exact path.
@@ -190,7 +190,7 @@ IN ORDER:
    `/sys/kernel/debug/mlx5/<pci>/diag_cnt/`. Confirm sudo,
    `mount | grep debugfs`, and that the mlx5 driver is loaded;
    route env-side issues to
-   [`doca-setup TASKS.md ## debug`](../../doca-setup/TASKS.md#debug).
+   [`doca-setup TASKS.md ## debug`](../doca-setup/TASKS.md#debug).
 6. **Counter-stuck-at-zero.** Values print but a counter reads
    0 — usually correct (no such events). Confirm relevant
    traffic before treating it as a finding. If a malformed or non-integer
@@ -200,9 +200,9 @@ IN ORDER:
 7. **Cross-cutting.** The question is really about the custom
    `doca-pcc` algorithm, firmware PCC configuration, or
    driver / firmware behaviour. Route to
-   [`doca-pcc TASKS.md ## debug`](../../libs/doca-pcc/TASKS.md#debug),
-   [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md),
-   or [`doca-debug TASKS.md ## debug`](../../doca-debug/TASKS.md#debug).
+   [`doca-pcc TASKS.md ## debug`](../doca-pcc/TASKS.md#debug),
+   [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md),
+   or [`doca-debug TASKS.md ## debug`](../doca-debug/TASKS.md#debug).
 
 In every case: **quote what the script printed.** Do not
 paraphrase or reorder the counter lines.
@@ -214,24 +214,24 @@ routed out before the agent does any of them under this
 skill's name.
 
 - **install** ⇒
-  [`doca-setup TASKS.md ## configure`](../../doca-setup/TASKS.md#configure)
+  [`doca-setup TASKS.md ## configure`](../doca-setup/TASKS.md#configure)
   (and
-  [`doca-setup TASKS.md ## no-install`](../../doca-setup/TASKS.md#no-install)
+  [`doca-setup TASKS.md ## no-install`](../doca-setup/TASKS.md#no-install)
   for the NGC DOCA container path).
 - **writing / loading a custom PCC algorithm** ⇒
-  [`doca-pcc`](../../libs/doca-pcc/SKILL.md). That is the
+  [`doca-pcc`](../doca-pcc/SKILL.md). That is the
   host-side library + DPA-side compile surface; this script
   only reads the device's firmware diagnostic counters.
 - **firmware PCC algorithm configuration / fleet-wide CC
   tuning** ⇒ out of scope; route the documentation lookup via
-  [`doca-public-knowledge-map`](../../doca-public-knowledge-map/SKILL.md).
+  [`doca-public-knowledge-map`](../doca-public-knowledge-map/SKILL.md).
   Any CC decision derived from a counter reading must go back
   through the user's own domain analysis per
   [`CAPABILITIES.md ## Safety policy`](CAPABILITIES.md#safety-policy).
 - **long-term retention / analytics on PCC counters** ⇒ not a
   feature of this script. The DOCA Telemetry Service (DTS) is
   the documented telemetry surface; route via
-  [`doca-public-knowledge-map ## DOCA services`](../../doca-public-knowledge-map/SKILL.md#doca-services).
+  [`doca-public-knowledge-map ## DOCA services`](../doca-public-knowledge-map/SKILL.md#doca-services).
 
 ## Command appendix
 
@@ -259,9 +259,9 @@ Cross-cutting rules for this appendix:
 - **Cross-link instead of duplicate.** Cross-cutting commands
   (`mst status`, `lspci`, `dmesg`) and their interpretation
   live in
-  [`doca-debug TASKS.md ## Command appendix`](../../doca-debug/TASKS.md#command-appendix)
+  [`doca-debug TASKS.md ## Command appendix`](../doca-debug/TASKS.md#command-appendix)
   and
-  [`doca-setup TASKS.md ## Command appendix`](../../doca-setup/TASKS.md#command-appendix);
+  [`doca-setup TASKS.md ## Command appendix`](../doca-setup/TASKS.md#command-appendix);
   this appendix names only `pcc_counters.sh`-specific
   invocations on top.
 
@@ -280,4 +280,4 @@ A few rules that apply across every verb in this file:
 - **Quote, do not paraphrase** the counter lines.
 - This skill **assumes a healthy DOCA / MFT install** (mst
   tools, debugfs, sudo). If in doubt, route to
-  [`doca-setup`](../../doca-setup/SKILL.md) first.
+  [`doca-setup`](../doca-setup/SKILL.md) first.

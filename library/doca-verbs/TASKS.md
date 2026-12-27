@@ -23,7 +23,7 @@ safety policy that these workflows assume, see
 DOCA patterns layered under everything below (the universal
 lifecycle, the cross-library `DOCA_ERROR_*` taxonomy, the
 modify-a-shipped-sample workflow), see
-[`doca-programming-guide`](../../doca-programming-guide/SKILL.md).
+[`doca-programming-guide`](../doca-programming-guide/SKILL.md).
 
 Each verb below describes the **shape of the workflow**, not a
 copy-paste recipe. The agent's job is to walk the user through the
@@ -34,9 +34,9 @@ next call.
 
 DOCA Verbs is part of the standard DOCA host install — installing
 `doca-verbs` in isolation is not a thing. The install verb routes
-to [`doca-setup`](../../doca-setup/SKILL.md) for the env / install
+to [`doca-setup`](../doca-setup/SKILL.md) for the env / install
 chain, and to
-[`doca-public-knowledge-map ## Layout of an installed DOCA package`](../../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package)
+[`doca-public-knowledge-map ## Layout of an installed DOCA package`](../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package)
 for the on-disk layout the rest of this file assumes.
 
 The agent's checks before declaring the install ready for any
@@ -45,18 +45,18 @@ raw-verbs work:
 1. **`pkg-config --modversion doca-verbs` returns a semver
    string** — if the query fails, the verbs library is not
    installed on this host. Route to
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug) layer 1
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug) layer 1
    (install).
 2. **`pkg-config --modversion doca-common` agrees** with the
    `doca-verbs` version per the four-way match rule in
-   [`doca-version CAPABILITIES.md ## Version compatibility`](../../doca-version/CAPABILITIES.md#version-compatibility).
+   [`doca-version CAPABILITIES.md ## Version compatibility`](../doca-version/CAPABILITIES.md#version-compatibility).
    A verbs-only upgrade against an older `doca-common` install is
    a partial-install hazard.
 3. **The verbs headers are resolvable** under
    $(pkg-config --variable=includedir doca-common) (`doca_verbs.h`
    plus the adjacent `doca_verbs_*.h` family) per the
    headers-win-over-docs rule in
-   [`doca-version`](../../doca-version/SKILL.md).
+   [`doca-version`](../doca-version/SKILL.md).
 4. **The selected workload has a usable device.** For RDMA-class
    QP workloads, `ibv_devinfo` (with sudo) returns at least one
    device row with `state: PORT_ACTIVE`, the same precondition as
@@ -67,7 +67,7 @@ raw-verbs work:
 
 If any of the four checks fails, **stop** — this skill's workflows
 assume the install is healthy, and a partial install is a
-[`doca-setup`](../../doca-setup/SKILL.md) concern.
+[`doca-setup`](../doca-setup/SKILL.md) concern.
 
 ## configure
 
@@ -98,7 +98,7 @@ Steps the agent should walk the user through:
    [CAPABILITIES.md ## Version compatibility](CAPABILITIES.md#version-compatibility),
    the headers win over the docs when they disagree.
 3. **Confirm the installed DOCA version.** Use the procedure in
-   [`doca-version TASKS.md ## configure`](../../doca-version/TASKS.md#configure).
+   [`doca-version TASKS.md ## configure`](../doca-version/TASKS.md#configure).
    Quote the version observed (`pkg-config --modversion
    doca-verbs` AND `pkg-config --modversion doca-common`, both
    matching `doca_caps --version`); do not assume "latest". A
@@ -184,14 +184,14 @@ installed DOCA, using the canonical cross-library build pattern.
 The build pattern for any DOCA C/C++ consumer is **identical**
 across libraries — `pkg-config` for include + link flags, meson
 or CMake as the build system — and is fully documented in
-[`doca-programming-guide TASKS.md ## build`](../../doca-programming-guide/TASKS.md#build).
+[`doca-programming-guide TASKS.md ## build`](../doca-programming-guide/TASKS.md#build).
 This skill carries only the raw-verbs-specific overlay:
 
 | Slot | Value for doca-verbs | Why it matters |
 | --- | --- | --- |
 | `pkg-config` module name | `doca-verbs` (NOT `doca-rdma`; NOT `libibverbs`; NOT `doca-eth` even when the workload is Ethernet-side) | The library's `.pc` file installed by the DOCA host packages. A typo to `doca-rdma` silently links the wrong library; a fallback to `libibverbs` puts the user on the wrong side of the boundary in [CAPABILITIES.md ## Safety policy](CAPABILITIES.md#safety-policy) |
 | Required runtime libs | `libdoca_common` plus the verbs runtime referenced by `pkg-config --libs doca-verbs` | The raw-verbs library depends on Core (`doca-common`); it does NOT auto-pull `doca-rdma` / `doca-eth` / `doca-rmax`, and adding any of them on the link line as a *"just in case"* hides the drop-down decision the agent and user already made |
-| Header check | The verbs headers resolvable under $(pkg-config --variable=includedir doca-common) (`doca_verbs.h` and the adjacent `doca_verbs_*.h` family) | If `pkg-config --cflags doca-verbs` resolves but the include is missing, the install is partial — route to [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug) |
+| Header check | The verbs headers resolvable under $(pkg-config --variable=includedir doca-common) (`doca_verbs.h` and the adjacent `doca_verbs_*.h` family) | If `pkg-config --cflags doca-verbs` resolves but the include is missing, the install is partial — route to [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug) |
 | Minimum required DOCA version | Query with `pkg-config --modversion doca-verbs`; never hardcode in build files | Cross-version build/runtime mixing breaks per [CAPABILITIES.md ## Version compatibility](CAPABILITIES.md#version-compatibility), and verbs-only upgrades are a documented partial-install pattern. The doca-verbs ABI is on the experimental tier and may shift between releases |
 | Coexistence with the higher-level library on the same link line | Allowed only if BOTH libraries are independently used in the same binary; never *just in case* | Adding `doca-rdma` (or `doca-eth` / `doca-rmax`) to a binary that only uses `doca-verbs` is a code-smell that suggests the drop-down was not actually needed |
 
@@ -209,7 +209,7 @@ path step by step (this is the load-bearing case for this skill in
 particular).
 
 The universal modify-a-shipped-sample workflow lives in
-[`doca-programming-guide TASKS.md ## modify`](../../doca-programming-guide/TASKS.md#modify).
+[`doca-programming-guide TASKS.md ## modify`](../doca-programming-guide/TASKS.md#modify).
 Use it as-is for the *modify-a-sample* path. The verbs-specific
 overlays are the *modify-from-sample schema fill* AND the
 *libibverbs-porting block* below.
@@ -393,10 +393,10 @@ Eval-loop overlay — why this is a loop, not a one-shot pass:
 | Iteration trigger | What it looks like | What changes next iteration |
 | --- | --- | --- |
 | `DOCA_ERROR_NOT_SUPPORTED` on the verb / attribute / option we expected to work | A `doca_verbs_device_attr_get_*` returned true at configure time, but the runtime rejects the WR or the modify call | Re-run the same `doca_verbs_query_device` + matching `doca_verbs_device_attr_get_*` against the active selected `doca_devinfo`; verify that the queried attribute, selected device, and requested runtime configuration still match. If support is absent, climb back up or update the environment |
-| `DOCA_ERROR_IO_FAILED` on the WR | Submit returned `DOCA_SUCCESS`; completion arrives with error status | Stop reading the submit return; read the CQE error field. The cross-cutting taxonomy ladder in [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug) takes over from the CQE error |
+| `DOCA_ERROR_IO_FAILED` on the WR | Submit returned `DOCA_SUCCESS`; completion arrives with error status | Stop reading the submit return; read the CQE error field. The cross-cutting taxonomy ladder in [`doca-debug ## debug`](../doca-debug/TASKS.md#debug) takes over from the CQE error |
 | Submit succeeded but no completion at all | One of: the PE is not progressed, the `doca_verbs_bridge_poll_cq` loop is missing, the comp-channel is not armed (`doca_verbs_req_notify_cq` not called) or its handle is not `epoll`'d, or the peer disconnected silently | Map to the path picked in [CAPABILITIES.md ## Observability](CAPABILITIES.md#observability); only ONE of PE / manual / comp-channel should be active on this CQ |
 | Intermittent `DOCA_ERROR_BAD_STATE` on `doca_verbs_qp_modify` / WR submit | QP state transitions misordered | Re-walk the verbs object lifecycle from [CAPABILITIES.md ## Capabilities and modes](CAPABILITIES.md#capabilities-and-modes); raw verbs exposes the QP state machine directly via `doca_verbs_qp_modify` + `_set_current_state` / `_set_next_state`, and the agent must confirm each transition's precondition |
-| Same code that worked yesterday now fails with `NOT_PERMITTED` | RDMA stack module loads / user group / ulimits regressed | Route to [`doca-setup TASKS.md ## debug`](../../doca-setup/TASKS.md#debug); this is an env regression, not a verbs code change |
+| Same code that worked yesterday now fails with `NOT_PERMITTED` | RDMA stack module loads / user group / ulimits regressed | Route to [`doca-setup TASKS.md ## debug`](../doca-setup/TASKS.md#debug); this is an env regression, not a verbs code change |
 | The user's case turned out to be covered by the higher-level library after all | The drop-down was unnecessary; the smoke surfaced a higher-level alternative | This is a successful outcome of the loop. Climb back up to [`doca-rdma`](../doca-rdma/SKILL.md) / [`doca-eth`](../doca-eth/SKILL.md) / [`doca-rmax`](../doca-rmax/SKILL.md) and retire the raw-verbs path |
 
 Loop terms are exact: an iteration's **kind** is the `Iteration
@@ -411,7 +411,7 @@ applied but the re-run selects the same trigger row with the same
 outcome and materially unchanged evidence. The baseline occurrence
 and that post-change re-run are the two consecutive iterations; on
 `unchanged`, stop and escalate to
-[`doca-debug ## debug`](../../doca-debug/TASKS.md#debug) with the
+[`doca-debug ## debug`](../doca-debug/TASKS.md#debug) with the
 captured layer-1-through-5 evidence.
 
 ## debug
@@ -421,7 +421,7 @@ program doesn't make forward progress), narrow the cause to a
 specific layer and act on it.
 
 The cross-library debug ladder lives in
-[`doca-debug TASKS.md ## debug`](../../doca-debug/TASKS.md#debug).
+[`doca-debug TASKS.md ## debug`](../doca-debug/TASKS.md#debug).
 Walk through it in order — install → version → build → link →
 runtime → program → driver — *before* recommending
 raw-verbs-specific fixes. This skill's overlay names the
@@ -480,11 +480,11 @@ raw-verbs-specific manifestation at layers 5 (runtime) and 6
 
 Once the layer is identified, route to the matching debug verb on
 the matching skill: install / build / link / driver to
-[`doca-setup ## debug`](../../doca-setup/TASKS.md#debug);
+[`doca-setup ## debug`](../doca-setup/TASKS.md#debug);
 cross-cutting runtime to
-[`doca-debug ## debug`](../../doca-debug/TASKS.md#debug);
+[`doca-debug ## debug`](../doca-debug/TASKS.md#debug);
 program-layer Core-context patterns to
-[`doca-programming-guide TASKS.md ## debug`](../../doca-programming-guide/TASKS.md#debug);
+[`doca-programming-guide TASKS.md ## debug`](../doca-programming-guide/TASKS.md#debug);
 higher-level RDMA-layer patterns the user might climb back to,
 to [`doca-rdma TASKS.md ## debug`](../doca-rdma/TASKS.md#debug);
 higher-level Ethernet-queue patterns to
@@ -611,9 +611,9 @@ the agent does not invent guidance:
 
 - **install.** Installing DOCA, choosing packages, post-install
   verification, `pkg-config` wiring — defer to
-  [`doca-setup`](../../doca-setup/SKILL.md) and to the
+  [`doca-setup`](../doca-setup/SKILL.md) and to the
   install-tree layout in
-  [doca-public-knowledge-map ## Layout of an installed DOCA package](../../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package).
+  [doca-public-knowledge-map ## Layout of an installed DOCA package](../doca-public-knowledge-map/SKILL.md#layout-of-an-installed-doca-package).
   The [`## install`](#install) anchor in this file holds only the
   per-skill readiness checks; the deep install chain itself lives
   in `doca-setup`.
@@ -630,9 +630,9 @@ the agent does not invent guidance:
   [`## configure`](#configure) with corrected parameters.
 - **kernel-level driver install / firmware burn.** Out of scope
   for this skill. Route to
-  [`doca-hardware-safety`](../../doca-hardware-safety/SKILL.md)
+  [`doca-hardware-safety`](../doca-hardware-safety/SKILL.md)
   for the meta-policy and to
-  [`doca-setup TASKS.md ## debug`](../../doca-setup/TASKS.md#debug)
+  [`doca-setup TASKS.md ## debug`](../doca-setup/TASKS.md#debug)
   driver layer for the env-side recovery story.
 - **Climb back to the matching higher-level library for a use
   case it actually covers.** Not a verb in this skill at all —
@@ -653,7 +653,7 @@ noted. Rows that need elevated privileges call that out explicitly.
 
 **Infra-aware preamble (every row below).** Per the bundle's
 detect → prefer → fall back → report contract documented in
-[`doca-structured-tools-contract ## The agent behavior contract`](../../doca-structured-tools-contract/SKILL.md#the-agent-behavior-contract),
+[`doca-structured-tools-contract ## The agent behavior contract`](../doca-structured-tools-contract/SKILL.md#the-agent-behavior-contract),
 the agent should:
 
 1. Probe for the matching structured helper FIRST (`doca-env
@@ -667,21 +667,21 @@ the agent should:
 3. If the probe fails, fall back to the manual command in the row.
    Report *"falling back to manual chain"*.
 4. The schemas the structured tools emit are defined in
-   [`doca-structured-tools-contract ## Schemas`](../../doca-structured-tools-contract/SKILL.md#schemas);
+   [`doca-structured-tools-contract ## Schemas`](../doca-structured-tools-contract/SKILL.md#schemas);
    the version-handling semantics (four-way match, NGC,
    headers-win) are owned by
-   [`doca-version`](../../doca-version/SKILL.md).
+   [`doca-version`](../doca-version/SKILL.md).
 
 | Command (worked example) | Owning step | Class of question it answers | What healthy output looks like |
 | --- | --- | --- | --- |
-| `pkg-config --modversion doca-verbs` | [`## configure`](#configure) step 3; [`## build`](#build) | What is the build-time raw-verbs version? | A semver string matching `pkg-config --modversion doca-common` AND `doca_caps --version`. Disagreement = verbs-only partial install (route to [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug) layer 2) |
+| `pkg-config --modversion doca-verbs` | [`## configure`](#configure) step 3; [`## build`](#build) | What is the build-time raw-verbs version? | A semver string matching `pkg-config --modversion doca-common` AND `doca_caps --version`. Disagreement = verbs-only partial install (route to [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug) layer 2) |
 | `pkg-config --cflags --libs doca-verbs` | [`## build`](#build) | What include + link flags does the linker need? | Includes resolve under $(pkg-config --variable=includedir doca-common); libs include the verbs runtime plus `-ldoca_common`; should NOT auto-pull `-ldoca-rdma` or `-ldoca-eth` |
 | `ls /opt/mellanox/doca/samples/` | [`## modify`](#modify) slot 1 | Which DOCA samples ship in this install — and which one is the closest starting point for the user's QP shape / completion-handling choice? | A list of sample subdirectories; the user picks the closest in QP shape + completion path |
 | `ls $(pkg-config --variable=includedir doca-common)  \| grep doca_verbs` | [`## configure`](#configure) step 2 | Which `doca_verbs_*.h` headers are installed (the headers-win-over-docs anchor)? | A list including `doca_verbs.h` and any adjacent `doca_verbs_*.h` files the release ships |
 | `doca_caps --list-devs` | [`## configure`](#configure) step 4 | Which devices on this host can be used as a `doca_dev`? | One row per visible device with PCIe address and capability flags; raw verbs needs at least one row, same as the higher-level RDMA / Eth / Rmax libraries |
 | `doca_caps --version` | [`## configure`](#configure) step 3; [`## test`](#test) step 2 | What is the *runtime* DOCA version on this host? | A semver string matching `pkg-config --modversion doca-verbs` |
 | `cat /opt/mellanox/doca/applications/VERSION` | [`## configure`](#configure) step 3; [`## debug`](#debug) layer 1 | What does the install tree itself claim its version is? | A semver string matching the other two version sources |
-| `dmesg \| tail -n 40` (sudo) | [`## debug`](#debug) layer 7 | What did the kernel / driver log around the last raw-verbs call? | Empty or recent benign messages. Repeated mlx5 / IB errors → driver-layer bug; route to [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug) |
+| `dmesg \| tail -n 40` (sudo) | [`## debug`](#debug) layer 7 | What did the kernel / driver log around the last raw-verbs call? | Empty or recent benign messages. Repeated mlx5 / IB errors → driver-layer bug; route to [`doca-setup ## debug`](../doca-setup/TASKS.md#debug) |
 | `ibv_devinfo` (sudo) | [`## configure`](#configure) step 5; [`## debug`](#debug) layer 7 | What does the underlying `libibverbs` see for this device? | One device row with `state: PORT_ACTIVE` and a sane MTU. **NOTE:** running `ibv_devinfo` is a diagnostic; it does NOT license the program to also call `ibv_*` against a `doca-verbs`-owned object (per the no-mixing rule in [CAPABILITIES.md ## Safety policy](CAPABILITIES.md#safety-policy)) |
 | `DOCA_LOG_LEVEL=trace ./<binary>` | [`## run`](#run) step 3 | What did the structured DOCA logger emit for the first failing call? | A trace-level line on every lifecycle transition and every WR submission. Silence after submit = chosen completion-handling path not driven |
 | `<binary> --sdk-log-level DEBUG 2> doca.log` | [`## run`](#run) step 3 | Same as above via SDK-tier setter | A flood of DOCA library internal trace; the user's own DEBUG lines remain controlled by the app tier per the two-tier model in [`doca-common CAPABILITIES.md ## log`](../doca-common/CAPABILITIES.md#log) |
@@ -690,7 +690,7 @@ For commands shared across libraries (`pkg-config --modversion`,
 `doca_caps`, `cat /opt/mellanox/doca/applications/VERSION`,
 `DOCA_LOG_LEVEL` / `DOCA_LOG_LEVEL_SDK`) the cross-library overlay
 is in
-[`doca-debug TASKS.md ## Command appendix`](../../doca-debug/TASKS.md#command-appendix);
+[`doca-debug TASKS.md ## Command appendix`](../doca-debug/TASKS.md#command-appendix);
 this table adds the raw-verbs-specific rows on top.
 
 Three cross-cutting rules for this appendix:
@@ -702,9 +702,9 @@ Three cross-cutting rules for this appendix:
   on the user's install is the only safe source.
 - **Never paraphrase a verbs `DOCA_ERROR_*`.** Quote
   `doca_error_get_descr()` verbatim — the layer-classifier in
-  [`doca-debug ## debug`](../../doca-debug/TASKS.md#debug) layer 5
+  [`doca-debug ## debug`](../doca-debug/TASKS.md#debug) layer 5
   needs the exact text.
 - **Cross-link instead of duplicate.** Cross-cutting commands (the
   read-only triple, `dmesg`, `mlxconfig -d <pcie> q`) live in
-  [`doca-debug TASKS.md ## Command appendix`](../../doca-debug/TASKS.md#command-appendix);
+  [`doca-debug TASKS.md ## Command appendix`](../doca-debug/TASKS.md#command-appendix);
   this appendix names only the raw-verbs-specific ones.

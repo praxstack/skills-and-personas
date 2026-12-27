@@ -197,7 +197,7 @@ on a separate cadence. Specifically:
 
 This skill **does NOT** maintain its own version-handling
 rules in parallel with
-[`doca-version`](../../doca-version/SKILL.md). The agent
+[`doca-version`](../doca-version/SKILL.md). The agent
 treats `doca-version` as the source of truth for:
 
 - the four-way DOCA install match (host package, kernel
@@ -246,7 +246,7 @@ order; this section names them so the agent can route fast.
    wrong DOCA headers, wrong CUDA toolkit version,
    missing GPU build flags. Route the toolchain side to
    the public CUDA documentation; route the DOCA-side to
-   [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    for the header-version question.
 3. **Load-failed.** The library built, but the parent
    `doca-bench` cannot load it at runtime. Common causes:
@@ -255,7 +255,7 @@ order; this section names them so the agent can route fast.
    architecture / ABI mismatch, missing CUDA runtime when
    the extension is GPU-side. Route the `ldd` /
    `LD_LIBRARY_PATH` / dynamic-linker side to
-   [`doca-debug ## debug`](../../doca-debug/SKILL.md).
+   [`doca-debug ## debug`](../doca-debug/SKILL.md).
 4. **Registration-mismatch.** The library loaded, but the
    parent cannot find the extension's expected entry
    points / version handshake. The agent's response is to
@@ -272,7 +272,7 @@ order; this section names them so the agent can route fast.
    passed in; common GPU-side cause is the `stop_flag`
    never being set so the kernel runs forever.
 6. **Version.** Walk
-   [`doca-version TASKS.md ## debug`](../../doca-version/TASKS.md#debug)
+   [`doca-version TASKS.md ## debug`](../doca-version/TASKS.md#debug)
    end-to-end. Common extension-specific symptoms: the
    extension was built against a different DOCA release's
    headers than the parent is from (the
@@ -281,8 +281,8 @@ order; this section names them so the agent can route fast.
    was missed; the CUDA toolkit version is wrong; the
    firmware doesn't expose what the extension assumes.
 7. **Cross-cutting.** Hand off to
-   [`doca-debug ## debug`](../../doca-debug/SKILL.md) and
-   [`doca-setup ## debug`](../../doca-setup/TASKS.md#debug)
+   [`doca-debug ## debug`](../doca-debug/SKILL.md) and
+   [`doca-setup ## debug`](../doca-setup/TASKS.md#debug)
    for the env-side layers (driver, firmware, CUDA driver,
    GPU PCIe state, dynamic linker).
 
@@ -317,8 +317,8 @@ agent is expected to read each:
 
 For the cross-cutting host / device observability surfaces
 (dynamic linker, CUDA driver, PCIe, firmware), route to
-[`doca-debug ## Observability`](../../doca-debug/SKILL.md)
-and [`doca-setup TASKS.md ## test`](../../doca-setup/TASKS.md#test).
+[`doca-debug ## Observability`](../doca-debug/SKILL.md)
+and [`doca-setup TASKS.md ## test`](../doca-setup/TASKS.md#test).
 
 The skill explicitly does NOT add a streaming-telemetry
 export of extension state — the extension is invoked by
@@ -328,7 +328,7 @@ the parent and reports through the parent's machinery.
 
 > **Hardware-safety meta-policy applies.** Every operator
 > action below inherits the safety contract defined in
-> [`doca-hardware-safety ## Safety policy`](../../doca-hardware-safety/CAPABILITIES.md#safety-policy):
+> [`doca-hardware-safety ## Safety policy`](../doca-hardware-safety/CAPABILITIES.md#safety-policy):
 > the pre-flight inventory (DOCA version, firmware,
 > kernel module, BlueField mode, OOB access, dataplane
 > co-tenancy), the OOB / blast-radius rules, the
@@ -355,7 +355,7 @@ agent must surface:
   `*_kernel_settings` field) runs forever; recovering
   requires resetting the GPU. The OOB / reset
   precondition from
-  [`doca-hardware-safety ## Safety policy`](../../doca-hardware-safety/CAPABILITIES.md#safety-policy)
+  [`doca-hardware-safety ## Safety policy`](../doca-hardware-safety/CAPABILITIES.md#safety-policy)
   is non-negotiable when the extension drives a GPU.
 - **All of `doca-bench`'s safety constraints apply.** Per
   [`doca-bench CAPABILITIES.md ## Safety policy`](../doca-bench/CAPABILITIES.md#safety-policy),
@@ -364,7 +364,7 @@ agent must surface:
   invocation. Extensions add MORE preconditions; they
   never remove any.
 - **The smoke-before-bulk rule from
-  [`doca-hardware-safety ## Safety policy`](../../doca-hardware-safety/CAPABILITIES.md#safety-policy)
+  [`doca-hardware-safety ## Safety policy`](../doca-hardware-safety/CAPABILITIES.md#safety-policy)
   applies twice here.** First on the build: confirm the
   extension builds cleanly and the parent can load it
   with a no-op kernel (the reference's
@@ -385,7 +385,7 @@ In addition:
   Extensions add code at load time; they do not patch
   the parent.
 - **Capture before retry.** Per
-  [`doca-hardware-safety ## Error taxonomy`](../../doca-hardware-safety/CAPABILITIES.md#error-taxonomy):
+  [`doca-hardware-safety ## Error taxonomy`](../doca-hardware-safety/CAPABILITIES.md#error-taxonomy):
   if an extension load or invocation fails, capture the
   parent's logs, the extension's logs, `ldd` output,
   and the DOCA + toolchain version stack BEFORE
@@ -401,7 +401,7 @@ The full procedural application of the safety overlay
 (when to abort, when to escalate, what to capture) lives
 in [`TASKS.md ## debug`](TASKS.md#debug) and
 [`TASKS.md ## test`](TASKS.md#test) plus the
-[`doca-debug`](../../doca-debug/SKILL.md) cross-cutting
+[`doca-debug`](../doca-debug/SKILL.md) cross-cutting
 debug ladder. This section names the rules that constrain
 those verbs for the bench-extension framework
 specifically.

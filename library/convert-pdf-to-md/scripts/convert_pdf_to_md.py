@@ -53,7 +53,6 @@ Exit codes:
 import argparse
 import sys
 import hashlib
-import shutil
 from pathlib import Path
 
 EXIT_OK = 0
@@ -217,8 +216,6 @@ def convert_one(md, fitz, source: Path, dest_dir: Path) -> bool:
         return False
 
     try:
-        if dest_dir.exists():
-            shutil.rmtree(dest_dir)
         dest_dir.mkdir(parents=True, exist_ok=True)
         written_by_page = extract_images(fitz, source, dest_dir / "img")
         appendix = build_image_appendix(written_by_page)

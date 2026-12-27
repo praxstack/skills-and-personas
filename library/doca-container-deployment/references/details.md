@@ -151,13 +151,13 @@ bundle. To keep the boundary clean, it deliberately does not contain
   [`doca-setup ## recognize`](../../doca-setup/TASKS.md#recognize).
 - Per-service skills layered on top of this one (the four DOCA
   services in the bundle, 1:1 with `doca/services/`):
-  [`doca-argus`](../../services/doca-argus/SKILL.md) (runtime
+  [`doca-argus`](../../doca-argus/SKILL.md) (runtime
   security / monitoring),
-  [`doca-dms`](../../services/doca-dms/SKILL.md) (DOCA Management
+  [`doca-dms`](../../doca-dms/SKILL.md) (DOCA Management
   Service — gNMI / gNOI),
-  [`doca-firefly`](../../services/doca-firefly/SKILL.md) (PTP time
+  [`doca-firefly`](../../doca-firefly/SKILL.md) (PTP time
   sync),
-  [`doca-urom-svc`](../../services/doca-urom-svc/SKILL.md) (Unified
+  [`doca-urom-svc`](../../doca-urom-svc/SKILL.md) (Unified
   Communication Remote Memory Operations). Each of those skills
   shares this skill's deployment runtime and adds its own config
   schema, paired-workload contract, and "healthy" definition. The
