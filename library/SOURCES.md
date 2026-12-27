@@ -1140,7 +1140,6 @@ Generated from `sources.json`. Licence texts are in `licenses/`. A skill folder 
 | `technology-stack-blueprint-generator` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `terminal-opener` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
 | `terminal-ops` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT |
-| `terraform-azurerm-set-diff-analyzer` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | MIT |
 | `testing-handbook-generator` | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 |
 | `texture-workflow` | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT |
 | `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 (LICENSE.txt in the skill) |
