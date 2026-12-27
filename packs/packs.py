@@ -39,13 +39,18 @@ def load(root):
     return {name: pack for name, pack in config.items() if git(root, "ls-files", "-s", name).stdout.startswith("160000")}
 
 
+def fetch_ours(folder):
+    """Bring in the full history of prax-main. Submodules start shallow, which breaks ancestry checks."""
+    deep = ["--unshallow"] if out(folder, "rev-parse", "--is-shallow-repository") == "true" else []
+    git(folder, "fetch", "-q", *deep, "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
+
+
 def fetch(root, name, pack):
     """Bring in the full history of prax-main and of the original's default branch."""
     folder = root / name
     if not (folder / ".git").exists():
         git(root, "submodule", "update", "--init", name)
-    deep = ["--unshallow"] if out(folder, "rev-parse", "--is-shallow-repository") == "true" else []
-    git(folder, "fetch", "-q", *deep, "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
+    fetch_ours(folder)
     git(folder, "fetch", "-q", "--no-tags", pack["upstream"], "+HEAD:refs/remotes/upstream/HEAD")
     return folder
 
@@ -69,6 +74,12 @@ def update(root, packs, push):
         folder = fetch(root, name, pack)
         if out(folder, "status", "--porcelain"):
             print(f"{name}: skipped, it has uncommitted changes")
+            failed = 1
+            continue
+        elsewhere = out(folder, "rev-parse", "--abbrev-ref", "HEAD") != BRANCH
+        if elsewhere and out(folder, "rev-list", "--count", f"origin/{BRANCH}..HEAD") != "0":
+            print(f"{name}: skipped, it has commits that are not on {BRANCH}. Merge them into {BRANCH} first:")
+            print(f"  {out(folder, 'log', '-1', '--format=%h %s')}")
             failed = 1
             continue
         unpushed = git(folder, "rev-list", "--count", f"origin/{BRANCH}..{BRANCH}", check=False).stdout.strip()
@@ -118,7 +129,9 @@ def pin(root, packs, kit):
     for name, pack in packs.items():
         folder = root / name
         commit = out(folder, "rev-parse", "HEAD")
-        git(folder, "fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
+        if out(folder, "status", "--porcelain"):
+            raise PackError(f"{name}: it has uncommitted changes, so commit and push them first")
+        fetch_ours(folder)
         if git(folder, "merge-base", "--is-ancestor", commit, f"origin/{BRANCH}", check=False).returncode:
             raise PackError(f"{name}: {commit[:9]} is not on GitHub's {BRANCH} yet, so push it first")
         repo = out(folder, "remote", "get-url", "origin").removesuffix(".git").split("github.com/")[-1]
