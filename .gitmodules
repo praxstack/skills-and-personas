@@ -22,3 +22,8 @@
 	path = ui-ux-pro-max-skill
 	url = https://github.com/praxstack/ui-ux-pro-max-skill
 	shallow = true
+[submodule "packs/tstack"]
+	path = packs/tstack
+	url = https://github.com/praxstack/tstack-generic
+	branch = prax-main
+	shallow = true

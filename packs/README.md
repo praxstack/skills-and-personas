@@ -5,6 +5,7 @@ Our own copies of skill packs made by other people. Each folder is a submodule t
 | Pack | Original | Our edits |
 |---|---|---|
 | `pstack` | [cursor/plugins](https://github.com/cursor/plugins) | Names no model and no host. The rules are in its `pstack/PORTABILITY.md`. |
+| `tstack` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | The review skills use whatever models the machine has. `pr-wait` does more, see its `SOURCE.md`. `full-send` also deploys when the repository says how. |
 | `gstack` | [garrytan/gstack](https://github.com/garrytan/gstack) | None |
 | `mattpocock` | [mattpocock/skills](https://github.com/mattpocock/skills) | None |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | None |
