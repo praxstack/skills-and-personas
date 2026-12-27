@@ -95,6 +95,39 @@ class PacksTest(unittest.TestCase):
         self.assertEqual(self.run_packs("update"), 0, self.output.getvalue())
         self.assertEqual(sh(demo, "rev-parse", "HEAD"), local)
 
+    def test_update_stops_at_commits_made_off_the_branch(self):
+        demo = self.root / "demo"
+        sh(demo, "checkout", "-q", "--detach")
+        local = commit(demo, {"skills/one/SKILL.md": "not on a branch\n"})
+        self.assertEqual(self.run_packs("update"), 1)
+        self.assertIn("not on prax-main", self.output.getvalue())
+        self.assertEqual(sh(demo, "rev-parse", "HEAD"), local)
+
+    def test_pin_works_from_a_shallow_clone_behind_the_fork(self):
+        demo = self.root / "demo"
+        recorded = sh(demo, "rev-parse", "HEAD")
+        sh(demo, "checkout", "-q", "-B", "prax-main")
+        for text in ("a\n", "b\n"):
+            commit(demo, {"skills/one/SKILL.md": text})
+        sh(demo, "push", "-q", "origin", "prax-main")
+        url = self.fork.as_uri()
+        sh(self.root, "rm", "-qf", "demo")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "prax-main", url, demo], check=True)
+        sh(demo, "fetch", "-q", "--depth", "1", "origin", recorded)
+        sh(demo, "checkout", "-q", recorded)
+        sh(self.root, "add", "demo")
+        self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
+        self.assertIn(recorded, self.shelf.read_text())
+
+    def test_pin_refuses_uncommitted_skills(self):
+        new = self.root / "demo/skills/new/SKILL.md"
+        new.parent.mkdir()
+        new.write_text("new\n")
+        before = self.shelf.read_text()
+        self.assertEqual(self.run_packs("pin", self.kit), 1)
+        self.assertIn("uncommitted", self.output.getvalue())
+        self.assertEqual(self.shelf.read_text(), before)
+
     def test_pin_writes_full_commits_and_keeps_other_lines(self):
         self.configure(rename={"two": "demo-two"})
         self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
