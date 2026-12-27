@@ -1,0 +1,23 @@
+{
+  "pstack": {
+    "upstream": "https://github.com/cursor/plugins",
+    "shelf": ["pstack/skills/*"],
+    "rename": {"tdd": "pstack-tdd", "teach": "pstack-teach"}
+  },
+  "tstack": {
+    "upstream": "https://github.com/t3dotgg/tstack",
+    "shelf": ["skills/*"]
+  },
+  "gstack": {
+    "upstream": "https://github.com/garrytan/gstack",
+    "pin": "tools/gstack.txt"
+  },
+  "mattpocock": {
+    "upstream": "https://github.com/mattpocock/skills",
+    "shelf": ["skills/engineering/*", "skills/productivity/*", "skills/misc/*"]
+  },
+  "superpowers": {
+    "upstream": "https://github.com/obra/superpowers",
+    "shelf": ["skills/*"]
+  }
+}

@@ -1,0 +1,24 @@
+[submodule "packs/pstack"]
+	path = packs/pstack
+	url = https://github.com/praxstack/cursor-plugins
+	branch = prax-main
+	shallow = true
+[submodule "packs/gstack"]
+	path = packs/gstack
+	url = https://github.com/praxstack/garrytan-gstack
+	branch = prax-main
+	shallow = true
+[submodule "packs/mattpocock"]
+	path = packs/mattpocock
+	url = https://github.com/praxstack/aihero-mattpocock-skills
+	branch = prax-main
+	shallow = true
+[submodule "packs/superpowers"]
+	path = packs/superpowers
+	url = https://github.com/praxstack/obra-superpowers
+	branch = prax-main
+	shallow = true
+[submodule "ui-ux-pro-max-skill"]
+	path = ui-ux-pro-max-skill
+	url = https://github.com/praxstack/ui-ux-pro-max-skill
+	shallow = true
