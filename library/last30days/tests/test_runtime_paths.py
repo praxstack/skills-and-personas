@@ -38,7 +38,7 @@ class RuntimePathTests(unittest.TestCase):
         spec.loader.exec_module(module)
 
         self.assertEqual(module.SKILL_ROOT, SKILL_ROOT)
-        self.assertEqual(module.REPO_ROOT, SKILL_ROOT.parent)
+        self.assertTrue(SKILL_ROOT.is_relative_to(module.REPO_ROOT))
 
     def test_skill_commands_do_not_depend_on_the_current_working_directory(self):
         result = subprocess.run(

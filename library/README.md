@@ -10,7 +10,7 @@ cannot read private repositories, can fetch them all from one public place.
 - `sources.json` is the same list for scripts.
 
 These are copies, sometimes older or lightly edited. For the newest version, use
-the original repository. Prax's own portfolio is in `skills/` and `new-skills/`.
+the original repository, and report bugs there. Prax's own portfolio is in `skills/` and `new-skills/`.
 
 What goes in: only skills whose licence allows sharing, with no personal details,
 keys or private paths.
