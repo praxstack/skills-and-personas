@@ -52,7 +52,7 @@ VIDEO="${8:-/opt/nvidia/deepstream/deepstream/samples/streams/sample_720p.mp4}"
 # Derive INPUT_NAME, H, W from the ONNX model — mirrors how engine-build.md does it.
 # Env var overrides let callers handle models with dynamic spatial dims (e.g. H=800 W=800 ./ds-sweep.sh ...).
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-INSPECT_SCRIPT="$(realpath "${SCRIPT_DIR}/../../model/inspect-onnx.py")"
+INSPECT_SCRIPT="$(realpath "${SCRIPT_DIR}/../model/inspect-onnx.py")"
 if [ -z "${INPUT_NAME:-}" ] || [ -z "${H:-}" ] || [ -z "${W:-}" ]; then
     INSPECT_OUT=$(python3 "${INSPECT_SCRIPT}" "${ONNX_PATH}")
     INPUT_NAME="${INPUT_NAME:-$(echo "${INSPECT_OUT}" | grep -oP 'input_name:\s*\K\S+')}"

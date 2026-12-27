@@ -50,7 +50,6 @@ Exit codes:
 import argparse
 import posixpath
 import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -253,9 +252,6 @@ def convert_one(md, source: Path, dest_dir: Path) -> bool:
 
     try:
         img_dir = dest_dir / "img"
-        if dest_dir.exists():
-            if img_dir.exists():
-              shutil.rmtree(img_dir)
         dest_dir.mkdir(parents=True, exist_ok=True)
         sheet_images = extract_images(source, img_dir)
         text = insert_sheet_images(result.text_content, sheet_images)
