@@ -74,6 +74,16 @@ class PacksTest(unittest.TestCase):
         self.assertEqual(sh(self.fork, "rev-parse", "prax-main"), sh(demo, "rev-parse", "HEAD"))
         self.assertIn(sh(demo, "rev-parse", "HEAD"), sh(self.root, "ls-files", "-s", "demo"))
 
+    def test_update_finishes_the_merge_whatever_the_git_settings_say(self):
+        demo = self.root / "demo"
+        for number, option in enumerate(("--no-commit", "--squash")):
+            sh(demo, "config", "branch.prax-main.mergeoptions", option)
+            sh(demo, "checkout", "-q", "-B", "prax-main")
+            commit(demo, {f"ours{number}": "x\n"})
+            theirs = commit(self.original, {f"theirs{number}": "x\n"})
+            self.assertEqual(self.run_packs("update", "--push"), 0, self.output.getvalue())
+            sh(self.fork, "merge-base", "--is-ancestor", theirs, "prax-main")
+
     def test_update_reports_conflicts_then_accepts_the_resolution(self):
         demo = self.root / "demo"
         sh(demo, "checkout", "-q", "-B", "prax-main")
@@ -134,6 +144,15 @@ class PacksTest(unittest.TestCase):
         self.assertIn("uncommitted", self.output.getvalue())
         self.assertEqual(self.shelf.read_text(), before)
 
+    def test_pin_leaves_out_skills_git_ignores(self):
+        demo = self.root / "demo"
+        local = demo / "skills/local/SKILL.md"
+        local.parent.mkdir()
+        local.write_text("local\n")
+        Path(sh(demo, "rev-parse", "--absolute-git-dir"), "info/exclude").write_text("skills/local/\n")
+        self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
+        self.assertNotIn("skills/local", self.shelf.read_text())
+
     def test_pin_writes_full_commits_and_keeps_other_lines(self):
         self.configure(rename={"two": "demo-two"})
         self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
@@ -163,6 +182,9 @@ class PacksTest(unittest.TestCase):
 
     def test_pin_file_gets_one_line(self):
         self.configure(shelf=[], pin="tools/demo.txt")
+        before = self.shelf.read_text()
+        self.assertEqual(self.run_packs("pin", self.kit), 1, "a missing file must stop it before it writes")
+        self.assertEqual(self.shelf.read_text(), before)
         (self.kit / "tools/demo.txt").write_text("# About\nold/repo 123\n")
         self.assertEqual(self.run_packs("pin", self.kit), 0, self.output.getvalue())
         lines = (self.kit / "tools/demo.txt").read_text().splitlines()

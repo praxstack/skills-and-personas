@@ -16,10 +16,13 @@ A plain `git clone` of this repository leaves these folders empty. To fill one, 
 
 ```bash
 python3 packs/packs.py status          # what the originals have that we don't
-python3 packs/packs.py update --push   # merge them into prax-main and push
+python3 packs/packs.py update          # merge them into our local prax-main
+python3 packs/packs.py update --push   # the same, then push prax-main
 ```
 
-If our edits and the original changed the same lines, `update` lists the files and stops there. Resolve them in that folder, commit, and run it again. In `pstack`, run its three checks before pushing. They are listed in its `CLAUDE.md`.
+If our edits and the original changed the same lines, `update` lists the files and stops there. Resolve them in that folder, commit, and run it again.
+
+For `pstack`, always run `update` without `--push` first, then the three checks listed in its `CLAUDE.md`. A merge without conflicts can still bring back a model name. Push when they pass.
 
 Then read what changed, commit the new submodule commits here, and open a pull request.
 
