@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TECHNIQUE — clip-path reveal.
+  A <clipPath> rect animates its width from 0 → full, unveiling content left-to-right.
+  Animation freezes at final state. No visual aesthetic applied.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 100" width="100%" height="100%"
+     role="img" aria-labelledby="cr-t cr-d">
+  <title id="cr-t">Clip-path reveal technique</title>
+  <desc id="cr-d">Text is revealed left-to-right by animating a clip-path rectangle's width. Freezes at end.</desc>
+
+  <defs>
+    <clipPath id="reveal">
+      <rect x="0" y="0" width="0" height="100">
+        <animate attributeName="width" from="0" to="600" dur="1s" begin="0.2s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="600" height="100" fill="#fafafa"/>
+
+  <g clip-path="url(#reveal)">
+    <text x="20" y="65" font-family="monospace" font-size="40" font-weight="bold" fill="#1a1a1a">
+      REVEAL ANIMATION
+    </text>
+  </g>
+</svg>

@@ -28,6 +28,7 @@ The canonical, production-ready portfolio lives in `new-skills/` — 38 skills t
 | `md-personas/` | Single-file Markdown persona prompts |
 | `team-personas/constellation-team/` | Six role-based team skills (principal, backend-system-design, frontend-uiux, devops-sre, product, QA-security) |
 | `packs/` | Our copies of pstack, tstack, gstack, Matt Pocock's skills and Superpowers, as submodules, with a script that takes in new versions. See [packs/README.md](packs/README.md) |
+| `library/` | Skills that cloud setups install by name, mostly by other authors, with their sources and licences. See [library/README.md](library/README.md) |
 | `knowledge-packs/` | Reference material (ATLAS / Gabriel Petersson learning mentor knowledge packs) |
 | `prompts/` | Agent-builder prompts, AI-therapist prompt versions (superseded by mental-health-screening-companion), memory-bank templates |
 | `prompts/project-alignment/` | Generic paste prompts: reconstruct any project, install gstack / Superpowers / Matt Pocock / OpenSpec / deep-research, optional report-only QA |

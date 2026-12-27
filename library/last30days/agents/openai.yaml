@@ -1,0 +1,8 @@
+interface:
+  display_name: "Last 30 Days"
+  short_description: "Research current community signals across social, developer, video, and web sources with source health."
+  default_prompt: "Research this topic from the last 30 days across Reddit, X, YouTube, and web. Synthesize what people are actually saying, upvoting, and sharing right now."
+  brand_color: "#FF6B35"
+
+policy:
+  allow_implicit_invocation: true
