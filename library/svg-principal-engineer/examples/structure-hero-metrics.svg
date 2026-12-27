@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STRUCTURAL ARCHETYPE — hero with metrics row.
+  Neutral palette. Use as skeleton; apply confirmed tokens for type, color, and motion.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%"
+     role="img" aria-labelledby="hm-t hm-d">
+  <title id="hm-t">Hero with metrics row — structural example</title>
+  <desc id="hm-d">Oversized display heading above a subtitle, above a row of four metric tiles with small label + larger value.</desc>
+
+  <!-- background -->
+  <rect width="800" height="320" fill="#fafafa"/>
+
+  <!-- hero heading (neutral placeholder type) -->
+  <text x="40" y="100" font-family="sans-serif" font-size="54" font-weight="900" fill="#1a1a1a">
+    HERO HEADLINE<tspan fill="#888">.</tspan>
+  </text>
+  <text x="40" y="132" font-family="sans-serif" font-size="16" fill="#666">One-line subtitle or tagline goes here.</text>
+
+  <!-- metrics row: 4 tiles, consistent size, equal gap -->
+  <g transform="translate(40, 180)" font-family="sans-serif">
+    <g>
+      <rect width="160" height="100" rx="8" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="16" y="30" font-size="11" fill="#888" font-weight="bold">METRIC_A</text>
+      <text x="16" y="70" font-size="32" fill="#1a1a1a" font-weight="900">42</text>
+    </g>
+    <g transform="translate(176, 0)">
+      <rect width="160" height="100" rx="8" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="16" y="30" font-size="11" fill="#888" font-weight="bold">METRIC_B</text>
+      <text x="16" y="70" font-size="32" fill="#1a1a1a" font-weight="900">99%</text>
+    </g>
+    <g transform="translate(352, 0)">
+      <rect width="160" height="100" rx="8" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="16" y="30" font-size="11" fill="#888" font-weight="bold">METRIC_C</text>
+      <text x="16" y="70" font-size="32" fill="#1a1a1a" font-weight="900">2.1k</text>
+    </g>
+    <g transform="translate(528, 0)">
+      <rect width="160" height="100" rx="8" fill="#ffffff" stroke="#e4e8ec"/>
+      <text x="16" y="30" font-size="11" fill="#888" font-weight="bold">METRIC_D</text>
+      <text x="16" y="70" font-size="32" fill="#1a1a1a" font-weight="900">LIVE</text>
+    </g>
+  </g>
+</svg>
