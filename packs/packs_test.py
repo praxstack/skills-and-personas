@@ -151,6 +151,10 @@ class PacksTest(unittest.TestCase):
         self.assertIn("not on GitHub", self.output.getvalue())
         self.assertEqual(self.shelf.read_text(), before)
 
+    def test_repo_name_is_the_same_for_https_and_ssh(self):
+        for url in ("https://github.com/o/r", "https://github.com/o/r.git", "git@github.com:o/r.git", "ssh://git@github.com/o/r"):
+            self.assertEqual(packs.repo_name(url), "o/r")
+
     def test_pin_file_gets_one_line(self):
         self.configure(shelf=[], pin="tools/demo.txt")
         (self.kit / "tools/demo.txt").write_text("# About\nold/repo 123\n")

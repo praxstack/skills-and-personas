@@ -9,6 +9,7 @@ See README.md in this folder.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -108,6 +109,11 @@ def update(root, packs, push):
     return failed
 
 
+def repo_name(url):
+    """Return owner/repo for an HTTPS or SSH GitHub address."""
+    return re.split(r"github\.com[:/]", url)[-1].removesuffix(".git")
+
+
 def skills(folder, pack):
     """Yield (path, shelf name) for every skill the pack puts on the shelf."""
     for pattern in pack.get("shelf", []):
@@ -134,7 +140,7 @@ def pin(root, packs, kit):
         fetch_ours(folder)
         if git(folder, "merge-base", "--is-ancestor", commit, f"origin/{BRANCH}", check=False).returncode:
             raise PackError(f"{name}: {commit[:9]} is not on GitHub's {BRANCH} yet, so push it first")
-        repo = out(folder, "remote", "get-url", "origin").removesuffix(".git").split("github.com/")[-1]
+        repo = repo_name(out(folder, "remote", "get-url", "origin"))
         if "pin" in pack:
             pins[kit / pack["pin"]] = f"{repo} {commit}"
             continue
