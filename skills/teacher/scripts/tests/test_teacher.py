@@ -202,7 +202,7 @@ const put=(node,...kids)=>{node.children=kids};eval(fn);
 const walk=n=>typeof n==='object'?[n,...n.children.flatMap(walk)]:[];
 const outputs=[];
 for(const text of ['', 'short', 'A sufficiently detailed actual response.']){
- S={explained:{},attempts:{}};finished=false;const box=explainBox({ask:{q:'Explain',model:'Model',points:['one']}},0),nodes=walk(box),input=nodes.find(n=>n.tag==='textarea');input.value=text;nodes.find(n=>n.attrs.text==="Compare with the teacher's version").events.click();
+ S={explained:{},attempts:{},drafts:{}};finished=false;const box=explainBox({ask:{q:'Explain',model:'Model',points:['one']}},0),nodes=walk(box),input=nodes.find(n=>n.tag==='textarea');input.value=text;nodes.find(n=>n.attrs.text==="Compare with the teacher's version").events.click();
  if(text.length<12){if(finished)throw Error('short answer accepted');nodes.find(n=>n.attrs.text==='Show me').events.click();if(!finished||S.explained[0]||S.attempts[0].length!==1||!S.attempts[0][0].asked||S.attempts[0][0].right!==false)throw Error('reveal fabricated response');input.value='edited after seeing model';input.events.change();if(S.explained[0])throw Error('aided edit saved as response')}
  else if(!finished||S.explained[0].text!==text||S.attempts[0].some(a=>a.asked))throw Error('real response lost');outputs.push(text.length);
 }console.log(JSON.stringify(outputs));

@@ -105,6 +105,8 @@ const S = {
   curious: stored.curious, // questions the learner wants to chase
   explained: stored.explained, // step -> { text, covered: [point indexes] }
   altIndex: {},
+  drafts: {}, // step -> typed or picked but not yet checked answer; kept while moving between steps
+  end: { choice: "", extra: "" }, // the closing panel's choice and note
   view: "lesson",
 };
 const persist = () =>
@@ -350,7 +352,8 @@ function explainBox(step, i) {
   const ask = step.ask;
   const prev = S.explained[i];
   const text = h("textarea", { class: "nb-field xp-explain", id: `xp-explain-${i}`, rows: 4, "aria-label": ask.q, placeholder: "In your own words…" });
-  text.value = prev?.text || "";
+  text.value = prev?.text || S.drafts[`e${i}`] || "";
+  text.addEventListener("input", () => (S.drafts[`e${i}`] = text.value));
   const reveal = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const go = h("button", { type: "button", class: "nb-btn nb-btn-primary", text: "Compare with the teacher's version" });
   const giveUp = h("button", { type: "button", class: "nb-btn nb-btn-quiet", text: "Show me", hidden: !PRACTICE });
@@ -431,11 +434,13 @@ function askBox(step, i) {
   const box = h("div", { class: "xp-ask nb-sheet", role: "group", "aria-label": "Your answer" });
   const feedback = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const log = (S.attempts[i] ||= []);
-  let choice = null;
+  let choice = ask.kind === "number" ? null : S.drafts[i] ?? null;
   let input;
   const inputs = [];
   if (ask.kind === "number") {
     input = h("input", { type: "number", class: "nb-field", inputmode: "decimal", step: "any", "aria-label": ask.q });
+    input.value = S.drafts[i] ?? "";
+    input.addEventListener("input", () => (S.drafts[i] = input.value));
     inputs.push(h("div", { class: "xp-number" }, input, ask.unit ? h("span", { class: "nb-print", text: ask.unit }) : null));
   } else {
     inputs.push(
@@ -446,11 +451,11 @@ function askBox(step, i) {
           h("button", {
             type: "button",
             class: "xp-option",
-            "aria-pressed": "false",
+            "aria-pressed": String(S.drafts[i] === k),
             "data-k": String(k),
             text: ask.options[k],
             onclick: (e) => {
-              choice = k;
+              choice = S.drafts[i] = k;
               box.querySelectorAll(".xp-option").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
             },
           }),
@@ -611,7 +616,7 @@ function report(choice, text) {
   if (S.mediaAsked?.length) lines.push(`Asked to see it as: ${S.mediaAsked.join("; ")}`);
   if (S.curious.length) lines.push(`Questions I want to chase: ${S.curious.join(" | ")}`);
   if (notesBox?.value.trim()) lines.push(`My notes: ${notesBox.value.trim()}`);
-  lines.push(`Next: ${choice}${text ? `. ${text}` : ""}`);
+  lines.push(`Next: ${choice}${text ? `${/[.!?]$/.test(choice) ? " " : ". "}${text}` : ""}`);
   return lines.join("\n");
 }
 
@@ -620,7 +625,7 @@ function endPanel() {
   const extra = h("input", { type: "text", class: "nb-field", "aria-label": "Anything else? (optional)", placeholder: "Anything else? What's still fuzzy?" });
   const copy = h("button", { type: "button", class: "nb-btn", text: "Copy for the teacher" });
   const copied = h("span", { class: "nb-hand", "aria-live": "polite" });
-  let choice = "";
+  let choice = S.end.choice;
   const choices = [
     ["satisfied", "I've got it. I'm done with this."],
     ["deeper", "Go deeper. Show me how it really works."],
@@ -640,7 +645,8 @@ function endPanel() {
       copied.textContent = "Selected. Copy it with your keyboard.";
     }
   });
-  extra.addEventListener("input", fill);
+  extra.value = S.end.extra;
+  extra.addEventListener("input", () => ((S.end.extra = extra.value), fill()));
   put(stepBox, 
     h("p", { class: "nb-label", text: "End of the lesson, not the end of learning" }),
     h("h2", { tabindex: "-1", text: "Where to next?" }),
@@ -652,11 +658,11 @@ function endPanel() {
         h("button", {
           type: "button",
           class: "xp-option",
-          "aria-pressed": "false",
+          "aria-pressed": String(choice === label),
           "data-choice": key,
           text: label,
           onclick: (e) => {
-            choice = label;
+            choice = S.end.choice = label;
             stepBox.querySelectorAll("[data-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
             fill();
           },
