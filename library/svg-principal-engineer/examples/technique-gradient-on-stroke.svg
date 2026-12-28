@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TECHNIQUE — gradient on stroke.
+  A linearGradient is referenced as stroke, not fill. Works on any stroke-bearing element.
+  Demonstrates userSpaceOnUse so the gradient axis is independent of the stroked shape's bbox.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%"
+     role="img" aria-labelledby="gs-t gs-d">
+  <title id="gs-t">Gradient on stroke technique</title>
+  <desc id="gs-d">A rectangle stroked with a 3-stop linear gradient spanning the viewBox horizontally.</desc>
+
+  <defs>
+    <linearGradient id="strokeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="0">
+      <stop offset="0%"   stop-color="#1a1a1a"/>
+      <stop offset="50%"  stop-color="#888888"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="120" fill="#fafafa"/>
+  <rect x="40" y="30" width="420" height="60" rx="8" fill="none"
+        stroke="url(#strokeGrad)" stroke-width="2"/>
+</svg>

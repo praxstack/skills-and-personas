@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  STRUCTURAL ARCHETYPE — isometric diagram with three layered cubes.
+  Neutral greyscale; apply palette to convey semantics (services, layers, tiers).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%"
+     role="img" aria-labelledby="id-t id-d">
+  <title id="id-t">Isometric diagram — structural example</title>
+  <desc id="id-d">Three isometric cubes arranged vertically to suggest stacked layers or services. Neutral greys.</desc>
+
+  <rect width="600" height="400" fill="#fafafa"/>
+
+  <!-- cube helper:
+       top face (diamond):  M 0 -30 L 60 0 L 0 30 L -60 0 Z
+       right face:          M 0 30  L 60 0 L 60 60 L 0 90 Z
+       left face:           M 0 30  L -60 0 L -60 60 L 0 90 Z
+  -->
+
+  <!-- Cube 3 (back / bottom) -->
+  <g transform="translate(300, 120)">
+    <polygon points="0,-30 60,0 0,30 -60,0" fill="#d0d7de"/>
+    <polygon points="0,30  60,0 60,60 0,90"  fill="#c0c7ce"/>
+    <polygon points="0,30 -60,0 -60,60 0,90" fill="#adb4bb"/>
+  </g>
+
+  <!-- Cube 2 (middle) -->
+  <g transform="translate(300, 210)">
+    <polygon points="0,-30 60,0 0,30 -60,0" fill="#e4e8ec"/>
+    <polygon points="0,30  60,0 60,60 0,90"  fill="#d0d7de"/>
+    <polygon points="0,30 -60,0 -60,60 0,90" fill="#c0c7ce"/>
+  </g>
+
+  <!-- Cube 1 (front / top) -->
+  <g transform="translate(300, 300)">
+    <polygon points="0,-30 60,0 0,30 -60,0" fill="#f4f5f7"/>
+    <polygon points="0,30  60,0 60,60 0,90"  fill="#e4e8ec"/>
+    <polygon points="0,30 -60,0 -60,60 0,90" fill="#d0d7de"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="monospace" font-size="13" fill="#666">
+    <text x="380" y="330">Layer 1</text>
+    <text x="380" y="240">Layer 2</text>
+    <text x="380" y="150">Layer 3</text>
+  </g>
+</svg>

@@ -22,8 +22,20 @@ const PRACTICE = query.has("practice") ? !["0", "false"].includes(query.get("pra
 const KEY = `explorable:v3:${L.id || L.title}:${PRACTICE ? "practice" : "explain"}`;
 const CONSENT_KEY = `${KEY}:consent`;
 document.documentElement.dataset.teachingStyle = PRACTICE ? "practice-first" : "visual-explain";
-let rememberProgress = false;
-try { rememberProgress = localStorage.getItem(CONSENT_KEY) === "yes"; } catch { /* ephemeral */ }
+// Optional per-lesson setting, off unless the lesson sets it:
+//   progress: { remember: true, importKey: "explorable:old-id", importStepsUnchanged: true }
+// remember: save by default (the learner can still untick the box, which is then respected).
+// importKey: on first load with nothing under the current key, read the progress an
+//   older engine saved under that key. The old data is never deleted.
+// importStepsUnchanged: the lesson's steps are in the same order as when that old
+//   progress was saved, so step-indexed answers can be kept (older progress has no step keys).
+const P = L.progress || {};
+let rememberProgress = P.remember === true;
+try {
+  const consent = localStorage.getItem(CONSENT_KEY);
+  if (consent === "yes") rememberProgress = true;
+  else if (consent === "no") rememberProgress = false;
+} catch { /* ephemeral */ }
 // Saved progress follows each step by key, so inserting, removing or
 // reordering steps never hands a learner the answers of a different step.
 const STEP_KEYS = stepKeys(L.steps);
@@ -72,7 +84,15 @@ function put(el, ...kids) {
 const load = () => {
   if (!rememberProgress) return {};
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
+    const own = JSON.parse(localStorage.getItem(KEY));
+    if (own) return own;
+    if (typeof P.importKey === "string") {
+      const old = JSON.parse(localStorage.getItem(P.importKey));
+      if (old && typeof old === "object" && !Array.isArray(old)) {
+        return P.importStepsUnchanged && !Array.isArray(old.steps) ? { ...old, steps: STEP_KEYS } : old;
+      }
+    }
+    return {};
   } catch {
     return {};
   }
@@ -105,10 +125,12 @@ const S = {
   curious: stored.curious, // questions the learner wants to chase
   explained: stored.explained, // step -> { text, covered: [point indexes] }
   altIndex: {},
+  drafts: stored.drafts, // step -> typed or picked but not yet checked answer; kept while moving between steps
+  end: { choice: "", extra: "" }, // the closing panel's choice and note
   view: "lesson",
 };
 const persist = () =>
-  save({ steps: STEP_KEYS, step: S.step, done: [...S.done], attempts: S.attempts, tried: S.tried, notes: notesBox?.value, curious: S.curious, explained: S.explained });
+  save({ steps: STEP_KEYS, step: S.step, done: [...S.done], attempts: S.attempts, tried: S.tried, notes: notesBox?.value, curious: S.curious, explained: S.explained, drafts: S.drafts });
 
 // ---------- figure ----------
 // Narrow figures get their own layout when the lesson asks for one:
@@ -186,7 +208,11 @@ function progressConsent() {
     rememberProgress = input.checked;
     try {
       if (rememberProgress) { localStorage.setItem(CONSENT_KEY, "yes"); persist(); }
-      else { localStorage.removeItem(KEY); localStorage.removeItem(CONSENT_KEY); }
+      else {
+        localStorage.removeItem(KEY);
+        // A lesson that saves by default needs the "no" remembered, or the next visit turns saving back on.
+        if (P.remember === true) localStorage.setItem(CONSENT_KEY, "no"); else localStorage.removeItem(CONSENT_KEY);
+      }
     } catch { rememberProgress = false; input.checked = false; }
   });
   return h("label", { class: "xp-consent nb-print", for: "xp-remember" }, input, " Remember progress on this device");
@@ -350,7 +376,9 @@ function explainBox(step, i) {
   const ask = step.ask;
   const prev = S.explained[i];
   const text = h("textarea", { class: "nb-field xp-explain", id: `xp-explain-${i}`, rows: 4, "aria-label": ask.q, placeholder: "In your own words…" });
-  text.value = prev?.text || "";
+  if (typeof S.drafts[`e${i}`] !== "string") delete S.drafts[`e${i}`];
+  text.value = prev?.text || S.drafts[`e${i}`] || "";
+  text.addEventListener("input", () => ((S.drafts[`e${i}`] = text.value), persist()));
   const reveal = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const go = h("button", { type: "button", class: "nb-btn nb-btn-primary", text: "Compare with the teacher's version" });
   const giveUp = h("button", { type: "button", class: "nb-btn nb-btn-quiet", text: "Show me", hidden: !PRACTICE });
@@ -431,11 +459,16 @@ function askBox(step, i) {
   const box = h("div", { class: "xp-ask nb-sheet", role: "group", "aria-label": "Your answer" });
   const feedback = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const log = (S.attempts[i] ||= []);
-  let choice = null;
+  // A restored draft is used only if it fits this step (a lesson edit can change a step's kind).
+  if (ask.kind === "number") { if (typeof S.drafts[i] !== "string") delete S.drafts[i]; }
+  else if (!Number.isInteger(S.drafts[i]) || S.drafts[i] < 0 || S.drafts[i] >= (ask.options || []).length) delete S.drafts[i];
+  let choice = ask.kind === "number" ? null : S.drafts[i] ?? null;
   let input;
   const inputs = [];
   if (ask.kind === "number") {
     input = h("input", { type: "number", class: "nb-field", inputmode: "decimal", step: "any", "aria-label": ask.q });
+    input.value = S.drafts[i] ?? "";
+    input.addEventListener("input", () => ((S.drafts[i] = input.value), persist()));
     inputs.push(h("div", { class: "xp-number" }, input, ask.unit ? h("span", { class: "nb-print", text: ask.unit }) : null));
   } else {
     inputs.push(
@@ -446,11 +479,12 @@ function askBox(step, i) {
           h("button", {
             type: "button",
             class: "xp-option",
-            "aria-pressed": "false",
+            "aria-pressed": String(S.drafts[i] === k),
             "data-k": String(k),
             text: ask.options[k],
             onclick: (e) => {
-              choice = k;
+              choice = S.drafts[i] = k;
+              persist();
               box.querySelectorAll(".xp-option").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
             },
           }),
@@ -611,7 +645,7 @@ function report(choice, text) {
   if (S.mediaAsked?.length) lines.push(`Asked to see it as: ${S.mediaAsked.join("; ")}`);
   if (S.curious.length) lines.push(`Questions I want to chase: ${S.curious.join(" | ")}`);
   if (notesBox?.value.trim()) lines.push(`My notes: ${notesBox.value.trim()}`);
-  lines.push(`Next: ${choice}${text ? `. ${text}` : ""}`);
+  lines.push(`Next: ${choice}${text ? `${/[.!?]$/.test(choice) ? " " : ". "}${text}` : ""}`);
   return lines.join("\n");
 }
 
@@ -620,7 +654,7 @@ function endPanel() {
   const extra = h("input", { type: "text", class: "nb-field", "aria-label": "Anything else? (optional)", placeholder: "Anything else? What's still fuzzy?" });
   const copy = h("button", { type: "button", class: "nb-btn", text: "Copy for the teacher" });
   const copied = h("span", { class: "nb-hand", "aria-live": "polite" });
-  let choice = "";
+  let choice = S.end.choice;
   const choices = [
     ["satisfied", "I've got it. I'm done with this."],
     ["deeper", "Go deeper. Show me how it really works."],
@@ -640,7 +674,8 @@ function endPanel() {
       copied.textContent = "Selected. Copy it with your keyboard.";
     }
   });
-  extra.addEventListener("input", fill);
+  extra.value = S.end.extra;
+  extra.addEventListener("input", () => ((S.end.extra = extra.value), fill()));
   put(stepBox, 
     h("p", { class: "nb-label", text: "End of the lesson, not the end of learning" }),
     h("h2", { tabindex: "-1", text: "Where to next?" }),
@@ -652,11 +687,11 @@ function endPanel() {
         h("button", {
           type: "button",
           class: "xp-option",
-          "aria-pressed": "false",
+          "aria-pressed": String(choice === label),
           "data-choice": key,
           text: label,
           onclick: (e) => {
-            choice = label;
+            choice = S.end.choice = label;
             stepBox.querySelectorAll("[data-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
             fill();
           },
