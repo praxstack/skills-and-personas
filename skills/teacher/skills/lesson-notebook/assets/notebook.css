@@ -12,7 +12,7 @@
 @font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
-  color-scheme: light;
+  color-scheme: light only;
   /* paper and ruling */
   --paper: oklch(98.4% 0.008 95);
   --paper-2: oklch(96.5% 0.014 88);
