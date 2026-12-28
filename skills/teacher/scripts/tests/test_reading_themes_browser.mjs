@@ -51,7 +51,7 @@ await build('export.html', exportedVideo);
 await build('lesson.html', markup);
 await build('next.html', markup);
 await build('blocked.html', markup.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'none\'; style-src \'none\'">'));
-await build('primary.html', `<!doctype html><html><head><meta charset="utf-8"><style>${notebook}\n${courseCSS}</style></head><body><main><div class="cs-actions"><a id="primary" class="nb-btn nb-btn-primary" href="next.html">Teach me (interactive)</a></div></main></body></html>`);
+await build('primary.html', `<!doctype html><html><head><meta charset="utf-8"><style>${notebook}\n${courseCSS}\n.cta{background:var(--accent);color:var(--paper)}</style></head><body><main><a id="cta" class="cta" href="next.html">Start</a> <a id="plain" href="next.html">Plain</a><div class="cs-actions"><a id="primary" class="nb-btn nb-btn-primary" href="next.html">Teach me (interactive)</a></div></main></body></html>`);
 await build('svg-authored.html', '<!doctype html><html><head><meta charset="utf-8"></head><body><svg><a id="svg-course" href="next.html?keep=1#svg"><text x="10" y="30">Next</text></a></svg></body></html>');
 await build('svg-dynamic.html', '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>');
 const separatorFixtures = [];
@@ -148,7 +148,7 @@ try {
       await svgPage.getByRole('button', {name:'Done', exact:true}).click();
       assert.equal(await svgPage.evaluate(() => document.activeElement.classList.contains('rt-launch')), true);
       await svgPage.evaluate(() => window.__readingThemes.apply(null));
-      assert.equal(new URL(await svgPage.locator('#svg-course').getAttribute('href')).searchParams.has('theme'), false);
+      assert.equal(await svgPage.locator('#svg-course').getAttribute('href'), 'next.html?keep=1#svg');
       const resetWrites = await svgPage.evaluate(async () => { await new Promise(resolve => setTimeout(resolve, 20)); return window.svgWrites; });
       assert.equal(resetWrites.tripped, false); assert.equal(resetWrites.count, observed.count + 1);
     }
@@ -162,6 +162,10 @@ try {
     await primaryPage.emulateMedia({colorScheme:scheme});
     for (const palette of palettes) {
       await primaryPage.evaluate(id => window.__readingThemes.apply(id), palette.id);
+      assert.equal(await primaryPage.locator('#plain').evaluate(node => getComputedStyle(node).color), rgb(palette.accent));
+      const cta = await primaryPage.locator('#cta').evaluate(node => { const s=getComputedStyle(node); return {foreground:s.color, background:s.backgroundColor}; });
+      const ctaRatio = contrast(cta.foreground, cta.background);
+      if (ctaRatio < 4.5) round2Failures.push({finding:'Authored button-link contrast', scheme, palette:palette.id, ...cta, contrast:ctaRatio});
       for (const state of ['normal', 'hover', 'focus']) {
         await primaryPage.mouse.move(0, 0); await primary.evaluate(node => node.blur());
         if (state === 'hover') await primary.hover();
@@ -199,6 +203,7 @@ try {
   assert.equal(await page.locator(`[title="${boardTitle}"]`).isVisible(), true);
   assert.deepEqual(await page.evaluate(() => window.themeStorageCalls), []);
   assert.equal(await context.cookies().then(c => c.length), 0);
+  assert.equal(await page.locator('#local').getAttribute('href'), 'next.html?lesson=2#proof', 'links stay as authored until a palette is picked');
   const original = await page.evaluate(() => ({ paper: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily, geometry: document.getElementById('geometry').getAttribute('d') }));
   assert.equal(await page.evaluate(() => Object.isFrozen(window.__readingThemes) && Object.isFrozen(window.__readingThemes.palettes) && window.__readingThemes.palettes.every(Object.isFrozen)), true);
   assert.equal(await page.evaluate(() => { try { window.__readingThemes.apply('invalid'); return false; } catch (e) { return e instanceof RangeError; } }), true);
@@ -343,7 +348,7 @@ try {
   await page.getByRole('button', { name: 'Done', exact: true }).click();
   assert.equal(await page.locator(`[title="${boardTitle}"]`).isVisible(), true);
   assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), original.paper);
-  assert.equal(new URL(await page.locator('#local').getAttribute('href')).searchParams.has('theme'), false);
+  assert.equal(await page.locator('#local').getAttribute('href'), 'next.html?lesson=2#proof');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('rt-launch')), true);
   results.push('Early apply survives board setup, reload, dynamic/course links, Original reset, Done focus return');
 

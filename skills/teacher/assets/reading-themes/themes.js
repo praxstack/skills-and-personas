@@ -9,8 +9,9 @@
   let current = null;
   let dialog, launcher, status;
   const radios = new Map();
-  const localLink = anchor => {
-    const raw = anchor.getAttribute("href");
+  // Themed links remember the authored href, so Original can put it back exactly.
+  const rewritten = new WeakMap();
+  const localLink = (anchor, raw) => {
     if (!raw || raw.startsWith("#") || anchor.hasAttribute("download")) return null;
     try {
       const url = new URL(raw, document.baseURI);
@@ -21,12 +22,22 @@
     } catch { return null; }
   };
   const updateLink = anchor => {
-    const url = localLink(anchor);
+    const raw = anchor.getAttribute("href");
+    const saved = rewritten.get(anchor);
+    // An href that is no longer ours was set by the lesson since then.
+    const authored = saved && saved.themed === raw ? saved.authored : raw;
+    if (!current) {
+      rewritten.delete(anchor);
+      if (raw !== authored) anchor.setAttribute("href", authored);
+      return;
+    }
+    const url = localLink(anchor, authored);
     if (!url) return;
-    if (current) url.searchParams.set("theme", current);
-    else url.searchParams.delete("theme");
+    url.searchParams.set("theme", current);
     // Absolute URLs also work when the authored page uses a <base> element.
-    if (anchor.getAttribute("href") !== url.href) anchor.setAttribute("href", url.href);
+    if (raw === url.href) return;
+    rewritten.set(anchor, { authored, themed: url.href });
+    anchor.setAttribute("href", url.href);
   };
   const updateLinks = () => document.querySelectorAll("a[href]").forEach(updateLink);
   const apply = (id, { updateURL = true } = {}) => {

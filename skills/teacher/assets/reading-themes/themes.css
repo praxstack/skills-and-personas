@@ -33,7 +33,9 @@
   --hl-blend: normal !important;
 }
 :root[data-reading-theme] body { background-color: var(--paper); color: var(--ink); }
-:root[data-reading-theme] a:not(.nb-btn-primary) { color: var(--accent); }
+/* Beats a plain authored `a` rule but yields to any class, so that a link styled
+   as a button keeps the text color that goes with its own background. */
+html:where([data-reading-theme]) body a { color: var(--accent); }
 /* Hide only the notebook's known Board button while a custom theme owns color. */
 :root[data-reading-theme] [title="Switch between paper, chalkboard, and following your theme"] { display: none !important; }
 .rt-launch, .rt-dialog {

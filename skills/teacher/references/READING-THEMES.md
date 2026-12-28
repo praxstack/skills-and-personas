@@ -42,7 +42,8 @@ retains the authored appearance unless the URL names a recognized palette.
 Selection uses `?theme=<id>` only. It preserves other query parameters and the
 hash, survives reload, and propagates to same-origin `.html`/`.htm` links,
 including course links created later. External links, fragment-only links,
-downloads and media/data URLs are untouched. Original removes that parameter.
+downloads and media/data URLs are untouched. Links change only while a palette
+is selected; Original restores each authored `href` exactly.
 No cookies, localStorage, sessionStorage, telemetry or network calls are used by
 this feature. Existing lesson engines can have their own storage behavior.
 A restrictive embedded browser can deny URL replacement; colors still change
@@ -67,6 +68,7 @@ Grid/margin decoration and chalk grain become transparent/disabled. Rendered
 video, canvas, raster and externally loaded image pixels keep their original
 colors; the picker states this limit. Hard-coded authored colors must be
 reviewed and mapped by the author; the injector does not rewrite arbitrary CSS.
+Plain links take the accent color; a class on a link keeps its own color.
 
 Authored fonts, type sizes, spacing, diagrams and media remain intact. Picker
 text uses the system font; its cards are at least 44px tall and native inputs
