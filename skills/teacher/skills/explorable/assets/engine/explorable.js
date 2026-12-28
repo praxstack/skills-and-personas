@@ -125,12 +125,12 @@ const S = {
   curious: stored.curious, // questions the learner wants to chase
   explained: stored.explained, // step -> { text, covered: [point indexes] }
   altIndex: {},
-  drafts: {}, // step -> typed or picked but not yet checked answer; kept while moving between steps
+  drafts: stored.drafts, // step -> typed or picked but not yet checked answer; kept while moving between steps
   end: { choice: "", extra: "" }, // the closing panel's choice and note
   view: "lesson",
 };
 const persist = () =>
-  save({ steps: STEP_KEYS, step: S.step, done: [...S.done], attempts: S.attempts, tried: S.tried, notes: notesBox?.value, curious: S.curious, explained: S.explained });
+  save({ steps: STEP_KEYS, step: S.step, done: [...S.done], attempts: S.attempts, tried: S.tried, notes: notesBox?.value, curious: S.curious, explained: S.explained, drafts: S.drafts });
 
 // ---------- figure ----------
 // Narrow figures get their own layout when the lesson asks for one:
@@ -377,7 +377,7 @@ function explainBox(step, i) {
   const prev = S.explained[i];
   const text = h("textarea", { class: "nb-field xp-explain", id: `xp-explain-${i}`, rows: 4, "aria-label": ask.q, placeholder: "In your own words…" });
   text.value = prev?.text || S.drafts[`e${i}`] || "";
-  text.addEventListener("input", () => (S.drafts[`e${i}`] = text.value));
+  text.addEventListener("input", () => ((S.drafts[`e${i}`] = text.value), persist()));
   const reveal = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const go = h("button", { type: "button", class: "nb-btn nb-btn-primary", text: "Compare with the teacher's version" });
   const giveUp = h("button", { type: "button", class: "nb-btn nb-btn-quiet", text: "Show me", hidden: !PRACTICE });
@@ -464,7 +464,7 @@ function askBox(step, i) {
   if (ask.kind === "number") {
     input = h("input", { type: "number", class: "nb-field", inputmode: "decimal", step: "any", "aria-label": ask.q });
     input.value = S.drafts[i] ?? "";
-    input.addEventListener("input", () => (S.drafts[i] = input.value));
+    input.addEventListener("input", () => ((S.drafts[i] = input.value), persist()));
     inputs.push(h("div", { class: "xp-number" }, input, ask.unit ? h("span", { class: "nb-print", text: ask.unit }) : null));
   } else {
     inputs.push(
@@ -480,6 +480,7 @@ function askBox(step, i) {
             text: ask.options[k],
             onclick: (e) => {
               choice = S.drafts[i] = k;
+              persist();
               box.querySelectorAll(".xp-option").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
             },
           }),
