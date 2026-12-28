@@ -22,8 +22,20 @@ const PRACTICE = query.has("practice") ? !["0", "false"].includes(query.get("pra
 const KEY = `explorable:v3:${L.id || L.title}:${PRACTICE ? "practice" : "explain"}`;
 const CONSENT_KEY = `${KEY}:consent`;
 document.documentElement.dataset.teachingStyle = PRACTICE ? "practice-first" : "visual-explain";
-let rememberProgress = false;
-try { rememberProgress = localStorage.getItem(CONSENT_KEY) === "yes"; } catch { /* ephemeral */ }
+// Optional per-lesson setting, off unless the lesson sets it:
+//   progress: { remember: true, importKey: "explorable:old-id", importStepsUnchanged: true }
+// remember: save by default (the learner can still untick the box, which is then respected).
+// importKey: on first load with nothing under the current key, read the progress an
+//   older engine saved under that key. The old data is never deleted.
+// importStepsUnchanged: the lesson's steps are in the same order as when that old
+//   progress was saved, so step-indexed answers can be kept (older progress has no step keys).
+const P = L.progress || {};
+let rememberProgress = P.remember === true;
+try {
+  const consent = localStorage.getItem(CONSENT_KEY);
+  if (consent === "yes") rememberProgress = true;
+  else if (consent === "no") rememberProgress = false;
+} catch { /* ephemeral */ }
 // Saved progress follows each step by key, so inserting, removing or
 // reordering steps never hands a learner the answers of a different step.
 const STEP_KEYS = stepKeys(L.steps);
@@ -72,7 +84,15 @@ function put(el, ...kids) {
 const load = () => {
   if (!rememberProgress) return {};
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
+    const own = JSON.parse(localStorage.getItem(KEY));
+    if (own) return own;
+    if (typeof P.importKey === "string") {
+      const old = JSON.parse(localStorage.getItem(P.importKey));
+      if (old && typeof old === "object" && !Array.isArray(old)) {
+        return P.importStepsUnchanged && !Array.isArray(old.steps) ? { ...old, steps: STEP_KEYS } : old;
+      }
+    }
+    return {};
   } catch {
     return {};
   }
@@ -188,7 +208,11 @@ function progressConsent() {
     rememberProgress = input.checked;
     try {
       if (rememberProgress) { localStorage.setItem(CONSENT_KEY, "yes"); persist(); }
-      else { localStorage.removeItem(KEY); localStorage.removeItem(CONSENT_KEY); }
+      else {
+        localStorage.removeItem(KEY);
+        // A lesson that saves by default needs the "no" remembered, or the next visit turns saving back on.
+        if (P.remember === true) localStorage.setItem(CONSENT_KEY, "no"); else localStorage.removeItem(CONSENT_KEY);
+      }
     } catch { rememberProgress = false; input.checked = false; }
   });
   return h("label", { class: "xp-consent nb-print", for: "xp-remember" }, input, " Remember progress on this device");
