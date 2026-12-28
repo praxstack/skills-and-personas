@@ -37,6 +37,7 @@ export function restoreProgress(stored, keys) {
     attempts: {},
     tried: {},
     explained: {},
+    drafts: {},
     notes: typeof s.notes === "string" ? s.notes : "",
     curious: Array.isArray(s.curious) ? s.curious.filter((q) => typeof q === "string") : [],
   };
@@ -68,6 +69,14 @@ export function restoreProgress(stored, keys) {
     for (const [i, v] of Object.entries(s[field])) {
       const ok = fix(v);
       if (ok !== undefined && move(i) !== undefined) out[field][move(i)] = ok;
+    }
+  }
+  // Typed or picked but unchecked answers: keys are a step number, or "e" + step number for an explain box.
+  if (isObj(s.drafts)) {
+    for (const [key, v] of Object.entries(s.drafts)) {
+      const m = /^(e?)(\d+)$/.exec(key);
+      if (!m || (typeof v !== "string" && !Number.isInteger(v)) || move(m[2]) === undefined) continue;
+      out.drafts[`${m[1]}${move(m[2])}`] = v;
     }
   }
   out.step = move(s.step) ?? 0;
