@@ -10,8 +10,11 @@ from __future__ import annotations
 import argparse
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import tempfile
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "reading-themes"
 START = "<!-- reading-themes:start -->"
@@ -22,6 +25,9 @@ BLOCK = re.compile(
     re.escape(START) + r'\s*<style id="reading-themes-style">.*?</style>'
     r'\s*<script id="reading-themes-data" type="application/json">.*?</script>'
     r'\s*<script id="reading-themes-script">.*?</script>\s*' + re.escape(END), re.S)
+
+# Browsers read everything inside these elements as text, not as markup.
+TEXT_ONLY = {"textarea", "title", "iframe", "noembed", "noframes", "xmp"}
 
 
 class _Head(HTMLParser):
@@ -34,6 +40,7 @@ class _Head(HTMLParser):
         self.metadata_end = 0
         self.first_content = None
         self.template_depth = 0
+        self.text_element = None
         self.marker_starts = []
 
     def _offset(self):
@@ -42,7 +49,7 @@ class _Head(HTMLParser):
 
     def handle_comment(self, data):
         # Comments are reported only in markup, never inside script or style text.
-        if f"<!--{data}-->" == START:
+        if self.text_element is None and f"<!--{data}-->" == START:
             self.marker_starts.append(self._offset())
 
     def handle_startendtag(self, tag, attrs):
@@ -50,7 +57,10 @@ class _Head(HTMLParser):
         self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
-        if tag == "template" and self.template_depth:
+        if self.text_element is not None:
+            if tag == self.text_element:
+                self.text_element = None
+        elif tag == "template" and self.template_depth:
             self.template_depth -= 1
 
     def handle_data(self, data):
@@ -61,6 +71,10 @@ class _Head(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if self.first_content is None:
             self.first_content = self._offset()
+        if self.text_element is not None:
+            return
+        if tag in TEXT_ONLY:
+            self.text_element = tag
         if tag == "template":
             self.template_depth += 1
         if self.template_depth:
@@ -134,13 +148,32 @@ def embed_reading_themes(document: str) -> str:
     return document[:position] + "<head>" + block + "</head>" + document[position:]
 
 
+def _replace_file(path: Path, content: bytes) -> None:
+    """Write beside the target, then swap, so an interruption keeps the original."""
+    path = path.resolve()
+    handle, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(handle, "wb") as temporary:
+            temporary.write(content)
+        if path.exists():
+            shutil.copymode(path, name)
+        else:
+            umask = os.umask(0)
+            os.umask(umask)
+            os.chmod(name, 0o666 & ~umask)
+        os.replace(name, path)
+    except BaseException:
+        os.unlink(name)
+        raise
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
     result = embed_reading_themes(args.input.read_bytes().decode("utf-8"))
-    args.output.write_bytes(result.encode("utf-8"))
+    _replace_file(args.output, result.encode("utf-8"))
     return 0
 
 

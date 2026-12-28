@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/embed_reading_themes.py"
@@ -123,6 +124,30 @@ class ReadingThemes(unittest.TestCase):
                 out = module.embed_reading_themes('<html><head></head><body>' + authored + '</body></html>')
                 self.assertTrue(out.endswith('<body>' + authored + '</body></html>'))
                 self.assertEqual(module.embed_reading_themes(out), out)
+
+    def test_displayed_source_is_text_not_markup(self):
+        injected = module.BLOCK.search(module.embed_reading_themes('<p>x</p>')).group(0)
+        for tag in ('textarea', 'xmp'):
+            for shown in (injected, '<html><head><meta charset="utf-8"></head>', '<template>'):
+                with self.subTest(tag=tag, shown=shown[:30]):
+                    body = f'<body><{tag}>{shown}</{tag}><p>After</p></body></html>'
+                    out = module.embed_reading_themes('<html><head></head>' + body)
+                    self.assertTrue(out.startswith('<html><head>' + module.START))
+                    self.assertTrue(out.endswith('</head>' + body))
+                    self.assertEqual(module.embed_reading_themes(out), out)
+
+    def test_failed_write_keeps_the_original(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'lesson.html'
+            page.write_text('original', encoding='utf-8')
+            page.chmod(0o640)
+            with mock.patch.object(module.os, 'replace', side_effect=OSError('interrupted')):
+                with self.assertRaises(OSError):
+                    module._replace_file(page, b'new')
+            self.assertEqual(page.read_bytes(), b'original')
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ['lesson.html'])
+            module._replace_file(page, b'new')
+            self.assertEqual((page.read_bytes(), page.stat().st_mode & 0o777), (b'new', 0o640))
 
     def test_cli_can_replace_input_in_place(self):
         with tempfile.TemporaryDirectory() as tmp:
