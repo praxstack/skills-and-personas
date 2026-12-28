@@ -376,6 +376,7 @@ function explainBox(step, i) {
   const ask = step.ask;
   const prev = S.explained[i];
   const text = h("textarea", { class: "nb-field xp-explain", id: `xp-explain-${i}`, rows: 4, "aria-label": ask.q, placeholder: "In your own words…" });
+  if (typeof S.drafts[`e${i}`] !== "string") delete S.drafts[`e${i}`];
   text.value = prev?.text || S.drafts[`e${i}`] || "";
   text.addEventListener("input", () => ((S.drafts[`e${i}`] = text.value), persist()));
   const reveal = h("div", { class: "xp-feedback", "aria-live": "polite" });
@@ -458,6 +459,9 @@ function askBox(step, i) {
   const box = h("div", { class: "xp-ask nb-sheet", role: "group", "aria-label": "Your answer" });
   const feedback = h("div", { class: "xp-feedback", "aria-live": "polite" });
   const log = (S.attempts[i] ||= []);
+  // A restored draft is used only if it fits this step (a lesson edit can change a step's kind).
+  if (ask.kind === "number") { if (typeof S.drafts[i] !== "string") delete S.drafts[i]; }
+  else if (!Number.isInteger(S.drafts[i]) || S.drafts[i] < 0 || S.drafts[i] >= (ask.options || []).length) delete S.drafts[i];
   let choice = ask.kind === "number" ? null : S.drafts[i] ?? null;
   let input;
   const inputs = [];
