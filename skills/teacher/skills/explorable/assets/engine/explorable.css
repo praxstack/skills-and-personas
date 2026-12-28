@@ -130,7 +130,7 @@
 :root:not([data-film-export])[data-teaching-style="visual-explain"] body { background-image: none; }
 :root:not([data-film-export])[data-teaching-style="visual-explain"] body::before { display: none; }
 .xp-layout { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
-.xp-margin { grid-column: 2; position: static; grid-template-columns: repeat(auto-fit,minmax(16rem,1fr)); border-top: 1px solid var(--rule-soft); padding-top: 1.5rem; }
+.xp-margin { grid-column: 2; position: static; min-width: 0; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)); border-top: 1px solid var(--rule-soft); padding-top: 1.5rem; }
 .xp-figure { padding: 1rem; }
 .xp-head-tools .nb-btn, .xp-controls, .xp-lookfor .nb-hand { font-family: var(--font-book); }
 @media (max-width:1080px) {
@@ -152,3 +152,6 @@
  .xp-figure { padding:.5rem; }
  .xp-margin { grid-template-columns:minmax(0,1fr); }
 }
+
+.xp-margin > * { min-width: 0; }
+.xp-margin .nb-field, .xp-margin textarea, .xp-margin input[type="text"] { max-width: 100%; box-sizing: border-box; }
