@@ -239,6 +239,25 @@ try {
   }
   await exportPage.evaluate(() => window.__readingThemes.apply(null));
   for (const surface of await exportSurfaces()) assert.equal(surface.background, rgb('#edf2ec'));
+  // Original keeps the page's own colors, so the picker's buttons must stay
+  // readable on an export that has no --paper-2 token.
+  let actionMin = Infinity;
+  for (const scheme of ['light', 'dark']) {
+    await exportPage.emulateMedia({ colorScheme: scheme });
+    await exportPage.getByRole('button', { name: 'Reading theme: Original', exact: true }).click();
+    const actions = await exportPage.locator('.rt-actions button').evaluateAll(nodes => nodes.map(node => {
+      const style = getComputedStyle(node);
+      return { label: node.textContent, foreground: style.color, background: style.backgroundColor };
+    }));
+    assert.equal(actions.length, 2);
+    for (const action of actions) {
+      const ratio = contrast(action.foreground, action.background);
+      actionMin = Math.min(actionMin, ratio);
+      assert.ok(ratio >= 7, JSON.stringify({ finding: 'Picker action in Original', scheme, ...action, contrast: ratio }));
+    }
+    await exportPage.keyboard.press('Escape');
+  }
+  results.push(`Picker actions in Original on the export, both device schemes, minimum contrast ${actionMin.toFixed(3)}:1`);
   await exportPage.close();
   results.push(`Actual videoLesson export note/captions/current chapter: all palettes/device schemes and print, minimum contrast ${exportMin.toFixed(3)}:1`);
 

@@ -5,8 +5,12 @@ live Q&A, quick questions and requested delivery formats take priority. Embed th
 picker in reviewed authored HTML lessons and every local HTML course page:
 
 ```sh
-# From the Teacher skill directory; in-place output is supported.
-python3 scripts/embed_reading_themes.py lesson.html -o lesson.html
+# Use absolute paths. The lesson lives in the project, never in the skill
+# directory. In-place output is supported.
+TEACHER_SKILL_ROOT="/absolute/path/to/teacher"
+python3 "$TEACHER_SKILL_ROOT/scripts/embed_reading_themes.py" \
+  "/absolute/path/to/project/lesson.html" \
+  -o "/absolute/path/to/project/lesson.html"
 ```
 
 Python callers can import `embed_reading_themes(document: str) -> str` from

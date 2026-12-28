@@ -16,7 +16,12 @@ import re
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "reading-themes"
 START = "<!-- reading-themes:start -->"
 END = "<!-- reading-themes:end -->"
-BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+# Match the elements we write, not just the markers, so that an authored comment
+# which happens to use the marker text is never mistaken for our block.
+BLOCK = re.compile(
+    re.escape(START) + r'\s*<style id="reading-themes-style">.*?</style>'
+    r'\s*<script id="reading-themes-data" type="application/json">.*?</script>'
+    r'\s*<script id="reading-themes-script">.*?</script>\s*' + re.escape(END), re.S)
 
 
 class _Head(HTMLParser):
@@ -28,27 +33,65 @@ class _Head(HTMLParser):
         self.html = None
         self.metadata_end = 0
         self.first_content = None
+        self.template_depth = 0
+        self.marker_starts = []
+
+    def _offset(self):
+        line, col = self.getpos()
+        return self.line_offsets[line - 1] + col
+
+    def handle_comment(self, data):
+        # Comments are reported only in markup, never inside script or style text.
+        if f"<!--{data}-->" == START:
+            self.marker_starts.append(self._offset())
+
+    def handle_startendtag(self, tag, attrs):
+        # HTML ignores the slash in <template/>, so it still opens a template.
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "template" and self.template_depth:
+            self.template_depth -= 1
 
     def handle_data(self, data):
         content = data.lstrip("\ufeff \t\r\n\f")
         if self.first_content is None and content:
-            line, col = self.getpos()
-            self.first_content = (self.line_offsets[line - 1] + col
-                                  + len(data) - len(content))
+            self.first_content = self._offset() + len(data) - len(content)
 
     def handle_starttag(self, tag, attrs):
         if self.first_content is None:
-            line, col = self.getpos()
-            self.first_content = self.line_offsets[line - 1] + col
-        values = dict(attrs)
-        if tag == "meta" and ("charset" in values or
-                values.get("http-equiv", "").lower() == "content-security-policy"):
-            line, col = self.getpos()
-            self.metadata_end = max(self.metadata_end,
-                self.line_offsets[line - 1] + col + len(self.get_starttag_text()))
+            self.first_content = self._offset()
+        if tag == "template":
+            self.template_depth += 1
+        if self.template_depth:
+            return  # Template contents are inert: a picker placed there never runs.
+        end = self._offset() + len(self.get_starttag_text())
+        if tag == "meta" and _is_early_metadata(dict(attrs)):
+            self.metadata_end = max(self.metadata_end, end)
         if tag in ("head", "html") and getattr(self, tag) is None:
-            line, col = self.getpos()
-            setattr(self, tag, self.line_offsets[line - 1] + col + len(self.get_starttag_text()))
+            setattr(self, tag, end)
+
+
+def _is_early_metadata(values: dict) -> bool:
+    """Return whether a meta tag declares the encoding or a CSP."""
+    if "charset" in values:
+        return True
+    # An attribute written without a value is parsed as None.
+    kind = (values.get("http-equiv") or "").strip().lower()
+    if kind == "content-type":
+        return "charset=" in re.sub(r"\s", "", values.get("content") or "").lower()
+    return kind == "content-security-policy"
+
+
+def _remove_block(document: str) -> str:
+    """Remove our injected blocks, leaving marker text in authored content."""
+    parser = _Head(document)
+    parser.feed(document)
+    for start in reversed(parser.marker_starts):
+        match = BLOCK.match(document, start)
+        if match:
+            document = document[:start] + document[match.end():]
+    return document
 
 
 def _palette_css(palettes: list[dict]) -> str:
@@ -71,7 +114,7 @@ def embed_reading_themes(document: str) -> str:
     Re-injection replaces only our marked block. No references are fetched and
     no existing policies, scripts, media, geometry or content are rewritten.
     """
-    document = BLOCK.sub("", document)
+    document = _remove_block(document)
     data = json.loads((ASSETS / "themes.json").read_text(encoding="utf-8"))
     encoded = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
     css = _palette_css(data["palettes"]) + "\n" + (ASSETS / "themes.css").read_text(encoding="utf-8")

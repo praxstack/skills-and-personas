@@ -85,6 +85,45 @@ class ReadingThemes(unittest.TestCase):
                     if not headless:
                         self.assertEqual(module.BLOCK.sub('', out), html)
 
+    def test_http_equiv_charset_stays_before_the_block(self):
+        for meta in ('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">',
+                     '<META HTTP-EQUIV="content-type" CONTENT="text/html; Charset = utf-8">'):
+            with self.subTest(meta=meta):
+                html = '<html><head>' + meta + '<title>T</title></head><body></body></html>'
+                out = module.embed_reading_themes(html)
+                self.assertTrue(out.startswith('<html><head>' + meta + module.START))
+                self.assertEqual(module.embed_reading_themes(out), out)
+
+    def test_valueless_http_equiv_is_ignored(self):
+        html = '<html><head><meta http-equiv><title>T</title></head><body></body></html>'
+        out = module.embed_reading_themes(html)
+        self.assertTrue(out.startswith('<html><head>' + module.START))
+
+    def test_block_is_never_placed_inside_a_template(self):
+        inert = '<template><html><head><meta charset="utf-8"></head></html></template>'
+        for html, before in (
+                ('<html><head>' + inert + '</head><body></body></html>', '<html><head>'),
+                ('<html><head><template/><meta charset="utf-8"></template></head></html>', '<html><head>'),
+                ('<!doctype html>' + inert + '<p>Hi</p>', '<!doctype html><head>')):
+            with self.subTest(html=html):
+                out = module.embed_reading_themes(html)
+                self.assertTrue(out.startswith(before + module.START), out[:80])
+                self.assertEqual(module.embed_reading_themes(out), out)
+        policy = '<meta http-equiv="Content-Security-Policy" content="script-src \'none\'">'
+        out = module.embed_reading_themes('<html><head>' + inert + policy + '</head></html>')
+        self.assertIn(policy + module.START, out)
+
+    def test_authored_marker_text_is_preserved(self):
+        pair = module.START + 'keep' + module.END
+        injected = module.BLOCK.search(module.embed_reading_themes('<p>x</p>')).group(0)
+        for authored in ('<script>const sample = "' + pair + '";</script>',
+                         '<p title="' + pair + '">Hi</p>', pair,
+                         '<script>const sample = `' + injected.replace('</script', '<\\/script') + '`;</script>'):
+            with self.subTest(authored=authored[:60]):
+                out = module.embed_reading_themes('<html><head></head><body>' + authored + '</body></html>')
+                self.assertTrue(out.endswith('<body>' + authored + '</body></html>'))
+                self.assertEqual(module.embed_reading_themes(out), out)
+
     def test_cli_can_replace_input_in_place(self):
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / 'lesson.html'
