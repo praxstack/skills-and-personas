@@ -125,10 +125,10 @@ class ReadingThemes(unittest.TestCase):
                 self.assertTrue(out.endswith('<body>' + authored + '</body></html>'))
                 self.assertEqual(module.embed_reading_themes(out), out)
 
-    def test_displayed_source_is_text_not_markup(self):
+    def test_displayed_source_is_left_alone(self):
         injected = module.BLOCK.search(module.embed_reading_themes('<p>x</p>')).group(0)
-        for tag in ('textarea', 'xmp'):
-            for shown in (injected, '<html><head><meta charset="utf-8"></head>', '<template>'):
+        for tag in ('textarea', 'xmp', 'template'):
+            for shown in (injected, '<html><head><meta charset="utf-8"></head>'):
                 with self.subTest(tag=tag, shown=shown[:30]):
                     body = f'<body><{tag}>{shown}</{tag}><p>After</p></body></html>'
                     out = module.embed_reading_themes('<html><head></head>' + body)

@@ -49,7 +49,9 @@ class _Head(HTMLParser):
 
     def handle_comment(self, data):
         # Comments are reported only in markup, never inside script or style text.
-        if self.text_element is None and f"<!--{data}-->" == START:
+        # We never write inside a template, so a block found there is authored.
+        inert = self.template_depth or self.text_element is not None
+        if not inert and f"<!--{data}-->" == START:
             self.marker_starts.append(self._offset())
 
     def handle_startendtag(self, tag, attrs):
