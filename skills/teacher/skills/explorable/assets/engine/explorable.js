@@ -599,7 +599,7 @@ function goStep(i, { focus = true } = {}) {
   const prev = h("button", { type: "button", class: "nb-btn", text: "Back", disabled: S.step === 0 ? true : null, onclick: () => goStep(S.step - 1) });
   stage = h("figure", { class: "xp-figure nb-sheet" }, fig.svg, readouts);
   stepCode = L.code && step.line !== undefined ? createCodePanel(L.code, { h, getParams: () => S.params }) : null;
-  const hook = S.step === 0 && L.hook ? h("aside", { class: "xp-hook nb-printout" }, h("p", { class: "nb-label", text: "Why this mattered" }), h("div", { html: L.hook })) : null;
+  const hook = S.step === 0 && L.hook ? h("aside", { class: "xp-hook nb-printout" }, h("p", { class: "nb-label", text: L.hookLabel || "Why this mattered" }), h("div", { html: L.hook })) : null;
   put(stepBox, 
     ...[
     h("p", { class: "nb-label", text: `Step ${S.step + 1} of ${L.steps.length}` }),
